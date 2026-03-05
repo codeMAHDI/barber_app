@@ -5,6 +5,7 @@ import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_icons/app_icons.dart';
 import 'package:barber_app/features/customer/home/views/customer_home_screen.dart';
 import 'package:barber_app/features/customer/my_bookings/views/my_bookings_screen.dart';
+import 'package:barber_app/features/profile/views/profile_screen.dart';
 
 import 'customer_nav_controller.dart';
 
@@ -18,7 +19,7 @@ class CustomerNavBar extends StatelessWidget {
     final List<Widget> screens = [
       const CustomerHomeScreen(),
       const MyBookingsScreen(),
-      const Scaffold(body: Center(child: Text('Profile coming soon'))),
+      const ProfileScreen(),
     ];
 
     return Scaffold(

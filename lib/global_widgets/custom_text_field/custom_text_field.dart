@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_colors.dart';
 
-
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
     super.key,
@@ -27,7 +26,7 @@ class CustomTextField extends StatefulWidget {
     this.suffixIcon,
     this.suffixIconColor,
     this.fieldBorderRadius = 16,
-    this.fieldBorderColor = Colors.transparent, //const Color(0xffB5D8EE),
+    this.fieldBorderColor = const Color(0xFFE0E0E0),
     this.isPassword = false,
     this.isPrefixIcon = true,
     this.readOnly = false,
@@ -105,7 +104,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             GoogleFonts.poppins(
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
-                color: AppColors.white),
+                color: AppColors.gery2),
         fillColor: widget.fillColor,
         filled: true,
         prefixIcon: widget.prefixIcon,
@@ -114,7 +113,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 onTap: toggle,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Icon(obscureText ? Icons.visibility_off : Icons.visibility, color: Colors.grey,),
+                  child: Icon(
+                    obscureText ? Icons.visibility_off : Icons.visibility,
+                    color: Colors.grey,
+                  ),
 
                   /*SvgPicture.asset(
                     obscureText ? AppIcons.eyeOff : AppIcons.eye,

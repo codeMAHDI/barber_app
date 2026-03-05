@@ -46,31 +46,23 @@ class AccountSettingsScreen extends StatelessWidget {
             ),
             _buildSettingsItem(
               title: AppStrings.privacyPolicy,
-              onTap: () {
-                // Navigate to Privacy Policy if needed. Maybe same Terms screen with different content.
-                Get.snackbar("Notice", "Privacy Policy coming soon");
-              },
+              onTap: controller.navigateToPrivacyPolicy,
             ),
             _buildSettingsItem(
               title: AppStrings.aboutUs,
-              onTap: () {
-                Get.snackbar("Notice", "About Us coming soon");
-              },
+              onTap: controller.navigateToAboutUs,
             ),
 
-            // Delete Account is special
+            // Delete Account - red text, no trailing arrow
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: CustomText(
                 text: AppStrings.deleteAccount,
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
-                color: AppColors.red, // Design shows red text
+                color: AppColors.red,
               ),
-              onTap: () {
-                // Implement delete account confirmation dialog
-                Get.snackbar("Notice", "Delete Account triggered");
-              },
+              onTap: controller.showDeleteAccountDialog,
             ),
           ],
         ),

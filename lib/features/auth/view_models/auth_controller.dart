@@ -38,8 +38,8 @@ class AuthController extends GetxController {
     if (selectedRole.value == 'customer') {
       Get.offAllNamed(AppRoutes.customerNavBar);
     } else {
-      // Navigate to provider nav bar (placeholder for now)
-      print("Sign in as provider");
+      // Provider role - navigate to Build Profile screen
+      Get.offAllNamed(AppRoutes.buildProfileScreen);
     }
   }
 

@@ -191,4 +191,40 @@ class AppStrings {
   static const String termsOfConditions = "Terms of Conditions";
   static const String dummyTerms =
       "Lorem ipsum dolor sit amet consectetur. Imperdiet iaculis convallis bibendum massa id elementum consectetur neque mauris.";
+
+  ///========================== Provider Build Profile =====================//
+  static const String buildYourProfile = "Build your profile";
+  static const String buildProfileDesc =
+      "Let's set up your digital storefront. This is how clients will see you on 2Seats.";
+  static const String uploadLogo = "UPLOAD LOGO";
+  static const String shopBusinessName = "SHOP / BUSINESS NAME";
+  static const String shopBusinessHint = "e.g. Red Diamond Parlor";
+  static const String category = "CATEGORY";
+  static const String city = "CITY";
+  static const String searchYourCity = "Search your city";
+  static const String shortAboutDescription = "SHORT ABOUT DESCRIPTION";
+  static const String aboutDescHint =
+      "Tell your clients what makes your service unique...";
+  static const String completeSetup = "Complete Setup";
+  static const String youCanChangeTheseDetails =
+      "YOU CAN CHANGE THESE DETAILS LATER IN SETTINGS";
+
+  ///========================== Provider Home Screen =====================//
+  static const String goodMorning = "Good Morning,";
+  static const String providerUserName = "Alex";
+  static const String readyForYourBusyDay = "Ready for your busy day?";
+  static const String membershipLabel = "Membership";
+  static const String bronze = "Bronze";
+  static const String pendingRequests = "Pending Requests";
+  static const String rating = "Rating";
+  static const String upcomingBookings = "Upcoming Bookings";
+
+  // Dummy booking data
+  static const String sarahJenkins = "Sarah Jenkins";
+  static const String classicLashSet = "Classic Lash Set";
+  static const String michaelRivera = "Michael Rivera";
+  static const String fullBeardGrooming = "Full Beard Grooming";
+  static const String emilyDavis = "Emily Davis";
+  static const String hybridLashFill = "Hybrid Lash Fill";
+  static const String pending = "PENDING";
 }

@@ -1,3 +1,4 @@
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,22 +18,23 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: Get.previousRoute.isNotEmpty
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back, color: AppColors.black),
-                onPressed: () => Get.back(),
-              )
-            : const SizedBox.shrink(),
-        title: CustomText(
-          text: AppStrings.myProfile,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.red,
-        ),
-      ),
+     appBar: CustomRoyelAppbar(titleName: AppStrings.myProfile,),
+      // appBar: AppBar(
+      //   backgroundColor: AppColors.white,
+      //   elevation: 0,
+      //   leading: Get.previousRoute.isNotEmpty
+      //       ? IconButton(
+      //           icon: const Icon(Icons.arrow_back, color: AppColors.black),
+      //           onPressed: () => Get.back(),
+      //         )
+      //       : const SizedBox.shrink(),
+      //   title: CustomText(
+      //     text: ,
+      //     fontSize: 18,
+      //     fontWeight: FontWeight.bold,
+      //     color: AppColors.red,
+      //   ),
+      // ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -99,7 +101,7 @@ class ProfileScreen extends StatelessWidget {
             _buildLogoutOption(
               icon: Icons.logout,
               title: AppStrings.logout,
-              onTap: controller.logout,
+              onTap: controller.showLogoutDialog,
             ),
             SizedBox(height: 40.h),
           ],

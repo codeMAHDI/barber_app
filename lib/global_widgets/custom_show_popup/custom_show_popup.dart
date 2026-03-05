@@ -141,7 +141,7 @@ class CustomShowDialog extends StatelessWidget {
                     title: rightTextButton ?? "No",
                     height: 50.h,
                     fillColor: AppColors.white,
-                    textColor: AppColors.primary,
+                    textColor: AppColors.red,
                     isBorder: true,
                     borderWidth: 1,
                   ),
@@ -168,7 +168,7 @@ class CustomShowDialog extends StatelessWidget {
                   title: rightTextButton ?? "No",
                   height: 45.h,
                   fillColor: AppColors.white,
-                  textColor: AppColors.primary,
+                  textColor: AppColors.red,
                   isBorder: true,
                   borderWidth: 1,
                 )

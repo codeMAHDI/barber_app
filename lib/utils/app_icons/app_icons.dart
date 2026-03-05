@@ -15,6 +15,7 @@ class AppIcons {
   static const String bookings = "$basePath/bookings.svg";
 
   static const String profile = "$basePath/profile.svg";
+  static const String service = "$basePath/service.svg";
   static const String logout = "$basePath/logout.svg";
 
   ///=========================Property owner======================

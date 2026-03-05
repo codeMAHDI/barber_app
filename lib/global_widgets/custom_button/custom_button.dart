@@ -13,7 +13,7 @@ class CustomButton extends StatelessWidget {
     this.title = '',
     this.marginVertical = 0,
     this.marginHorizontal = 0,
-    this.fillColor = AppColors.primary,
+    this.fillColor = AppColors.red,
     this.textColor = AppColors.white,
     this.isBorder = false,
     this.fontSize,

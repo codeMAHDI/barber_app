@@ -135,7 +135,7 @@ class _CustomImageAddSendState extends State<CustomImageAddSend> {
                 height: 45,
                 width: 45,
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.red,
                   borderRadius: BorderRadius.circular(70),
                 ),
                 child: Icon(

@@ -7,7 +7,7 @@ class CustomPinCode extends StatelessWidget {
     super.key,
     required this.controller,
     this.length = 4,
-    this.activeColor = AppColors.primary,
+    this.activeColor = AppColors.red,
   });
 
   final TextEditingController controller;

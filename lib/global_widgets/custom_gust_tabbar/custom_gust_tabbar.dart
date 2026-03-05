@@ -41,13 +41,13 @@ class CustomGustTabbar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   color: isSelected ? selectedColor : AppColors.white,
                   border: Border.all(
-                    color: isSelected ? selectedColor : AppColors.primary,
+                    color: isSelected ? selectedColor : AppColors.red,
                     width: 1.5,
                   ),
                 ),
                 child: CustomText(
                   text: tabs[index],
-                  color: isSelected ? AppColors.white : AppColors.primary,
+                  color: isSelected ? AppColors.white : AppColors.red,
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                 ),

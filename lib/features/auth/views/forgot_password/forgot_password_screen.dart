@@ -27,8 +27,8 @@ class ForgotPasswordScreen extends StatelessWidget {
               SizedBox(height: 100.h),
               Image.asset(
                 AppImages.logo,
-                width: 140.w,
-                height: 140.h,
+                width: 160.w,
+                height: 160.h,
                 fit: BoxFit.contain,
               ),
               SizedBox(height: 64.h),

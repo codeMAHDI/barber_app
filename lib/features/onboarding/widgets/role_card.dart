@@ -15,7 +15,7 @@ class RoleCard extends StatelessWidget {
 
   final String title;
   final String description;
-  final String iconPath; // changed from IconData to String for AppIcons
+  final String iconPath;
   final VoidCallback onTap;
 
   @override

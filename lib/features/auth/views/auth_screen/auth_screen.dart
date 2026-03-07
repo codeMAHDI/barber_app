@@ -30,8 +30,8 @@ class AuthScreen extends StatelessWidget {
               SizedBox(height: 60.h),
               Image.asset(
                 AppImages.logo,
-                width: 140.w,
-                height: 140.h,
+                width: 160.w,
+                height: 160.h,
                 fit: BoxFit.contain,
               ),
               SizedBox(height: 48.h),
@@ -167,18 +167,18 @@ class AuthScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.greyShade,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w500,
                     ),
                     children: [
                       const TextSpan(text: AppStrings.byContinuingYouAgree),
                       TextSpan(
                         text: AppStrings.terms,
-                        style: const TextStyle(color: AppColors.lightBlue),
+                        style: const TextStyle(fontWeight: FontWeight.w500,color: AppColors.termsColor),
                       ),
                       const TextSpan(text: AppStrings.and),
                       TextSpan(
                         text: AppStrings.privacyPolicy,
-                        style: const TextStyle(color: AppColors.lightBlue),
+                        style: const TextStyle(fontWeight: FontWeight.w500,color: AppColors.termsColor),
                       ),
                     ],
                   ),

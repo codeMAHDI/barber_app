@@ -33,7 +33,6 @@ class OnboardingController extends GetxController {
   }
 
   void skipPage() {
-    // Changed Get.offAllNamed to Get.toNamed so the back button works on SelectRoleScreen
     Get.toNamed(AppRoutes.selectRoleScreen);
   }
 

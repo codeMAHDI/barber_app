@@ -32,18 +32,17 @@ class SelectRoleScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: AppColors.black_03,
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 10.h),
               CustomText(
                 text: AppStrings.chooseHowYoulluseHostigo,
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: FontWeight.w400,
                 color: AppColors.greyShade,
               ),
               SizedBox(height: 48.h),
               RoleCard(
                 title: "Consumer",
-                description:
-                    "A user who discovers trusted service providers, books services easily.",
+                description: "A user who discovers trusted service providers, books services easily.",
                 iconPath: AppIcons.consumer,
                 onTap: () {
                   Get.toNamed(AppRoutes.authScreen, arguments: 'customer');
@@ -51,8 +50,7 @@ class SelectRoleScreen extends StatelessWidget {
               ),
               RoleCard(
                 title: "Service Provider",
-                description:
-                    "A professional who offers services, manages availability.",
+                description: "A professional who offers services, manages availability.",
                 iconPath: AppIcons.serviceProvider, // From AppIcons
                 onTap: () {
                   Get.toNamed(AppRoutes.authScreen, arguments: 'provider');

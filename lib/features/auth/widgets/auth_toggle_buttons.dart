@@ -17,6 +17,7 @@ class AuthToggleButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
@@ -29,13 +30,10 @@ class AuthToggleButtons extends StatelessWidget {
               onTap: () => onTap(true),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                padding: EdgeInsets.symmetric(vertical: 14.h),
+                padding: EdgeInsets.symmetric(vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: isSignIn ? AppColors.red : AppColors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(10.r),
-                    bottomLeft: Radius.circular(10.r),
-                  ),
+                  color: isSignIn ? AppColors.red : Colors.transparent,
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: CustomText(
                   text: "Sign In",
@@ -52,13 +50,10 @@ class AuthToggleButtons extends StatelessWidget {
               onTap: () => onTap(false),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                padding: EdgeInsets.symmetric(vertical: 14.h),
+                padding: EdgeInsets.symmetric(vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: !isSignIn ? AppColors.red : AppColors.white,
-                  borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(10.r),
-                    bottomRight: Radius.circular(10.r),
-                  ),
+                  color: !isSignIn ? AppColors.red : Colors.transparent,
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: CustomText(
                   text: "Create Account",

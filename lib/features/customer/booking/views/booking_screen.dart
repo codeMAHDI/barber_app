@@ -9,6 +9,7 @@ import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.da
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import '../view_models/booking_controller.dart';
+import '../widgets/time_chip.dart';
 
 class BookingScreen extends StatelessWidget {
   const BookingScreen({super.key});
@@ -42,8 +43,8 @@ class BookingScreen extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.all(12.r),
                       decoration: BoxDecoration(
-                        color: AppColors.red.withAlpha(10),
-                        border: Border.all(color: AppColors.red.withAlpha(30)),
+                        color: AppColors.red.withAlpha(12),
+                        border: Border.all(color: AppColors.red.withAlpha(5)),
                         borderRadius: BorderRadius.circular(30.r),
                       ),
                       child: Row(
@@ -57,7 +58,7 @@ class BookingScreen extends StatelessWidget {
                             child: Icon(
                               Icons.content_cut,
                               color: AppColors.white,
-                              size: 20.sp,
+                              size: 25.sp,
                             ),
                           ),
                           SizedBox(width: 16.w),
@@ -66,14 +67,14 @@ class BookingScreen extends StatelessWidget {
                             children: [
                               CustomText(
                                 text: AppStrings.premiumHaircut,
-                                fontSize: 14,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.black_03,
                               ),
                               SizedBox(height: 4.h),
                               CustomText(
                                 text: "45 Minutes • \$35.00",
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.gery2,
                               ),
@@ -87,7 +88,7 @@ class BookingScreen extends StatelessWidget {
                     // Today Schedule
                     CustomText(
                       text: AppStrings.today,
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black_03,
                     ),
@@ -101,18 +102,23 @@ class BookingScreen extends StatelessWidget {
                                     controller.selectedDate.value ==
                                             AppStrings.today &&
                                         controller.selectedTime.value == time;
-                                return _buildTimeChip(time, isSelected, () {
-                                  controller.selectTime(AppStrings.today, time);
-                                });
+                                return TimeChip(
+                                  time: time,
+                                  isSelected: isSelected,
+                                  onTap: () {
+                                    controller.selectTime(
+                                        AppStrings.today, time);
+                                  },
+                                );
                               }))
                           .toList(),
                     ),
-                    SizedBox(height: 32.h),
+                    SizedBox(height: 24.h),
 
                     // Tomorrow Schedule
                     CustomText(
                       text: AppStrings.tomorrow,
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black_03,
                     ),
@@ -126,10 +132,14 @@ class BookingScreen extends StatelessWidget {
                                     controller.selectedDate.value ==
                                             AppStrings.tomorrow &&
                                         controller.selectedTime.value == time;
-                                return _buildTimeChip(time, isSelected, () {
-                                  controller.selectTime(
-                                      AppStrings.tomorrow, time);
-                                });
+                                return TimeChip(
+                                  time: time,
+                                  isSelected: isSelected,
+                                  onTap: () {
+                                    controller.selectTime(
+                                        AppStrings.tomorrow, time);
+                                  },
+                                );
                               }))
                           .toList(),
                     ),
@@ -145,9 +155,10 @@ class BookingScreen extends StatelessWidget {
                     SizedBox(height: 8.h),
                     CustomTextField(
                       hintText: AppStrings.enterFullName,
-                      fillColor: AppColors.gery2.withAlpha(10),
+                      hintStyle: TextStyle(color: AppColors.gery2),
+                      fillColor: AppColors.red.withAlpha(7),
                       fieldBorderRadius: 16.r,
-                      fieldBorderColor: AppColors.gery2.withAlpha(30),
+                      fieldBorderColor: AppColors.red.withAlpha(45),
                       isPrefixIcon: false,
                     ),
                     SizedBox(height: 24.h),
@@ -160,10 +171,11 @@ class BookingScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     CustomTextField(
+                      hintStyle: TextStyle(color: AppColors.gery2),
                       hintText: AppStrings.enterPhoneNumber,
-                      fillColor: AppColors.gery2.withAlpha(10),
+                      fillColor: AppColors.red.withAlpha(7),
                       fieldBorderRadius: 16.r,
-                      fieldBorderColor: AppColors.gery2.withAlpha(30),
+                      fieldBorderColor: AppColors.red.withAlpha(45),
                       keyboardType: TextInputType.phone,
                       isPrefixIcon: false,
                     ),
@@ -177,11 +189,12 @@ class BookingScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     CustomTextField(
+                      hintStyle: TextStyle(color: AppColors.gery2),
                       hintText: AppStrings.enterNotes,
-                      fillColor: AppColors.gery2.withAlpha(10),
+                      fillColor: AppColors.red.withAlpha(7),
                       fieldBorderRadius: 16.r,
-                      fieldBorderColor: AppColors.gery2.withAlpha(30),
-                      maxLines: 4,
+                      fieldBorderColor: AppColors.red.withAlpha(45),
+                      maxLines: 5,
                       isPrefixIcon: false,
                     ),
                     SizedBox(height: 48.h),
@@ -212,25 +225,6 @@ class BookingScreen extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTimeChip(String time, bool isSelected, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.red : AppColors.red.withAlpha(20),
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        child: CustomText(
-          text: time,
-          fontSize: 14,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-          color: isSelected ? AppColors.white : AppColors.red,
         ),
       ),
     );

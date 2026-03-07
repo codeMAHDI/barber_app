@@ -9,6 +9,8 @@ import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appba
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
 import '../view_models/booking_status_controller.dart';
+import '../widgets/detail_row.dart';
+import '../widgets/status_timeline.dart';
 
 class BookingStatusScreen extends StatelessWidget {
   const BookingStatusScreen({super.key});
@@ -30,7 +32,7 @@ class BookingStatusScreen extends StatelessWidget {
             SizedBox(height: 16.h),
 
             // Status Timeline
-            _buildStatusTimeline(),
+            StatusTimeline(),
 
             SizedBox(height: 32.h),
 
@@ -56,10 +58,10 @@ class BookingStatusScreen extends StatelessWidget {
                         borderRadius:
                             BorderRadius.vertical(top: Radius.circular(24.r)),
                         child: Image.asset(
-                          AppImages.elegantHairSalon, // Sample available image
-                          height: 160.h,
+                          AppImages.elegantHairSalon,
+                          height: 250.h,
                           width: double.infinity,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.fitWidth,
                         ),
                       ),
                       Positioned(
@@ -74,7 +76,7 @@ class BookingStatusScreen extends StatelessWidget {
                           ),
                           child: CustomText(
                             text: AppStrings.pendingApproval,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: AppColors.white,
                           ),
@@ -110,7 +112,7 @@ class BookingStatusScreen extends StatelessWidget {
                         Row(
                           children: [
                             CircleAvatar(
-                              radius: 24.r,
+                              radius: 30.r,
                               backgroundImage: AssetImage(
                                   AppImages.imgPng), // placeholder user
                             ),
@@ -124,14 +126,15 @@ class BookingStatusScreen extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.black_03,
                                 ),
+                                SizedBox(height: 5.h),
                                 Row(
                                   children: [
                                     Icon(Icons.star_border,
-                                        color: Colors.orange, size: 14.sp),
+                                        color: Colors.red, size: 20.sp),
                                     SizedBox(width: 4.w),
                                     CustomText(
                                       text: AppStrings.dummyProviderRating,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.gery2,
                                     ),
@@ -141,24 +144,27 @@ class BookingStatusScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(height: 24.h),
+                        SizedBox(height: 20.h),
 
                         // Details Icons
-                        _buildDetailRow(Icons.calendar_month_outlined,
-                            AppStrings.thursdayOct24),
+                        DetailRow(
+                            icon: Icons.calendar_month_outlined,
+                            text: AppStrings.thursdayOct24),
                         SizedBox(height: 12.h),
-                        _buildDetailRow(
-                            Icons.access_time, AppStrings.timeRange3To345),
+                        DetailRow(
+                            icon: Icons.access_time,
+                            text: AppStrings.timeRange3To345),
                         SizedBox(height: 12.h),
-                        _buildDetailRow(Icons.location_on_outlined,
-                            AppStrings.dummyAddress2),
+                        DetailRow(
+                            icon: Icons.location_on_outlined,
+                            text: AppStrings.dummyAddress2),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 40.h),
+            SizedBox(height: 30.h),
 
             // Cancel Button
             CustomButton(
@@ -168,111 +174,10 @@ class BookingStatusScreen extends StatelessWidget {
               borderRadius: 24.r,
               onTap: controller.cancelRequest,
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 50.h),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildStatusTimeline() {
-    return Column(
-      children: [
-        // Requested Node
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(4.r),
-                  decoration: const BoxDecoration(
-                    color: AppColors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.check, color: AppColors.white, size: 16.sp),
-                ),
-                Container(
-                  width: 2.w,
-                  height: 30.h,
-                  color: AppColors.red,
-                ),
-              ],
-            ),
-            SizedBox(width: 16.w),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: AppStrings.requested,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.red,
-                ),
-                SizedBox(height: 4.h),
-                CustomText(
-                  text: AppStrings.sentOn,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.greyShade,
-                ),
-              ],
-            ),
-          ],
-        ),
-
-        // Confirmed Node
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: EdgeInsets.all(8.r),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                shape: BoxShape.circle,
-                border:
-                    Border.all(color: AppColors.gery2.withAlpha(100), width: 2),
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: AppStrings.confirmed,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.gery2,
-                ),
-                SizedBox(height: 4.h),
-                CustomText(
-                  text: AppStrings.waitingForProvider,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.gery2.withAlpha(150),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDetailRow(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, color: AppColors.red, size: 20.sp),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: CustomText(
-            text: text,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: AppColors.gery2,
-          ),
-        ),
-      ],
     );
   }
 }

@@ -19,8 +19,7 @@ class AppImages {
   ///====================== Customer =========================
   static const String elegantHairSalon = "$basePath/Elegant Hair Salon.png";
   static const String luxuryNailSalon = "$basePath/Luxury Nail Salon Setup.png";
-  static const String premiumBarberShop =
-      "$basePath/Premium Barber Shop Interior.png";
+  static const String premiumBarberShop = "$basePath/Premium Barber Shop Interior.png";
 
   ///====================== Provider =========================
 }

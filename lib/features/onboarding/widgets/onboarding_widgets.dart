@@ -87,14 +87,14 @@ class OnboardingPage extends StatelessWidget {
             SizedBox(height: 120.h),
             logo!.endsWith('.svg')
                 ? SvgPicture.asset(logo!,
-                    width: 180.w, height: 180.h, fit: BoxFit.contain)
+                    width: 150.w, height: 150.h, fit: BoxFit.contain)
                 : Image.asset(logo!,
-                    width: 180.w, height: 180.h, fit: BoxFit.contain),
+                width: 150.w, height: 150.h, fit: BoxFit.contain),
             SizedBox(height: 32.h),
             CustomText(
               text: title,
               textAlign: TextAlign.center,
-              fontSize: 28,
+              fontSize: 30,
               fontWeight: FontWeight.bold,
               color: AppColors.red,
               maxLines: 2,
@@ -104,7 +104,7 @@ class OnboardingPage extends StatelessWidget {
               text: subtitle,
               textAlign: TextAlign.center,
               fontSize: 16,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w500,
               color: AppColors.black_03,
               maxLines: 3,
             ),
@@ -112,9 +112,9 @@ class OnboardingPage extends StatelessWidget {
             Expanded(
               child: image.endsWith('.svg')
                   ? SvgPicture.asset(image,
-                      fit: BoxFit.contain, width: double.infinity)
+                      fit: BoxFit.contain, width: 280, height: 280,)
                   : Image.asset(image,
-                      fit: BoxFit.contain, width: double.infinity),
+                      fit: BoxFit.contain, width: 280, height: 280,),
             ),
           ] else ...[
             SizedBox(height: 120.h),

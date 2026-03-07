@@ -24,8 +24,7 @@ class OnboardingScreen extends StatelessWidget {
               OnboardingPage(
                 logo: AppImages.logo,
                 title: "Welcome to 2SEATS",
-                subtitle:
-                    "Find beauty services near you and book your seat in minutes",
+                subtitle: "Find beauty services near you and book your seat in minutes",
                 image: AppImages.onboarding1,
               ),
               OnboardingPage(

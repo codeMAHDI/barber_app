@@ -130,7 +130,7 @@ class SharePrefsHelper {
     await prefs.setStringList("emails", emails);
     await prefs.setStringList("phones", phones);
 
-    // 👉 current user হিসেবে set করো
+    // current user  set
     await prefs.setString("currentUserEmail", email.trim());
     await prefs.setString("currentUserPhone", phone.trim());
   }

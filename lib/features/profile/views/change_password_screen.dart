@@ -3,12 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
-import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
-import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import '../view_models/profile_controller.dart';
+import '../widgets/password_field_widget.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -30,13 +29,22 @@ class ChangePasswordScreen extends StatelessWidget {
             SizedBox(height: 32.h),
 
             // Form Fields
-            _buildPasswordField(AppStrings.currentPassword, "********"),
+            PasswordFieldWidget(
+              label: AppStrings.currentPassword,
+              hint: "********",
+            ),
             SizedBox(height: 24.h),
 
-            _buildPasswordField(AppStrings.newPasswordProfile, "********"),
+            PasswordFieldWidget(
+              label: AppStrings.newPasswordProfile,
+              hint: "********",
+            ),
             SizedBox(height: 24.h),
 
-            _buildPasswordField(AppStrings.confirmPasswordProfile, "********"),
+            PasswordFieldWidget(
+              label: AppStrings.confirmPasswordProfile,
+              hint: "********",
+            ),
             SizedBox(height: 48.h),
 
             // Update Password Button
@@ -51,26 +59,6 @@ class ChangePasswordScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildPasswordField(String label, String hint) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CustomText(
-          text: label,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.black_03,
-        ),
-        SizedBox(height: 8.h),
-        CustomTextField(
-          hintText: hint,
-          fillColor: AppColors.white,
-          isPassword: true,
-        ),
-      ],
     );
   }
 }

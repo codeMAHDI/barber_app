@@ -5,11 +5,11 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
-import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
 import '../view_models/profile_controller.dart';
+import '../widgets/profile_field_widget.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -34,9 +34,16 @@ class EditProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  CircleAvatar(
-                    radius: 50.r,
-                    backgroundImage: AssetImage(AppImages.imgPng),
+                  Container(
+                    width: 100.w,
+                    height: 100.h,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: AssetImage(AppImages.imgPng),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
                   Positioned(
                     bottom: 0,
@@ -50,8 +57,7 @@ class EditProfileScreen extends StatelessWidget {
                       child: Container(
                         padding: EdgeInsets.all(6.r),
                         decoration: BoxDecoration(
-                          color: AppColors.red.withAlpha(
-                              50), // Based on design, looks reddish background with red camera
+                          color: AppColors.red.withAlpha(50),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(Icons.camera_alt,
@@ -72,22 +78,22 @@ class EditProfileScreen extends StatelessWidget {
             SizedBox(height: 40.h),
 
             // Form Fields
-            _buildField(
+            ProfileFieldWidget(
               label: AppStrings.name,
               hint: "John smith",
             ),
             SizedBox(height: 16.h),
-            _buildField(
+            ProfileFieldWidget(
               label: AppStrings.dateOfBirth,
               hint: "28/11/1997",
             ),
             SizedBox(height: 16.h),
-            _buildField(
+            ProfileFieldWidget(
               label: AppStrings.country,
               hint: "United States",
             ),
             SizedBox(height: 16.h),
-            _buildField(
+            ProfileFieldWidget(
               label: AppStrings.phoneNumber,
               hint: "+1234567890",
             ),
@@ -105,25 +111,6 @@ class EditProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildField({required String label, required String hint}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CustomText(
-          text: label,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.black_03,
-        ),
-        SizedBox(height: 8.h),
-        CustomTextField(
-          hintText: hint,
-          fillColor: AppColors.white,
-        ),
-      ],
     );
   }
 }

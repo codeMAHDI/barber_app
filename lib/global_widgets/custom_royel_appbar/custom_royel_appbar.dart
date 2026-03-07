@@ -81,7 +81,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
         text: titleName ?? "",
         fontSize: 24.w,
         fontWeight: FontWeight.w700,
-        color: titleColor ?? AppColors.red,
+        color: AppColors.red,
       ),
     );
   }

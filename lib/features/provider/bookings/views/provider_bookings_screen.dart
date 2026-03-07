@@ -8,7 +8,6 @@ import '../view_models/provider_bookings_controller.dart';
 import 'components/requests_tab_view.dart';
 import 'components/availability_tab_view.dart';
 import 'components/upcoming_bookings_tab_view.dart';
-import '../../membership/views/membership_content_view.dart';
 
 class ProviderBookingsScreen extends StatelessWidget {
   const ProviderBookingsScreen({super.key});
@@ -21,7 +20,6 @@ class ProviderBookingsScreen extends StatelessWidget {
       const RequestsTabView(),
       const AvailabilityTabView(),
       const UpcomingTabView(),
-      const MembershipContentView(),
     ];
 
     return Obx(() => Scaffold(

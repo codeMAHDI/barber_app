@@ -17,7 +17,7 @@ class ConfirmationDialog {
       Dialog(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
-          side: const BorderSide(color: Colors.green, width: 2),
+          side: const BorderSide(color: Colors.black, width: 0),
         ),
         backgroundColor: AppColors.white,
         child: Padding(

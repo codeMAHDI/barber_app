@@ -34,7 +34,7 @@ class AboutUsScreen extends StatelessWidget {
         children: [
           CustomText(
             text: "$index. ",
-            fontSize: 14,
+            fontSize: 12,
             fontWeight: FontWeight.w400,
             color: AppColors.black_03,
           ),

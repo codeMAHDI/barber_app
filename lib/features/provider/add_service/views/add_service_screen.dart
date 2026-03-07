@@ -63,7 +63,6 @@ class AddServiceScreen extends StatelessWidget {
                     isDens: true,
                     fillColor: Colors.transparent,
                     fieldBorderColor: Colors.transparent,
-                    // Bottom border only
                   ),
                   Divider(color: AppColors.black_03, thickness: 1),
                   _buildSubText(AppStrings.serviceNameSub),
@@ -129,8 +128,7 @@ class AddServiceScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(24.r),
                       border: Border.all(
                         color: AppColors.gery2.withAlpha(50),
-                        style: BorderStyle
-                            .solid, // Using solid as dotted might require extra package
+                        style: BorderStyle.solid,
                         width: 1.5,
                       ),
                     ),
@@ -212,7 +210,6 @@ class AddServiceScreen extends StatelessWidget {
       fontSize: 12,
       fontWeight: FontWeight.bold,
       color: AppColors.black_03,
-
     );
   }
 

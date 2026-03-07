@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 
 class TermsOfConditionsScreen extends StatelessWidget {
@@ -13,19 +13,9 @@ class TermsOfConditionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: AppStrings.termsOfConditions,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.red,
-        ),
+      appBar: CustomRoyelAppbar(
+        titleName: AppStrings.termsOfConditions,
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),

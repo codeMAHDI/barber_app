@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_icons/app_icons.dart';
 import 'package:barber_app/features/provider/home/views/provider_home_screen.dart';
-import 'package:barber_app/features/customer/my_bookings/views/my_bookings_screen.dart';
+import 'package:barber_app/features/provider/bookings/views/provider_bookings_screen.dart';
+import 'package:barber_app/features/provider/services/views/provider_services_screen.dart';
 import 'package:barber_app/features/profile/views/profile_screen.dart';
 
 import 'provider_nav_controller.dart';
@@ -18,11 +19,8 @@ class ProviderNavBar extends StatelessWidget {
 
     final List<Widget> screens = [
       const ProviderHomeScreen(),
-      const MyBookingsScreen(),
-      const Scaffold(
-          body: Center(
-              child: Text(
-                  'Service coming soon'))), // Placeholder for Service screen
+      const ProviderBookingsScreen(),
+      const ProviderServicesScreen(),
       const ProfileScreen(),
     ];
 

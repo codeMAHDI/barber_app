@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import '../view_models/profile_controller.dart';
 
@@ -16,19 +17,9 @@ class AccountSettingsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: AppStrings.accountSettingsTitle,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.red,
-        ),
+      appBar: CustomRoyelAppbar(
+        titleName: AppStrings.accountSettingsTitle,
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),

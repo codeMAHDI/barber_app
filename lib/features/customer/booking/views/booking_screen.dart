@@ -6,6 +6,7 @@ import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import '../view_models/booking_controller.dart';
 
@@ -22,20 +23,9 @@ class BookingScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: AppStrings.haircut,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black_03,
-        ),
+      appBar: CustomRoyelAppbar(
+        titleName: AppStrings.haircut,
+        leftIcon: true,
       ),
       body: SafeArea(
         child: Column(

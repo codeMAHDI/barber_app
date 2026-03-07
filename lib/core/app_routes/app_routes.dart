@@ -19,6 +19,11 @@ import 'package:barber_app/features/customer/booking_details/views/booking_detai
 /// ======================== PROVIDER ROLE ========================
 import 'package:barber_app/features/provider/build_profile/views/build_profile_screen.dart';
 import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_bar.dart';
+import 'package:barber_app/features/provider/membership/views/membership_screen.dart';
+import 'package:barber_app/features/provider/add_service/views/add_service_screen.dart';
+import 'package:barber_app/features/provider/add_service/views/seat_capacity_screen.dart';
+import 'package:barber_app/features/provider/add_service/views/seat_availability_screen.dart';
+import 'package:barber_app/features/provider/add_service/views/service_success_screen.dart';
 
 /// ======================== SHARED (Profile - Both Roles) ========================
 import 'package:barber_app/features/profile/views/profile_screen.dart';
@@ -49,6 +54,11 @@ class AppRoutes {
   /// ==================== PROVIDER ROLE ROUTES ====================
   static const String buildProfileScreen = "/build_profile_screen";
   static const String providerNavBar = "/provider_nav_bar";
+  static const String membershipScreen = "/membership_screen";
+  static const String addServiceScreen = "/add_service_screen";
+  static const String seatCapacityScreen = "/seat_capacity_screen";
+  static const String seatAvailabilityScreen = "/seat_availability_screen";
+  static const String serviceSuccessScreen = "/service_success_screen";
 
   /// ==================== SHARED ROUTES (Profile - Both Roles) ====================
   static const String profileScreen = "/profile_screen";
@@ -65,27 +75,42 @@ class AppRoutes {
     GetPage(name: onboardingScreen, page: () => const OnboardingScreen()),
     GetPage(name: selectRoleScreen, page: () => const SelectRoleScreen()),
     GetPage(name: authScreen, page: () => const AuthScreen()),
-    GetPage(name: forgotPasswordScreen, page: () => const ForgotPasswordScreen()),
+    GetPage(
+        name: forgotPasswordScreen, page: () => const ForgotPasswordScreen()),
     GetPage(name: verifyOtpScreen, page: () => const VerifyOtpScreen()),
-    GetPage(name: setNewPasswordScreen, page: () => const SetNewPasswordScreen()),
+    GetPage(
+        name: setNewPasswordScreen, page: () => const SetNewPasswordScreen()),
 
     /// ==================== CUSTOMER PAGES ====================
     GetPage(name: customerNavBar, page: () => const CustomerNavBar()),
     GetPage(name: salonDetailsScreen, page: () => const SalonDetailsScreen()),
     GetPage(name: bookingScreen, page: () => const BookingScreen()),
     GetPage(name: bookingStatusScreen, page: () => const BookingStatusScreen()),
-    GetPage(name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
+    GetPage(
+        name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
 
     /// ==================== PROVIDER PAGES ====================
     GetPage(name: buildProfileScreen, page: () => const BuildProfileScreen()),
     GetPage(name: providerNavBar, page: () => const ProviderNavBar()),
+    GetPage(name: membershipScreen, page: () => const MembershipScreen()),
+    GetPage(name: addServiceScreen, page: () => const AddServiceScreen()),
+    GetPage(name: seatCapacityScreen, page: () => const SeatCapacityScreen()),
+    GetPage(
+        name: seatAvailabilityScreen,
+        page: () => const SeatAvailabilityScreen()),
+    GetPage(
+        name: serviceSuccessScreen, page: () => const ServiceSuccessScreen()),
 
     /// ==================== SHARED PAGES (Profile - Both Roles) ====================
     GetPage(name: profileScreen, page: () => const ProfileScreen()),
     GetPage(name: editProfileScreen, page: () => const EditProfileScreen()),
-    GetPage(name: accountSettingsScreen, page: () => const AccountSettingsScreen()),
-    GetPage(name: changePasswordScreen, page: () => const ChangePasswordScreen()),
-    GetPage(name: termsOfConditionsScreen, page: () => const TermsOfConditionsScreen()),
+    GetPage(
+        name: accountSettingsScreen, page: () => const AccountSettingsScreen()),
+    GetPage(
+        name: changePasswordScreen, page: () => const ChangePasswordScreen()),
+    GetPage(
+        name: termsOfConditionsScreen,
+        page: () => const TermsOfConditionsScreen()),
     GetPage(name: aboutUsScreen, page: () => const AboutUsScreen()),
     GetPage(name: privacyPolicyScreen, page: () => const PrivacyPolicyScreen()),
   ];

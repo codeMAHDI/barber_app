@@ -6,6 +6,7 @@ import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_icons/app_icons.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import '../widgets/role_card.dart';
 
 class SelectRoleScreen extends StatelessWidget {
@@ -15,13 +16,8 @@ class SelectRoleScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.black_03),
-          onPressed: () => Get.back(),
-        ),
+      appBar: CustomRoyelAppbar(
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         child: Padding(

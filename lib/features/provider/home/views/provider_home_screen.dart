@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:barber_app/core/app_routes/app_routes.dart';
+import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
+import 'package:barber_app/features/provider/bookings/view_models/provider_bookings_controller.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
@@ -59,7 +63,7 @@ class ProviderHomeScreen extends StatelessWidget {
                       border: Border.all(color: AppColors.gery2.withAlpha(40)),
                     ),
                     child: SvgPicture.asset(
-                      AppIcons.chatIcon,
+                      AppIcons.notification,
                       width: 22.w,
                       height: 22.w,
                       colorFilter: const ColorFilter.mode(
@@ -85,13 +89,16 @@ class ProviderHomeScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: _buildStatCard(
-                      icon: Icons.workspace_premium_outlined,
-                      iconColor: const Color(0xFF2E7D5A),
-                      iconBgColor: const Color(0xFFE8F5EE),
-                      label: AppStrings.membershipLabel,
-                      value: AppStrings.bronze,
-                      isNumber: false,
+                    child: GestureDetector(
+                      onTap: () => Get.toNamed(AppRoutes.membershipScreen),
+                      child: _buildStatCard(
+                        icon: Icons.workspace_premium_outlined,
+                        iconColor: const Color(0xFF2E7D5A),
+                        iconBgColor: const Color(0xFFE8F5EE),
+                        label: AppStrings.membershipLabel,
+                        value: AppStrings.bronze,
+                        isNumber: false,
+                      ),
                     ),
                   ),
                 ],
@@ -100,13 +107,28 @@ class ProviderHomeScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: _buildStatCard(
-                      icon: Icons.access_time,
-                      iconColor: const Color(0xFFE8734A),
-                      iconBgColor: const Color(0xFFFFF0EB),
-                      label: AppStrings.pendingRequests,
-                      value: "3",
-                      isNumber: true,
+                    child: GestureDetector(
+                      onTap: () {
+                        // Go to Bookings Tab (index 1)
+                        if (Get.isRegistered<ProviderNavController>()) {
+                          Get.find<ProviderNavController>().changeIndex(1);
+                        }
+                        // Set Provider Bookings Tab to Requests (index 0)
+                        if (Get.isRegistered<ProviderBookingsController>()) {
+                          Get.find<ProviderBookingsController>()
+                              .onTabChanged(0);
+                        } else {
+                          Get.put(ProviderBookingsController()).onTabChanged(0);
+                        }
+                      },
+                      child: _buildStatCard(
+                        icon: Icons.access_time,
+                        iconColor: const Color(0xFFE8734A),
+                        iconBgColor: const Color(0xFFFFF0EB),
+                        label: AppStrings.pendingRequests,
+                        value: "3",
+                        isNumber: true,
+                      ),
                     ),
                   ),
                   SizedBox(width: 12.w),

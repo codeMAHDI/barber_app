@@ -7,17 +7,21 @@ import '../custom_text/custom_text.dart';
 class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String? titleName;
   final String? rightIcon;
+  final IconData? rightIconData;
   final void Function()? rightOnTap;
   final bool? leftIcon;
   final bool showAddButton;
+  final Color? titleColor;
 
   const CustomRoyelAppbar({
     super.key,
     this.titleName,
     this.rightIcon,
+    this.rightIconData,
     this.rightOnTap,
     this.leftIcon = false,
     this.showAddButton = false,
+    this.titleColor,
   });
 
   @override
@@ -29,7 +33,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       scrolledUnderElevation: 0,
       actions: [
-        // Right icon (if provided)
+        // Right icon (if provided string)
         if (rightIcon != null)
           IconButton(
             onPressed: rightOnTap,
@@ -39,6 +43,13 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
               width: 32,
               imageColor: AppColors.white,
             ),
+          ),
+
+        // Right icon (if provided IconData)
+        if (rightIconData != null)
+          IconButton(
+            onPressed: rightOnTap,
+            icon: Icon(rightIconData, color: AppColors.gery2, size: 24.w),
           ),
 
         // Add button (if showAddButton is true)
@@ -70,7 +81,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
         text: titleName ?? "",
         fontSize: 24.w,
         fontWeight: FontWeight.w700,
-        color: AppColors.red,
+        color: titleColor ?? AppColors.red,
       ),
     );
   }

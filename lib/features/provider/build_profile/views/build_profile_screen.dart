@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import '../view_models/build_profile_controller.dart';
 
@@ -17,20 +18,9 @@ class BuildProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF9F9FB),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F9FB),
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: AppStrings.buildYourProfile,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black_03,
-        ),
+      appBar: CustomRoyelAppbar(
+        titleName: AppStrings.buildYourProfile,
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),

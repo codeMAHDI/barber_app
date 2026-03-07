@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
-import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 
 import '../widgets/filter_chip_widget.dart';
@@ -18,22 +18,8 @@ class CustomerHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF9F9FB),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F9FB),
-        elevation: 0,
-        title: CustomText(
-          text: "Marketplace",
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black_03,
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.notifications_none_rounded,
-                color: AppColors.black_03),
-            onPressed: () {},
-          ),
-        ],
+      appBar: CustomRoyelAppbar(
+        titleName: "Marketplace",
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w),

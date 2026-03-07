@@ -227,4 +227,130 @@ class AppStrings {
   static const String emilyDavis = "Emily Davis";
   static const String hybridLashFill = "Hybrid Lash Fill";
   static const String pending = "PENDING";
+
+  ///========================== Membership Screen =====================//
+  static const String membership = "Membership";
+  static const String upgradeYourImpact = "Upgrade Your Impact";
+  static const String upgradeYourImpactDesc =
+      "Choose a premium tier to unlock advanced tools and connect with more customers instantly.";
+
+  static const String freeTrial = "FREE TRIAL";
+  static const String start14DayTrial = "Start 14-Day Trial";
+  static const String basicProfileVisibility = "Basic profile visibility";
+  static const String standardLeadResponse = "Standard lead response";
+  static const String verifiedBadge = "Verified Badge";
+
+  static const String silver = "SILVER";
+  static const String subscribeNow = "Subscribe Now";
+  static const String increasedSearchVisibility = "Increased search visibility";
+  static const String essentialMarketingTools = "Essential marketing tools";
+  static const String emailSupport = "Email support (24h)";
+
+  static const String recommended = "RECOMMENDED";
+  static const String gold = "GOLD";
+  static const String getPriorityAccess = "Get Priority Access";
+  static const String priorityVisibility = "Priority Visibility (Top 3)";
+  static const String advancedLeadAnalytics = "Advanced Lead Analytics";
+  static const String customProfileBrandedPage = "Custom Profile Branded Page";
+  static const String instantChatWithLeads = "Instant Chat with Leads";
+
+  static const String platinum = "PLATINUM";
+  static const String elite = "ELITE";
+  static const String joinTheElite = "Join the Elite";
+  static const String maximumGlobalExposure = "Maximum Global Exposure";
+  static const String dedicatedAccountManager = "Dedicated Account Manager";
+  static const String earlyAccessToBetaFeatures =
+      "Early Access to Beta Features";
+  static const String zeroBookingCommissions = "Zero Booking Commissions";
+
+  static const String getTheVerifiedBadge = "Get the Verified Badge";
+  static const String verifiedBadgeDesc =
+      "Verified providers see an average 85% increase in customer trust and a 2x higher conversion rate on leads.";
+  static const String learnMoreAboutVerification =
+      "LEARN MORE ABOUT VERIFICATION";
+
+  ///========================== Provider Bookings =====================//
+  static const String pendingRequest = "Pending Request";
+  static const String providerAvailability = "Provider Availability";
+  static const String upcomingBookingsTab = "Upcoming Bookings";
+  static const String requests = "Requests";
+  static const String availability = "Availability";
+  static const String newRequests = "New Requests";
+  static const String accept = "Accept";
+  static const String decline = "Decline";
+  static const String availableToday = "Available Today";
+  static const String acceptingNewAppointments = "Accepting new appointments";
+  static const String todaysSchedule = "Today's Schedule";
+  static const String slotsActive = "SLOTS ACTIVE";
+  static const String overlapsWithMorningSession =
+      "Overlaps with Morning Session";
+  static const String customersCanOnlyBookYou =
+      "Customers can only book you during these active time slots. Make sure to account for travel time between locations.";
+  static const String addNewTimeSlot = "Add New Time Slot";
+  static const String morningSession = "Morning Session";
+  static const String lunchSession = "Lunch Session";
+  static const String afternoonBlock = "Afternoon Block";
+  static const String thisWeek = "This Week";
+  static const String allBookings = "All Bookings";
+  static const String totalBookingsToday = "Total Bookings Today: ";
+  static const String viewAppointmentDetails = "View Appointment Details";
+  static const String optimizeRouteToday = "Optimize Route Today";
+
+  ///========================== Provider Services =====================//
+  static const String ourServices = "Our Services";
+  static const String searchForAService = "Search for a service...";
+  static const String allServices = "All Services";
+  static const String barber = "Barber";
+  static const String lashes = "Lashes";
+  static const String massage = "Massage";
+  static const String facial = "Facial";
+
+  ///========================== Add Service Flow =====================//
+  static const String addService = "Add Service";
+  static const String serviceDetails = "Service Details";
+  static const String defineSpecifics =
+      "Define the specifics of your luxury offering.";
+  static const String serviceNameAllCaps = "SERVICE NAME";
+  static const String serviceNameHint = "e.g. Signature Bridal Transformation";
+  static const String serviceNameSub =
+      "This will be the main title clients see on your profile.";
+  static const String priceAllCaps = "PRICE";
+  static const String priceHint = "75.00";
+  static const String priceSub = "Visible to clients during booking.";
+  static const String durationAllCaps = "DURATION";
+  static const String durationHint = "60";
+  static const String durationUnit = "Minutes";
+  static const String durationSub = "Estimated time for the appointment.";
+  static const String coverImage = "COVER IMAGE";
+  static const String uploadHighResPreview = "Upload a high-resolution preview";
+  static const String saveAndContinue = "Save & Continue";
+  static const String luxuryClientsValueTransparency =
+      "Luxury clients value transparency. High-quality descriptions and clear pricing increase booking rates by ";
+
+  static const String defineYourCapacity = "Define your capacity";
+  static const String howManyBookingsCanYouAccept =
+      "How many bookings can you accept per time slot?";
+  static const String seats = "SEATS";
+  static const String settingCapacityHelpsYouManageFlow =
+      "Setting a capacity helps you manage your flow and avoid overbooking during peak hours.";
+  static const String confirmCapacity = "Confirm Capacity";
+
+  static const String seatAvailability = "Seat Availability";
+  static const String noSlotsAddedYet = "No slots added yet";
+  static const String providersWithTomorrowSlotsGetMore =
+      "Providers with tomorrow slots get 30% more bookings.";
+  static const String addAvailability = "ADD AVAILABILITY";
+  static const String copyFromToday = "Copy from Today";
+  static const String standard9To5 = "Standard 9-5";
+  static const String saturday = "Saturday";
+  static const String saveAvailability = "Save Availability";
+  static const String visibleToClientsImmediatelyAfterSaving =
+      "VISIBLE TO CLIENTS IMMEDIATELY AFTER SAVING";
+  static const String addSlot = "Add Slot";
+
+  static const String serviceIsLive = "Service is Live!";
+  static const String yourServiceHasBeenSuccessfullyPublished =
+      "Your service has been successfully published and is now visible to clients in the marketplace.";
+  static const String backToDashboard = "Back to Dashboard";
+  static const String viewServiceList = "View Service List";
 }

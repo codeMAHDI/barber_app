@@ -58,4 +58,5 @@ class AppIcons {
   static const String emergencyContact = "$basePath/emergency_contact.svg";
   static const String stripe = "$basePath/stripe.svg";
   static const String verifiedBadge = "$basePath/verified.png";
+  static const String notification = "$basePath/notification.svg";
 }

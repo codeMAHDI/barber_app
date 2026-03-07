@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:barber_app/core/theme/app_colors.dart';
+import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+
+class ServiceCard extends StatelessWidget {
+  final String price;
+  final String duration;
+  final String serviceName;
+  final String category;
+  final String location;
+  final String description;
+  final String imagePath;
+  final VoidCallback? onTap;
+
+  const ServiceCard({
+    super.key,
+    required this.price,
+    required this.duration,
+    required this.serviceName,
+    required this.category,
+    required this.location,
+    required this.description,
+    required this.imagePath,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.only(bottom: 16.h),
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(24.r),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withAlpha(5),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Price and Duration
+                  Row(
+                    children: [
+                      CustomText(
+                        text: "$price • $duration",
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.red,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+
+                  // Service Name
+                  CustomText(
+                    text: serviceName,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.black_03,
+                  ),
+                  SizedBox(height: 4.h),
+
+                  // Category and Location
+                  CustomText(
+                    text: "$category • $location",
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greyShade,
+                  ),
+                  SizedBox(height: 8.h),
+
+                  // Description
+                  CustomText(
+                    text: description,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.gery2,
+                    maxLines: 2,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 16.w),
+
+            // Image
+            ClipOval(
+              child: Image.asset(
+                imagePath,
+                width: 70.w,
+                height: 70.w,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

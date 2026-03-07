@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 import '../view_models/my_bookings_controller.dart';
@@ -19,47 +20,15 @@ class MyBookingsScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         backgroundColor: const Color(0xFFF9F9FB),
-        appBar: AppBar(
-          backgroundColor: AppColors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: Container(
-              padding: EdgeInsets.all(8.r),
-              decoration: BoxDecoration(
-                color: AppColors.red.withAlpha(20),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.arrow_back, color: AppColors.red, size: 20.sp),
-            ),
-            onPressed: () {
-              // Just in case it's reached via push, though it's typically a main tab
-              if (Get.previousRoute.isNotEmpty) Get.back();
-            },
-          ),
-          centerTitle: true,
-          title: CustomText(
-            text: AppStrings.myBookings,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black_03,
-          ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 16.w),
-              child: Container(
-                padding: EdgeInsets.all(6.r),
-                decoration: BoxDecoration(
-                  color: AppColors.gery2.withAlpha(30),
-                  shape: BoxShape.circle,
-                ),
-                child:
-                    Icon(Icons.more_horiz, color: AppColors.gery2, size: 20.sp),
-              ),
-            ),
-          ],
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(60.h),
-            child: Container(
+        appBar: CustomRoyelAppbar(
+          titleName: AppStrings.myBookings,
+          leftIcon: true,
+        ),
+        body: Column(
+          children: [
+            // TabBar
+            Container(
+              color: AppColors.white,
               alignment: Alignment.centerLeft,
               child: TabBar(
                 isScrollable: true,
@@ -81,15 +50,18 @@ class MyBookingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            // Upcoming Tab
-            _buildUpcomingList(),
+            // TabBarView
+            Expanded(
+              child: TabBarView(
+                children: [
+                  // Upcoming Tab
+                  _buildUpcomingList(),
 
-            // History Tab (similar UI)
-            _buildHistoryList(),
+                  // History Tab (similar UI)
+                  _buildHistoryList(),
+                ],
+              ),
+            ),
           ],
         ),
       ),

@@ -29,14 +29,14 @@ class CustomerHomeScreen extends StatelessWidget {
             SizedBox(height: 10.h),
             // Search Bar
             CustomTextField(
-              hintText: "Search lashes, barber, nails...",
+              hintText: "Search",
               fillColor: AppColors.white,
               fieldBorderRadius: 24.r,
               fieldBorderColor: AppColors.gery2.withAlpha(30),
               prefixIcon: Icon(Icons.search, color: AppColors.greyShade),
               inputTextStyle:
                   TextStyle(color: AppColors.black_03, fontSize: 14.sp),
-              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14.sp),
+              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16.sp),
               isDens: true,
             ),
             SizedBox(height: 16.h),

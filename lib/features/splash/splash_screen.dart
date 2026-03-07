@@ -64,11 +64,10 @@ class _SplashScreenState extends State<SplashScreen>
                     Image.asset(
                       AppImages.logo,
                       width: 400.w,
-                      height: 400,// Slightly larger logo for premium feel
+                      height: 400,
                       fit: BoxFit.contain,
                     ),
                     SizedBox(height: 24.h),
-                    // Adding a subtle loading indicator
                     SizedBox(
                       width: 45.w,
                       height: 45.w,

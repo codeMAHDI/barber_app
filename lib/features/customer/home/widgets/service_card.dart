@@ -47,12 +47,12 @@ class ServiceCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16.r),
-                    topRight: Radius.circular(16.r),
+                    topLeft: Radius.circular(20.r),
+                    topRight: Radius.circular(20.r),
                   ),
                   child: Image.asset(
                     imagePath,
-                    height: 180.h,
+                    height: 256.h,
                     width: double.infinity,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
@@ -77,8 +77,8 @@ class ServiceCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.star_rounded,
-                            color: Colors.orange, size: 16.sp),
+                        Icon(Icons.star_border,
+                            color: Colors.orange, size: 20.sp),
                         SizedBox(width: 4.w),
                         CustomText(
                           text: rating,
@@ -99,7 +99,9 @@ class ServiceCard extends StatelessWidget {
                 children: [
                   CustomText(
                     text: title,
-                    fontSize: 18,
+                    fontSize: 20,
+                    maxLines: 5,
+                    textAlign: TextAlign.start,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),

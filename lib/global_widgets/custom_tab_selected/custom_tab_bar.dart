@@ -10,7 +10,7 @@ class CustomTabBar extends StatelessWidget {
   final Color? textColor;
   final bool? isTextColorActive;
   final bool? isPadding;
-
+  final Color? activeTextColor;
 
   const CustomTabBar({
     super.key,
@@ -22,6 +22,7 @@ class CustomTabBar extends StatelessWidget {
     this.textColor,
     this.isTextColorActive = false,
     this.isPadding = true,
+    this.activeTextColor,
   });
 
   @override
@@ -60,10 +61,10 @@ class CustomTabBar extends StatelessWidget {
                 tabs[index],
                 style: GoogleFonts.inter(
                   color: selectedIndex == index
-                      ? selectedColor
+                      ? (activeTextColor ?? selectedColor)
                       : isTextColorActive!
-                      ? textColor
-                      : unselectedColor,
+                          ? textColor
+                          : unselectedColor,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),

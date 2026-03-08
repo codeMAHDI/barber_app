@@ -1,4 +1,4 @@
-package com.example.barber_pp
+package com.example.barber_app
 
 import io.flutter.embedding.android.FlutterActivity
 

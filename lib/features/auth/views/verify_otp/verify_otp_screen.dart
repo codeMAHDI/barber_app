@@ -18,7 +18,7 @@ class VerifyOtpScreen extends StatelessWidget {
     final otpController = TextEditingController();
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w),

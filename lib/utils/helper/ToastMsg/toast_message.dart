@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+
+import '../../../core/theme/app_colors.dart';
 void showCustomSnackBar(String? message, {bool isError = true}) {
   if (message != null && message.isNotEmpty) {
     Fluttertoast.showToast(
@@ -7,7 +9,7 @@ void showCustomSnackBar(String? message, {bool isError = true}) {
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.TOP,
         timeInSecForIosWeb: 1,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         textColor: isError ? Colors.red : Colors.green,
      /* msg: message,
       toastLength: Toast.LENGTH_LONG,

@@ -17,7 +17,7 @@ class ProviderServicesScreen extends StatelessWidget {
     final controller = Get.put(ProviderServicesController());
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.ourServices,
         titleColor: AppColors.black_03,

@@ -19,7 +19,7 @@ class ProfileScreen extends StatelessWidget {
     final controller = Get.put(ProfileController());
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.myProfile,
       ),

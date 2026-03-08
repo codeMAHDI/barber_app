@@ -17,7 +17,7 @@ class SetNewPasswordScreen extends StatelessWidget {
     final controller = Get.find<AuthController>();
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w),

@@ -8,6 +8,7 @@ class AppColors {
   static const Color gery2 = Color(0xff94A3BB);
   static const Color black_02 = Color(0xff181818);
   static const Color white = Color(0xffFFFFFF);
+  static const Color background = Color(0xffF8F5F5);
   static const Color white_50 = Color(0xffF1F1F2);
   static const Color green = Color(0xff008000);
   static const Color black_80 = Color(0xff181818);

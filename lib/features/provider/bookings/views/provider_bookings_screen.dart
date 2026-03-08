@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/global_widgets/custom_pill_tab_bar/custom_pill_tab_bar.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../view_models/provider_bookings_controller.dart';
 import '../widgets/requests_tab_view.dart';
 import '../widgets/availability_tab_view.dart';
@@ -23,7 +24,7 @@ class ProviderBookingsScreen extends StatelessWidget {
     ];
 
     return Obx(() => Scaffold(
-          backgroundColor: const Color(0xFFF9F9FB),
+          backgroundColor: AppColors.background,
           appBar: CustomRoyelAppbar(
             titleName: controller.screenTitle,
             leftIcon: true,

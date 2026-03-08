@@ -17,7 +17,7 @@ class BuildProfileScreen extends StatelessWidget {
     final controller = Get.put(BuildProfileController());
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.buildYourProfile,
         leftIcon: true,

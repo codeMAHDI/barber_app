@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
+import '../../../../core/theme/app_colors.dart';
 import 'membership_content_view.dart';
 
 class MembershipScreen extends StatelessWidget {
@@ -9,7 +10,7 @@ class MembershipScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.membership,
         leftIcon: true,

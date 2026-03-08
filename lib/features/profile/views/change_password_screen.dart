@@ -17,7 +17,7 @@ class ChangePasswordScreen extends StatelessWidget {
     final controller = Get.find<ProfileController>();
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.changePassword,
         leftIcon: true,

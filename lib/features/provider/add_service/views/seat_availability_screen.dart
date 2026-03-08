@@ -21,7 +21,7 @@ class SeatAvailabilityScreen extends StatelessWidget {
     final controller = Get.find<AddServiceController>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.seatAvailability,
         titleColor: AppColors.black_03,

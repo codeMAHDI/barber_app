@@ -16,7 +16,7 @@ class ServiceSuccessScreen extends StatelessWidget {
     final controller = Get.find<AddServiceController>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

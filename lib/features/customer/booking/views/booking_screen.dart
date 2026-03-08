@@ -23,7 +23,7 @@ class BookingScreen extends StatelessWidget {
     final tomorrowTimes = ["11:00 AM", "12:30 PM", "2:00 PM", "4:30 PM"];
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.haircut,
         leftIcon: true,

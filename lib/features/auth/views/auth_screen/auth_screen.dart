@@ -20,7 +20,7 @@ class AuthScreen extends StatelessWidget {
     final controller = Get.put(AuthController());
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w),

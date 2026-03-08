@@ -20,7 +20,7 @@ class BookingStatusScreen extends StatelessWidget {
     final controller = Get.put(BookingStatusController());
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.bookingStatus,
         leftIcon: true,

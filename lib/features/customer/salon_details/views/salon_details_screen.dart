@@ -19,7 +19,7 @@ class SalonDetailsScreen extends StatelessWidget {
     final controller = Get.put(SalonDetailsController());
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: AppColors.background,
       bottomNavigationBar: Container(
         padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w,
             MediaQuery.of(context).padding.bottom > 0 ? 0 : 32.h),

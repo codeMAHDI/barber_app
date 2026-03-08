@@ -35,13 +35,13 @@ class MyApp extends StatelessWidget {
       designSize: const Size(428, 926),
       child: GetMaterialApp(
         theme: ThemeData(
-          scaffoldBackgroundColor: AppColors.white,
+          scaffoldBackgroundColor: AppColors.background,
           appBarTheme: const AppBarTheme(
             //surfaceTintColor: AppColors.brinkPink,
             toolbarHeight: 65,
             elevation: 0,
             centerTitle: true,
-            backgroundColor: AppColors.white,
+            backgroundColor: AppColors.background,
             iconTheme: IconThemeData(
               color: AppColors.white,
             ),

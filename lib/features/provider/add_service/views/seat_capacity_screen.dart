@@ -29,19 +29,19 @@ class SeatCapacityScreen extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(24.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF0EB),
-                shape:
-                    BoxShape.circle, // Approximating the squircle with a circle
-                borderRadius: null,
+                color:
+                    AppColors.red.withAlpha(15), // Light pinkish-red background
+                borderRadius: BorderRadius.circular(
+                    24.r),
               ),
-              child: Icon(Icons.people, color: AppColors.red, size: 40.sp),
+              child: Icon(Icons.people, color: AppColors.red, size: 48.sp),
             ),
             SizedBox(height: 24.h),
 
             // Titles
             CustomText(
               text: AppStrings.defineYourCapacity,
-              fontSize: 28,
+              fontSize: 30,
               fontWeight: FontWeight.w900,
               color: AppColors.black_03,
               textAlign: TextAlign.center,
@@ -52,6 +52,7 @@ class SeatCapacityScreen extends StatelessWidget {
               fontSize: 16,
               fontWeight: FontWeight.w400,
               color: AppColors.greyShade,
+              maxLines: 10,
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 48.h),
@@ -60,7 +61,7 @@ class SeatCapacityScreen extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: Color(0xffF8F5F5),
                 borderRadius: BorderRadius.circular(50.r),
                 border: Border.all(color: AppColors.gery2.withAlpha(50)),
               ),
@@ -93,7 +94,7 @@ class SeatCapacityScreen extends StatelessWidget {
                     children: [
                       Obx(() => CustomText(
                             text: controller.capacity.value.toString(),
-                            fontSize: 48,
+                            fontSize: 60,
                             fontWeight: FontWeight.bold,
                             color: AppColors.black_03,
                           )),
@@ -135,8 +136,8 @@ class SeatCapacityScreen extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(20.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF0EB),
-                borderRadius: BorderRadius.circular(24.r),
+                color: const Color(0xFFFFEEEE),
+                borderRadius: BorderRadius.circular(9999.r),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,16 +145,17 @@ class SeatCapacityScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: 2.h),
                     child: Icon(Icons.info_outline,
-                        color: AppColors.red, size: 20.sp),
+                        color: AppColors.red, size: 25.sp),
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
                     child: CustomText(
                       text: AppStrings.settingCapacityHelpsYouManageFlow,
                       fontSize: 14,
+                      textAlign: TextAlign.start,
                       color: AppColors.greyShade,
                       fontWeight: FontWeight.w400,
-                      maxLines: 3,
+                      maxLines: 10,
                     ),
                   ),
                 ],
@@ -168,6 +170,7 @@ class SeatCapacityScreen extends StatelessWidget {
               title: AppStrings.confirmCapacity,
               fillColor: AppColors.red,
               textColor: AppColors.white,
+              borderRadius: 100,
             ),
             SizedBox(height: 24.h),
           ],

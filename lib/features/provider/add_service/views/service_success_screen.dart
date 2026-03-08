@@ -23,9 +23,8 @@ class ServiceSuccessScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            onPressed: Get
-                .back, // This assumes back just pops one screen to availability
-            icon: Icon(Icons.close, color: AppColors.black_03, size: 28.sp),
+            onPressed: Get.back, // This assumes back just pops one screen to availability
+            icon: Icon(Icons.close, color: AppColors.black_03, size: 30.sp),
           ),
           SizedBox(width: 16.w),
         ],
@@ -56,7 +55,7 @@ class ServiceSuccessScreen extends StatelessWidget {
               child: Icon(
                 Icons.check,
                 color: AppColors.red,
-                size: 64.sp,
+                size: 80.sp,
               ),
             ),
             SizedBox(height: 40.h),
@@ -64,7 +63,7 @@ class ServiceSuccessScreen extends StatelessWidget {
             // Titles
             CustomText(
               text: AppStrings.serviceIsLive,
-              fontSize: 32,
+              fontSize: 36,
               fontWeight: FontWeight.w900,
               color: AppColors.black_03,
             ),
@@ -73,9 +72,10 @@ class ServiceSuccessScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: CustomText(
                 text: AppStrings.yourServiceHasBeenSuccessfullyPublished,
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: FontWeight.w400,
-                color: AppColors.greyShade,
+                maxLines: 20,
+                color: AppColors.greyShade.withAlpha(130),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -88,6 +88,8 @@ class ServiceSuccessScreen extends StatelessWidget {
               title: AppStrings.backToDashboard,
               fillColor: AppColors.red,
               textColor: AppColors.white,
+              fontSize: 18,
+              borderRadius: 100,
             ),
             SizedBox(height: 16.h),
 
@@ -97,6 +99,8 @@ class ServiceSuccessScreen extends StatelessWidget {
               title: AppStrings.viewServiceList,
               fillColor: Colors.transparent,
               textColor: AppColors.red,
+              borderRadius: 100,
+              fontSize: 18,
               isBorder: true,
             ),
             SizedBox(height: 32.h),

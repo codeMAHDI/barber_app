@@ -7,7 +7,7 @@ import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appba
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
 import 'package:barber_app/global_widgets/custom_pill_tab_bar/custom_pill_tab_bar.dart';
 import '../view_models/provider_services_controller.dart';
-import 'components/service_card.dart';
+import '../widgets/service_card.dart';
 
 class ProviderServicesScreen extends StatelessWidget {
   const ProviderServicesScreen({super.key});
@@ -33,9 +33,10 @@ class ProviderServicesScreen extends StatelessWidget {
             child: CustomTextField(
               textEditingController: controller.searchController,
               hintText: AppStrings.searchForAService,
+              hintStyle: TextStyle(color: AppColors.gery2,fontSize: 14),
               fillColor: AppColors.white,
               fieldBorderColor: AppColors.gery2.withAlpha(50),
-              prefixIcon: Icon(Icons.search, color: AppColors.red, size: 20.sp),
+              prefixIcon: Icon(Icons.search, color: AppColors.red, size: 24.sp),
               fieldBorderRadius: 24.r,
             ),
           ),
@@ -76,7 +77,7 @@ class ProviderServicesScreen extends StatelessWidget {
         onPressed: controller.onAddServiceTapped,
         backgroundColor: AppColors.red,
         shape: const CircleBorder(),
-        child: Icon(Icons.add, color: AppColors.white, size: 28.sp),
+        child: Icon(Icons.add, color: AppColors.white, size: 30.sp),
       ),
     );
   }

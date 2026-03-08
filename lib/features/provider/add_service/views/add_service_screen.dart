@@ -9,6 +9,8 @@ import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
 
 import '../view_models/add_service_controller.dart';
+import '../widgets/section_title_widget.dart';
+import '../widgets/sub_text_widget.dart';
 
 class AddServiceScreen extends StatelessWidget {
   const AddServiceScreen({super.key});
@@ -22,7 +24,6 @@ class AddServiceScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF9F9FB),
       appBar: CustomRoyelAppbar(
         titleName: AppStrings.addService,
-        titleColor: AppColors.black_03,
         leftIcon: true,
       ),
       body: SingleChildScrollView(
@@ -33,14 +34,15 @@ class AddServiceScreen extends StatelessWidget {
             // Header Content
             CustomText(
               text: AppStrings.serviceDetails,
-              fontSize: 24,
+              fontSize: 30,
               fontWeight: FontWeight.w900,
               color: AppColors.black_03,
             ),
             SizedBox(height: 8.h),
             CustomText(
               text: AppStrings.defineSpecifics,
-              fontSize: 14,
+              fontSize: 16,
+              maxLines: 5,
               fontWeight: FontWeight.w400,
               color: AppColors.greyShade,
             ),
@@ -56,8 +58,9 @@ class AddServiceScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildSectionTitle(AppStrings.serviceNameAllCaps),
+                  SectionTitleWidget(title: AppStrings.serviceNameAllCaps),
                   CustomTextField(
+                    hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14),
                     textEditingController: controller.serviceNameController,
                     hintText: AppStrings.serviceNameHint,
                     isDens: true,
@@ -65,19 +68,20 @@ class AddServiceScreen extends StatelessWidget {
                     fieldBorderColor: Colors.transparent,
                   ),
                   Divider(color: AppColors.black_03, thickness: 1),
-                  _buildSubText(AppStrings.serviceNameSub),
+                  SubTextWidget(text: AppStrings.serviceNameSub),
                   SizedBox(height: 24.h),
 
-                  _buildSectionTitle(AppStrings.priceAllCaps),
+                  SectionTitleWidget(title: AppStrings.priceAllCaps),
                   CustomTextField(
                     textEditingController: controller.priceController,
                     hintText: AppStrings.priceHint,
+                    hintStyle: TextStyle(color: AppColors.gery2, fontSize: 20),
                     prefixIcon: Padding(
                       padding: EdgeInsets.all(12.r),
                       child: Text("\$",
                           style: TextStyle(
                               color: AppColors.red,
-                              fontSize: 18.sp,
+                              fontSize: 20.sp,
                               fontWeight: FontWeight.bold)),
                     ),
                     isDens: true,
@@ -86,27 +90,24 @@ class AddServiceScreen extends StatelessWidget {
                     keyboardType: TextInputType.number,
                   ),
                   Divider(color: AppColors.gery2.withAlpha(50), thickness: 1),
-                  _buildSubText(AppStrings.priceSub),
+                  SubTextWidget(text: AppStrings.priceSub),
                   SizedBox(height: 24.h),
 
-                  _buildSectionTitle(AppStrings.durationAllCaps),
+                  SectionTitleWidget(title: AppStrings.durationAllCaps),
                   CustomTextField(
                     textEditingController: controller.durationController,
                     hintText: AppStrings.durationHint,
+                    hintStyle: TextStyle(
+                        color: AppColors.black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold),
                     suffixIcon: Padding(
                       padding: EdgeInsets.only(top: 14.h, right: 14.w),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 4.h),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF9F9FB),
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        child: CustomText(
-                          text: AppStrings.durationUnit,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      child: CustomText(
+                        text: AppStrings.durationUnit,
+                        fontSize: 14,
+                        color: AppColors.black,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     isDens: true,
@@ -115,17 +116,17 @@ class AddServiceScreen extends StatelessWidget {
                     keyboardType: TextInputType.number,
                   ),
                   Divider(color: AppColors.gery2.withAlpha(50), thickness: 1),
-                  _buildSubText(AppStrings.durationSub),
+                  SubTextWidget(text: AppStrings.durationSub),
                   SizedBox(height: 24.h),
 
-                  _buildSectionTitle(AppStrings.coverImage),
+                  SectionTitleWidget(title: AppStrings.coverImage),
                   SizedBox(height: 12.h),
                   Container(
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(vertical: 32.h),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF9F9F9),
-                      borderRadius: BorderRadius.circular(24.r),
+                      borderRadius: BorderRadius.circular(27.r),
                       border: Border.all(
                         color: AppColors.gery2.withAlpha(50),
                         style: BorderStyle.solid,
@@ -134,12 +135,12 @@ class AddServiceScreen extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        Icon(Icons.image,
-                            color: AppColors.black_03, size: 32.sp),
+                        Icon(Icons.image_outlined,
+                            color: AppColors.black_03, size: 40.sp),
                         SizedBox(height: 12.h),
                         CustomText(
                           text: AppStrings.uploadHighResPreview,
-                          fontSize: 12,
+                          fontSize: 14,
                           color: AppColors.greyShade,
                         )
                       ],
@@ -149,11 +150,25 @@ class AddServiceScreen extends StatelessWidget {
                   SizedBox(height: 32.h),
 
                   // Save and Continue Button
-                  CustomButton(
-                    onTap: controller.onSaveAndContinue,
-                    title: AppStrings.saveAndContinue,
-                    fillColor: AppColors.red,
-                    textColor: AppColors.white,
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.red.withAlpha(80),
+                          blurRadius: 20,
+                          spreadRadius: 2,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: CustomButton(
+                      onTap: controller.onSaveAndContinue,
+                      title: AppStrings.saveAndContinue,
+                      fillColor: AppColors.red,
+                      textColor: AppColors.white,
+                      borderRadius: 100,
+                    ),
                   ),
                 ],
               ),
@@ -162,6 +177,7 @@ class AddServiceScreen extends StatelessWidget {
 
             // Informational box
             Container(
+              height: 100,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
                 color: const Color(0xFFFFF0EB),
@@ -169,22 +185,22 @@ class AddServiceScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline, color: AppColors.red, size: 20.sp),
+                  Icon(Icons.info_outline, color: AppColors.red, size: 25.sp),
                   SizedBox(width: 12.w),
                   Expanded(
                     child: RichText(
                       text: TextSpan(
                         text: AppStrings.luxuryClientsValueTransparency,
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 14.sp,
                           color: AppColors.greyShade,
-                          height: 1.5,
+                          height: 1.7,
                         ),
                         children: [
                           TextSpan(
                             text: "40%",
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.bold,
                               color: AppColors.red,
                             ),
@@ -200,27 +216,6 @@ class AddServiceScreen extends StatelessWidget {
             SizedBox(height: 24.h),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSectionTitle(String title) {
-    return CustomText(
-      text: title,
-      fontSize: 12,
-      fontWeight: FontWeight.bold,
-      color: AppColors.black_03,
-    );
-  }
-
-  Widget _buildSubText(String text) {
-    return Padding(
-      padding: EdgeInsets.only(top: 8.h),
-      child: CustomText(
-        text: text,
-        fontSize: 11,
-        fontWeight: FontWeight.w400,
-        color: AppColors.greyShade,
       ),
     );
   }

@@ -55,39 +55,41 @@ class ServiceCard extends StatelessWidget {
                     children: [
                       CustomText(
                         text: "$price • $duration",
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.red,
                       ),
                     ],
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 10.h),
 
                   // Service Name
                   CustomText(
                     text: serviceName,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.w900,
+                    maxLines: 4,
                     color: AppColors.black_03,
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: 10.h),
 
                   // Category and Location
                   CustomText(
                     text: "$category • $location",
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: AppColors.greyShade,
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 10.h),
 
                   // Description
                   CustomText(
                     text: description,
-                    fontSize: 12,
+                    fontSize: 14,
+                    textAlign: TextAlign.start,
                     fontWeight: FontWeight.w400,
                     color: AppColors.gery2,
-                    maxLines: 2,
+                    maxLines: 20,
                   ),
                 ],
               ),
@@ -98,8 +100,8 @@ class ServiceCard extends StatelessWidget {
             ClipOval(
               child: Image.asset(
                 imagePath,
-                width: 70.w,
-                height: 70.w,
+                width: 80.w,
+                height: 80.w,
                 fit: BoxFit.cover,
               ),
             ),

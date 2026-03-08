@@ -298,7 +298,7 @@ class AppStrings {
 
   ///========================== Provider Services =====================//
   static const String ourServices = "Our Services";
-  static const String searchForAService = "Search for a service...";
+  static const String searchForAService = "Search for a service";
   static const String allServices = "All Services";
   static const String barber = "Barber";
   static const String lashes = "Lashes";

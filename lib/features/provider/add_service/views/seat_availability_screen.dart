@@ -8,6 +8,10 @@ import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
 
 import '../view_models/add_service_controller.dart';
+import '../widgets/day_header_widget.dart';
+import '../widgets/time_slot_widget.dart';
+import '../widgets/add_slot_button_widget.dart';
+import '../widgets/quick_action_widget.dart';
 
 class SeatAvailabilityScreen extends StatelessWidget {
   const SeatAvailabilityScreen({super.key});
@@ -28,22 +32,22 @@ class SeatAvailabilityScreen extends StatelessWidget {
         child: Column(
           children: [
             // Today Section
-            _buildDayHeader(AppStrings.today, "Oct 24"),
+            DayHeaderWidget(day: AppStrings.today, date: "Oct 24"),
             SizedBox(height: 16.h),
             Wrap(
               spacing: 12.w,
               runSpacing: 12.h,
               children: [
-                _buildTimeSlot("09:00 AM", isSelected: true),
-                _buildTimeSlot("10:30 AM"),
-                _buildTimeSlot("01:00 PM"),
-                _buildAddSlotButton(),
+                TimeSlotWidget(time: "09:00 AM", isSelected: true),
+                TimeSlotWidget(time: "10:30 AM"),
+                TimeSlotWidget(time: "01:00 PM"),
+                AddSlotButtonWidget(),
               ],
             ),
             SizedBox(height: 32.h),
 
             // Tomorrow Section
-            _buildDayHeader(AppStrings.tomorrow, "Oct 25"),
+            DayHeaderWidget(day: AppStrings.tomorrow, date: "Oct 25"),
             SizedBox(height: 16.h),
 
             // Empty state for tomorrow
@@ -58,16 +62,16 @@ class SeatAvailabilityScreen extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF0EB),
+                      color: const Color(0xFFF3DADA),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.edit_calendar,
+                    child: Icon(Icons.edit_calendar_rounded,
                         color: AppColors.red, size: 28.sp),
                   ),
                   SizedBox(height: 16.h),
                   CustomText(
                     text: AppStrings.noSlotsAddedYet,
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),
@@ -88,18 +92,18 @@ class SeatAvailabilityScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           vertical: 12.h, horizontal: 24.w),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF0EB),
+                        color: const Color(0xA1F1CBCB),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.add_circle_outline,
-                              color: AppColors.red, size: 18.sp),
+                              color: AppColors.red, size: 22.sp),
                           SizedBox(width: 8.w),
                           CustomText(
                             text: AppStrings.addAvailability,
-                            fontSize: 14,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: AppColors.red,
                           ),
@@ -115,15 +119,16 @@ class SeatAvailabilityScreen extends StatelessWidget {
             // Quick Actions
             Row(
               children: [
-                _buildQuickAction(AppStrings.copyFromToday),
+                QuickActionWidget(text: AppStrings.copyFromToday),
                 SizedBox(width: 12.w),
-                _buildQuickAction(AppStrings.standard9To5),
+                QuickActionWidget(text: AppStrings.standard9To5),
               ],
             ),
             SizedBox(height: 32.h),
 
             // Saturday Section
-            _buildDayHeader(AppStrings.saturday, "Oct 26", isFaded: true),
+            DayHeaderWidget(
+                day: AppStrings.saturday, date: "Oct 26", isFaded: true),
 
             SizedBox(height: 48.h),
 
@@ -133,111 +138,19 @@ class SeatAvailabilityScreen extends StatelessWidget {
               title: AppStrings.saveAvailability,
               fillColor: AppColors.red,
               textColor: AppColors.white,
+              borderRadius: 100,
             ),
             SizedBox(height: 16.h),
             CustomText(
               text: AppStrings.visibleToClientsImmediatelyAfterSaving,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: AppColors.greyShade,
+              color: AppColors.gery2,
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 24.h),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildDayHeader(String day, String date, {bool isFaded = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        CustomText(
-          text: day,
-          fontSize: 20,
-          fontWeight: FontWeight.w900,
-          color: isFaded ? AppColors.greyShade : AppColors.black_03,
-        ),
-        CustomText(
-          text: date,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: isFaded ? AppColors.red.withAlpha(150) : AppColors.red,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTimeSlot(String time, {bool isSelected = false}) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFFFF0EB) : AppColors.white,
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: isSelected
-              ? AppColors.red.withAlpha(100)
-              : AppColors.gery2.withAlpha(50),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.access_time,
-              color: isSelected ? AppColors.red : AppColors.black_03,
-              size: 16.sp),
-          SizedBox(width: 8.w),
-          CustomText(
-            text: time,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: isSelected ? AppColors.red : AppColors.black_03,
-          ),
-          if (isSelected) ...[
-            SizedBox(width: 8.w),
-            Icon(Icons.close, color: AppColors.red, size: 16.sp),
-          ]
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAddSlotButton() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(24.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.add, color: AppColors.red, size: 16.sp),
-          SizedBox(width: 8.w),
-          CustomText(
-            text: AppStrings.addSlot,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: AppColors.red,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickAction(String text) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(24.r),
-      ),
-      child: CustomText(
-        text: text,
-        fontSize: 12,
-        fontWeight: FontWeight.w500,
-        color: AppColors.greyShade,
       ),
     );
   }

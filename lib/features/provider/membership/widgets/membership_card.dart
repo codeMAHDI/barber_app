@@ -46,7 +46,7 @@ class MembershipCard extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.all(24.r),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: Color(0xffF8F5F5),
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
               color:
@@ -77,7 +77,7 @@ class MembershipCard extends StatelessWidget {
                       ),
                       child: CustomText(
                         text: topRightBadge!.toUpperCase(),
-                        fontSize: 10,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: AppColors.red,
                       ),
@@ -92,7 +92,7 @@ class MembershipCard extends StatelessWidget {
                 children: [
                   CustomText(
                     text: price,
-                    fontSize: 32,
+                    fontSize: 36,
                     fontWeight: FontWeight.w900,
                     color: AppColors.black_03,
                   ),
@@ -100,7 +100,7 @@ class MembershipCard extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: 6.h, left: 2.w),
                     child: CustomText(
                       text: priceSubtitle,
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: AppColors.black_03,
                     ),
@@ -120,7 +120,7 @@ class MembershipCard extends StatelessWidget {
                         child: Center(
                           child: CustomText(
                             text: buttonText,
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.black_03,
                           ),
@@ -132,7 +132,7 @@ class MembershipCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isButtonRed
                               ? AppColors.red
-                              : const Color(0xFFF2F2F2),
+                              : const Color(0xFFF5F0F0),
                           borderRadius: BorderRadius.circular(24.r),
                         ),
                         child: Center(
@@ -162,18 +162,16 @@ class MembershipCard extends StatelessWidget {
                         color: feature.isAvailable
                             ? AppColors.red
                             : AppColors.gery2.withAlpha(150),
-                        size: 16.sp,
+                        size: 20.sp,
                       ),
                       SizedBox(width: 12.w),
-                      Expanded(
-                        child: CustomText(
-                          text: feature.title,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: feature.isAvailable
-                              ? AppColors.black_03
-                              : AppColors.gery2.withAlpha(150),
-                        ),
+                      CustomText(
+                        text: feature.title,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: feature.isAvailable
+                            ? AppColors.black_03
+                            : AppColors.gery2.withAlpha(150),
                       ),
                     ],
                   ),

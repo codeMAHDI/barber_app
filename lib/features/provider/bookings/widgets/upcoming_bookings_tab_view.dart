@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
-import '../../view_models/provider_bookings_controller.dart';
+import '../view_models/provider_bookings_controller.dart';
 import 'package:barber_app/global_widgets/custom_tab_selected/custom_tab_bar.dart';
 
 class UpcomingTabView extends GetView<ProviderBookingsController> {
@@ -25,10 +25,12 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
               selectedIndex: controller.subTabIndex.value,
               onTabSelected: controller.onSubTabChanged,
               selectedColor: AppColors.red,
-              unselectedColor: AppColors.gery2.withAlpha(200),
-              textColor: AppColors.red,
+              unselectedColor: AppColors.red.withAlpha(50),
+              textColor: AppColors.red.withAlpha(120), // faded red
+              activeTextColor: AppColors.red, // bright red
               isTextColorActive: true,
               isPadding: true,
+              textSize: 12,
             )),
         SizedBox(height: 16.h),
 
@@ -42,13 +44,13 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                 children: [
                   CustomText(
                     text: AppStrings.totalBookingsToday,
-                    fontSize: 20,
+                    fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),
                   CustomText(
                     text: "3",
-                    fontSize: 22,
+                    fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: AppColors.red,
                   ),
@@ -104,7 +106,7 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                 // Map/Route Image Box
                 Container(
                   width: double.infinity,
-                  height: 150.h,
+                  height: 250.h,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(24.r),
                     image: const DecorationImage(
@@ -202,7 +204,7 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5EE), // Light green background
+                      color: const Color(0xFFDCFCE7), // Light green background
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Row(
@@ -211,7 +213,7 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                           width: 6.w,
                           height: 6.w,
                           decoration: const BoxDecoration(
-                            color: Color(0xFF2E7D5A), // Green dot
+                            color: Color(0xFF22C55E), // Green dot
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -220,7 +222,7 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                           text: status,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF2E7D5A),
+                          color: const Color(0xFF15803D),
                         ),
                       ],
                     ),
@@ -228,7 +230,7 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
                   SizedBox(height: 12.h),
                   CustomText(
                     text: serviceName,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),
@@ -250,7 +252,15 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.person_outline, color: AppColors.red, size: 16.sp),
+                  Container(
+                    padding: EdgeInsets.all(8.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.red.withAlpha(15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.person_outline,
+                        color: AppColors.red, size: 22.sp),
+                  ),
                   SizedBox(width: 8.w),
                   CustomText(
                     text: personName,
@@ -262,7 +272,15 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
               ),
               Row(
                 children: [
-                  Icon(Icons.access_time, color: AppColors.red, size: 16.sp),
+                  Container(
+                    padding: EdgeInsets.all(8.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.red.withAlpha(15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.access_time,
+                        color: AppColors.red, size: 22.sp),
+                  ),
                   SizedBox(width: 8.w),
                   CustomText(
                     text: time,

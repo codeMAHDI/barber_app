@@ -14,7 +14,7 @@ class VerifiedBadgeCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF0EB), // Light reddish/peach background
+        color: const Color(0xFFFF0000).withAlpha(10), // Light reddish/peach background
         borderRadius: BorderRadius.circular(32.r),
         boxShadow: [
           BoxShadow(
@@ -41,14 +41,14 @@ class VerifiedBadgeCard extends StatelessWidget {
               ],
             ),
             child: Icon(Icons.verified_outlined,
-                color: AppColors.white, size: 32.sp),
+                color: AppColors.white, size: 50.sp),
           ),
           SizedBox(height: 16.h),
 
           // Title
           CustomText(
             text: "Get the Verified Badge",
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.bold,
             color: AppColors.black_03,
           ),
@@ -59,8 +59,8 @@ class VerifiedBadgeCard extends StatelessWidget {
             textAlign: TextAlign.center,
             text: TextSpan(
               style: TextStyle(
-                fontFamily: 'Manrope', // Assuming app font
-                fontSize: 12.sp,
+                fontFamily: 'Inter', // Assuming app font
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
                 color: AppColors.greyShade,
               ),
@@ -74,8 +74,7 @@ class VerifiedBadgeCard extends StatelessWidget {
                   ),
                 ),
                 const TextSpan(
-                    text:
-                        " in customer trust and a 2x higher\nconversion rate on leads."),
+                    text: " in customer trust and a 2x higher\nconversion rate on leads."),
               ],
             ),
           ),
@@ -89,7 +88,7 @@ class VerifiedBadgeCard extends StatelessWidget {
               children: [
                 CustomText(
                   text: "LEARN MORE ABOUT VERIFICATION",
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: AppColors.red,
                 ),

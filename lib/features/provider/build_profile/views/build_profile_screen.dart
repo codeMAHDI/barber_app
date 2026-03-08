@@ -27,16 +27,6 @@ class BuildProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Red line under app bar
-            Container(
-              height: 3.h,
-              decoration: BoxDecoration(
-                color: AppColors.red,
-                borderRadius: BorderRadius.circular(2.r),
-              ),
-            ),
-            SizedBox(height: 16.h),
-
             // Subtitle
             Center(
               child: CustomText(
@@ -55,8 +45,8 @@ class BuildProfileScreen extends StatelessWidget {
               child: Stack(
                 children: [
                   Container(
-                    width: 120.w,
-                    height: 120.w,
+                    width: 130.w,
+                    height: 130.w,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
@@ -81,8 +71,8 @@ class BuildProfileScreen extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    bottom: 0,
-                    right: 0,
+                    bottom: 5,
+                    right: 5,
                     child: Container(
                       padding: EdgeInsets.all(6.r),
                       decoration: const BoxDecoration(
@@ -101,12 +91,13 @@ class BuildProfileScreen extends StatelessWidget {
             // Shop / Business Name
             CustomText(
               text: AppStrings.shopBusinessName,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.gery2,
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
               hintText: AppStrings.shopBusinessHint,
               fillColor: AppColors.white,
             ),
@@ -115,7 +106,7 @@ class BuildProfileScreen extends StatelessWidget {
             // Category
             CustomText(
               text: AppStrings.category,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.gery2,
             ),
@@ -151,7 +142,7 @@ class BuildProfileScreen extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                               color: isSelected
                                   ? AppColors.white
-                                  : AppColors.black_03,
+                                  : AppColors.greyShade,
                             ),
                           ),
                         ),
@@ -164,18 +155,19 @@ class BuildProfileScreen extends StatelessWidget {
             // City
             CustomText(
               text: AppStrings.city,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.gery2,
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
               hintText: AppStrings.searchYourCity,
               fillColor: AppColors.white,
               prefixIcon: Padding(
                 padding: EdgeInsets.all(12.r),
                 child: Icon(Icons.location_on_outlined,
-                    color: AppColors.red, size: 20.sp),
+                    color: AppColors.red, size: 24.sp),
               ),
             ),
             SizedBox(height: 24.h),
@@ -186,7 +178,7 @@ class BuildProfileScreen extends StatelessWidget {
               children: [
                 CustomText(
                   text: AppStrings.shortAboutDescription,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.gery2,
                 ),
@@ -200,6 +192,7 @@ class BuildProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              hintStyle: TextStyle(color: AppColors.gery2, fontSize:16 ),
               hintText: AppStrings.aboutDescHint,
               fillColor: AppColors.white,
               maxLines: 4,
@@ -223,7 +216,7 @@ class BuildProfileScreen extends StatelessWidget {
                   children: [
                     CustomText(
                       text: AppStrings.completeSetup,
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: AppColors.white,
                     ),

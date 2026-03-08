@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
-import '../../view_models/provider_bookings_controller.dart';
+import '../view_models/provider_bookings_controller.dart';
 
 class RequestsTabView extends GetView<ProviderBookingsController> {
   const RequestsTabView({super.key});
@@ -23,7 +23,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
             children: [
               CustomText(
                 text: "New Requests (3)",
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: AppColors.black_03,
               ),
@@ -35,7 +35,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
                 ),
                 child: CustomText(
                   text: "3 Pending",
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: AppColors.red,
                 ),
@@ -117,8 +117,8 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
             children: [
               ClipOval(
                 child: Container(
-                  width: 50.w,
-                  height: 50.w,
+                  width: 56.w,
+                  height: 56.w,
                   color: AppColors.gery2,
                   child: avatarChild,
                 ),
@@ -157,8 +157,8 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
           // Date & Time rows
           Row(
             children: [
-              Icon(Icons.calendar_today_outlined,
-                  size: 16.sp, color: AppColors.greyShade),
+              Icon(Icons.calendar_month,
+                  size: 20.sp, color: AppColors.greyShade),
               SizedBox(width: 8.w),
               CustomText(
                 text: date,
@@ -168,10 +168,10 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 10.h),
           Row(
             children: [
-              Icon(Icons.access_time, size: 16.sp, color: AppColors.greyShade),
+              Icon(Icons.access_time, size: 20.sp, color: AppColors.greyShade),
               SizedBox(width: 8.w),
               CustomText(
                 text: time,
@@ -186,7 +186,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
             Row(
               children: [
                 Icon(Icons.location_on_outlined,
-                    size: 16.sp, color: AppColors.greyShade),
+                    size: 22.sp, color: AppColors.greyShade),
                 SizedBox(width: 8.w),
                 CustomText(
                   text: location,

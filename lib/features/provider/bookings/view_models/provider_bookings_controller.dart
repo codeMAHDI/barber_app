@@ -8,7 +8,6 @@ class ProviderBookingsController extends GetxController {
     AppStrings.requests,
     AppStrings.availability,
     AppStrings.upcomingBookingsTab,
-    AppStrings.membership,
   ];
 
   String get screenTitle {
@@ -19,8 +18,6 @@ class ProviderBookingsController extends GetxController {
         return AppStrings.providerAvailability;
       case 2:
         return AppStrings.upcomingBookingsTab;
-      case 3:
-        return AppStrings.membership;
       default:
         return AppStrings.myBookings;
     }

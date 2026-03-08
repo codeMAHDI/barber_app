@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
-import '../../view_models/provider_bookings_controller.dart';
+import '../view_models/provider_bookings_controller.dart';
 
 class AvailabilityTabView extends GetView<ProviderBookingsController> {
   const AvailabilityTabView({super.key});
@@ -21,7 +21,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
           Container(
             padding: EdgeInsets.all(20.r),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: Color(0xffF8FAFC),
               borderRadius: BorderRadius.circular(20.r),
               boxShadow: [
                 BoxShadow(
@@ -39,7 +39,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
                   children: [
                     CustomText(
                       text: AppStrings.availableToday,
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black_03,
                     ),
@@ -71,7 +71,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
             children: [
               CustomText(
                 text: AppStrings.todaysSchedule,
-                fontSize: 18,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: AppColors.black_03,
               ),
@@ -124,22 +124,22 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
           Container(
             padding: EdgeInsets.all(20.r),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB),
+              color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(color: AppColors.gery2.withAlpha(30)),
             ),
             child: Column(
               children: [
                 Icon(Icons.info_outline,
-                    color: AppColors.greyShade, size: 24.sp),
+                    color: AppColors.greyShade, size: 30.sp),
                 SizedBox(height: 12.h),
                 CustomText(
                   text: AppStrings.customersCanOnlyBookYou,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.greyShade,
                   textAlign: TextAlign.center,
-                  maxLines: 3,
+                  maxLines: 10,
                 ),
               ],
             ),
@@ -160,7 +160,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.add_circle_outline,
-                      color: AppColors.white, size: 20.sp),
+                      color: AppColors.white, size: 25.sp),
                   SizedBox(width: 8.w),
                   CustomText(
                     text: AppStrings.addNewTimeSlot,
@@ -210,7 +210,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
             child: Icon(
               Icons.access_time,
               color: isOverlap ? AppColors.white : AppColors.red,
-              size: 20.sp,
+              size: 25.sp,
             ),
           ),
           SizedBox(width: 16.w),
@@ -223,7 +223,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
                   children: [
                     CustomText(
                       text: startTime,
-                      fontSize: 16,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black_03,
                     ),
@@ -234,29 +234,30 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
                     ),
                     CustomText(
                       text: endTime,
-                      fontSize: 16,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black_03,
                     ),
                   ],
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 7.h),
                 CustomText(
                   text: "$sessionName • $duration",
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                   color: AppColors.greyShade,
                 ),
+
                 if (isOverlap) ...[
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 12.h),
                   Row(
                     children: [
                       Icon(Icons.warning_amber_rounded,
-                          color: AppColors.red, size: 14.sp),
+                          color: AppColors.red, size: 16.sp),
                       SizedBox(width: 4.w),
                       CustomText(
                         text: AppStrings.overlapsWithMorningSession,
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: AppColors.red,
                       ),
@@ -268,7 +269,7 @@ class AvailabilityTabView extends GetView<ProviderBookingsController> {
           ),
           IconButton(
             onPressed: () => controller.onDeleteTimeSlot(id),
-            icon: Icon(Icons.delete_outline,
+            icon: Icon(Icons.delete,
                 color: isOverlap ? AppColors.red : AppColors.greyShade),
           ),
         ],

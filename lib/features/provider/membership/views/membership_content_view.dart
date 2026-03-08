@@ -25,7 +25,7 @@ class MembershipContentView extends StatelessWidget {
           // Header Content
           CustomText(
             text: AppStrings.upgradeYourImpact,
-            fontSize: 24,
+            fontSize: 30,
             fontWeight: FontWeight.w900,
             color: AppColors.black_03,
             textAlign: TextAlign.center,
@@ -35,8 +35,9 @@ class MembershipContentView extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: CustomText(
               text: AppStrings.upgradeYourImpactDesc,
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
+              fontSize: 14,
+              maxLines: 10,
+              fontWeight: FontWeight.w600,
               color: AppColors.greyShade,
               textAlign: TextAlign.center,
             ),

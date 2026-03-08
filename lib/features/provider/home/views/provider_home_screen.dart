@@ -11,6 +11,8 @@ import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_icons/app_icons.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
+import '../widgets/stat_card_widget.dart';
+import '../widgets/provider_booking_card_widget.dart';
 
 class ProviderHomeScreen extends StatelessWidget {
   const ProviderHomeScreen({super.key});
@@ -39,7 +41,7 @@ class ProviderHomeScreen extends StatelessWidget {
                           CustomText(
                             text:
                                 "${AppStrings.goodMorning} ${AppStrings.providerUserName} ",
-                            fontSize: 22,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                             color: AppColors.black_03,
                           ),
@@ -59,13 +61,13 @@ class ProviderHomeScreen extends StatelessWidget {
                     padding: EdgeInsets.all(10.r),
                     decoration: BoxDecoration(
                       color: AppColors.white,
-                      borderRadius: BorderRadius.circular(12.r),
+                      borderRadius: BorderRadius.circular(9999.r),
                       border: Border.all(color: AppColors.gery2.withAlpha(40)),
                     ),
                     child: SvgPicture.asset(
                       AppIcons.notification,
-                      width: 22.w,
-                      height: 22.w,
+                      width: 25.w,
+                      height: 25.w,
                       colorFilter: const ColorFilter.mode(
                           AppColors.black_03, BlendMode.srcIn),
                     ),
@@ -78,22 +80,37 @@ class ProviderHomeScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: _buildStatCard(
-                      icon: Icons.calendar_today_outlined,
-                      iconColor: const Color(0xFF4A90D9),
-                      iconBgColor: const Color(0xFFEBF3FC),
-                      label: AppStrings.myBookings,
-                      value: "8",
-                      isNumber: true,
+                    child: GestureDetector(
+                      onTap: () {
+                        // Go to Bookings Tab (index 1)
+                        if (Get.isRegistered<ProviderNavController>()) {
+                          Get.find<ProviderNavController>().changeIndex(1);
+                        }
+                        // Set Provider Bookings Tab to Upcoming Bookings (index 2)
+                        if (Get.isRegistered<ProviderBookingsController>()) {
+                          Get.find<ProviderBookingsController>()
+                              .onTabChanged(2);
+                        } else {
+                          Get.put(ProviderBookingsController()).onTabChanged(2);
+                        }
+                      },
+                      child: StatCardWidget(
+                        icon: Icons.calendar_today_outlined,
+                        iconColor: const Color(0xFF4A90D9),
+                        iconBgColor: const Color(0xFFEBF3FC),
+                        label: AppStrings.myBookings,
+                        value: "8",
+                        isNumber: true,
+                      ),
                     ),
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
                     child: GestureDetector(
                       onTap: () => Get.toNamed(AppRoutes.membershipScreen),
-                      child: _buildStatCard(
+                      child: StatCardWidget(
                         icon: Icons.workspace_premium_outlined,
-                        iconColor: const Color(0xFF2E7D5A),
+                        iconColor: const Color(0xFF16A34A),
                         iconBgColor: const Color(0xFFE8F5EE),
                         label: AppStrings.membershipLabel,
                         value: AppStrings.bronze,
@@ -121,9 +138,9 @@ class ProviderHomeScreen extends StatelessWidget {
                           Get.put(ProviderBookingsController()).onTabChanged(0);
                         }
                       },
-                      child: _buildStatCard(
+                      child: StatCardWidget(
                         icon: Icons.access_time,
-                        iconColor: const Color(0xFFE8734A),
+                        iconColor: const Color(0xFFEA580C),
                         iconBgColor: const Color(0xFFFFF0EB),
                         label: AppStrings.pendingRequests,
                         value: "3",
@@ -133,9 +150,9 @@ class ProviderHomeScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: _buildStatCard(
+                    child: StatCardWidget(
                       icon: Icons.star_border,
-                      iconColor: const Color(0xFFD4A843),
+                      iconColor: const Color(0xFFEAB308),
                       iconBgColor: const Color(0xFFFFF8E8),
                       label: AppStrings.rating,
                       value: "4.9",
@@ -153,13 +170,13 @@ class ProviderHomeScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: AppStrings.upcomingBookings,
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),
                   CustomText(
                     text: AppStrings.viewAll,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: AppColors.red,
                   ),
@@ -168,205 +185,42 @@ class ProviderHomeScreen extends StatelessWidget {
               SizedBox(height: 16.h),
 
               // Booking Cards
-              _buildBookingCard(
+              ProviderBookingCardWidget(
                 imagePath: AppImages.onboarding1,
                 name: AppStrings.sarahJenkins,
                 service: AppStrings.classicLashSet,
                 date: "Today",
                 time: "10:00 AM - 11:30 AM",
                 status: AppStrings.confirmedGreen,
-                statusColor: const Color(0xFF2E7D5A),
-                statusBgColor: const Color(0xFFE8F5EE),
+                statusColor: const Color(0xFF15803D),
+                statusBgColor: const Color(0xFFDCFCE7),
               ),
               SizedBox(height: 12.h),
-              _buildBookingCard(
+              ProviderBookingCardWidget(
                 imagePath: AppImages.onboarding2,
                 name: AppStrings.michaelRivera,
                 service: AppStrings.fullBeardGrooming,
                 date: "Today",
                 time: "1:30 PM - 2:15 PM",
                 status: AppStrings.pending,
-                statusColor: const Color(0xFFE8734A),
-                statusBgColor: const Color(0xFFFFF0EB),
+                statusColor: const Color(0xFFC2410C),
+                statusBgColor: const Color(0xFFFFEDD5),
               ),
               SizedBox(height: 12.h),
-              _buildBookingCard(
+              ProviderBookingCardWidget(
                 imagePath: AppImages.onboarding3,
                 name: AppStrings.emilyDavis,
                 service: AppStrings.hybridLashFill,
                 date: "Tomorrow",
                 time: "09:00 AM - 10:30 AM",
                 status: AppStrings.confirmedGreen,
-                statusColor: const Color(0xFF2E7D5A),
-                statusBgColor: const Color(0xFFE8F5EE),
+                statusColor: const Color(0xFF15803D),
+                statusBgColor: const Color(0xFFDCFCE7),
               ),
               SizedBox(height: 24.h),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildStatCard({
-    required IconData icon,
-    required Color iconColor,
-    required Color iconBgColor,
-    required String label,
-    required String value,
-    required bool isNumber,
-    String? suffix,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withAlpha(8),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: EdgeInsets.all(8.r),
-            decoration: BoxDecoration(
-              color: iconBgColor,
-              borderRadius: BorderRadius.circular(8.r),
-            ),
-            child: Icon(icon, color: iconColor, size: 18.sp),
-          ),
-          SizedBox(height: 12.h),
-          CustomText(
-            text: label,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-            color: AppColors.greyShade,
-          ),
-          SizedBox(height: 4.h),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              CustomText(
-                text: value,
-                fontSize: isNumber ? 28 : 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black_03,
-              ),
-              if (suffix != null)
-                CustomText(
-                  text: suffix,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.greyShade,
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBookingCard({
-    required String imagePath,
-    required String name,
-    required String service,
-    required String date,
-    required String time,
-    required String status,
-    required Color statusColor,
-    required Color statusBgColor,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withAlpha(8),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 24.r,
-            backgroundImage: AssetImage(imagePath),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    CustomText(
-                      text: name,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black_03,
-                    ),
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                      decoration: BoxDecoration(
-                        color: statusBgColor,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: CustomText(
-                        text: status,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: statusColor,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4.h),
-                CustomText(
-                  text: service,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.red,
-                ),
-                SizedBox(height: 6.h),
-                Row(
-                  children: [
-                    Icon(Icons.calendar_today_outlined,
-                        size: 12.sp, color: AppColors.gery2),
-                    SizedBox(width: 4.w),
-                    CustomText(
-                      text: date,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.gery2,
-                    ),
-                    SizedBox(width: 12.w),
-                    Icon(Icons.access_time,
-                        size: 12.sp, color: AppColors.gery2),
-                    SizedBox(width: 4.w),
-                    CustomText(
-                      text: time,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.gery2,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

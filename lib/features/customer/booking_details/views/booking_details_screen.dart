@@ -8,6 +8,7 @@ import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appba
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
 import '../view_models/booking_details_controller.dart';
+import '../widgets/detail_row_widget.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   const BookingDetailsScreen({super.key});
@@ -43,7 +44,7 @@ class BookingDetailsScreen extends StatelessWidget {
                     width: 8.w,
                     height: 8.w,
                     decoration: const BoxDecoration(
-                      color: Colors.green,
+                      color: Color(0xff166534),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -63,9 +64,10 @@ class BookingDetailsScreen extends StatelessWidget {
             CustomText(
               text: AppStrings.bookingConfirmedDesc,
               fontSize: 14,
-              fontWeight: FontWeight.w400,
+              textAlign: TextAlign.start,
+              fontWeight: FontWeight.w500,
               color: AppColors.greyShade,
-              maxLines: 4,
+              maxLines: 10,
             ),
             SizedBox(height: 24.h),
 
@@ -92,7 +94,7 @@ class BookingDetailsScreen extends StatelessWidget {
                             BorderRadius.vertical(top: Radius.circular(24.r)),
                         child: Image.asset(
                           AppImages.elegantHairSalon, // Sample available image
-                          height: 160.h,
+                          height: 250.h,
                           width: double.infinity,
                           fit: BoxFit.cover,
                         ),
@@ -104,7 +106,7 @@ class BookingDetailsScreen extends StatelessWidget {
                           padding: EdgeInsets.symmetric(
                               horizontal: 12.w, vertical: 6.h),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1CB78D), // Green
+                            color: const Color(0xFF10B981), // Green
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                           child: CustomText(
@@ -159,14 +161,15 @@ class BookingDetailsScreen extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.black_03,
                                 ),
+                                SizedBox(height: 6,),
                                 Row(
                                   children: [
                                     Icon(Icons.star_border,
-                                        color: Colors.orange, size: 14.sp),
+                                        color: Colors.red, size: 20.sp),
                                     SizedBox(width: 4.w),
                                     CustomText(
                                       text: AppStrings.dummyProviderRating,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.gery2,
                                     ),
@@ -179,14 +182,17 @@ class BookingDetailsScreen extends StatelessWidget {
                         SizedBox(height: 24.h),
 
                         // Details Icons
-                        _buildDetailRow(Icons.calendar_month_outlined,
-                            AppStrings.thursdayOct24),
+                        DetailRowWidget(
+                            icon: Icons.calendar_month_outlined,
+                            text: AppStrings.thursdayOct24),
                         SizedBox(height: 12.h),
-                        _buildDetailRow(
-                            Icons.access_time, AppStrings.timeRange3To345),
+                        DetailRowWidget(
+                            icon: Icons.access_time,
+                            text: AppStrings.timeRange3To345),
                         SizedBox(height: 12.h),
-                        _buildDetailRow(Icons.location_on_outlined,
-                            AppStrings.dummyAddress2),
+                        DetailRowWidget(
+                            icon: Icons.location_on_outlined,
+                            text: AppStrings.dummyAddress2),
                       ],
                     ),
                   ),
@@ -207,11 +213,11 @@ class BookingDetailsScreen extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    Icon(Icons.directions, color: AppColors.red, size: 16.sp),
+                    Icon(Icons.directions, color: AppColors.red, size: 20.sp),
                     SizedBox(width: 6.w),
                     CustomText(
                       text: AppStrings.getDirections,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppColors.red,
                     ),
@@ -228,7 +234,7 @@ class BookingDetailsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20.r),
                   child: Image.asset(
                     AppImages.mapimage,
-                    height: 180.h,
+                    height: 190.h,
                     width: double.infinity,
                     fit: BoxFit.cover,
                   ),
@@ -289,7 +295,7 @@ class BookingDetailsScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.edit_calendar,
-                        color: AppColors.white, size: 20.sp),
+                        color: AppColors.white, size: 22.sp),
                     SizedBox(width: 8.w),
                     CustomText(
                       text: AppStrings.rescheduleBooking,
@@ -305,23 +311,6 @@ class BookingDetailsScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildDetailRow(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, color: AppColors.red, size: 20.sp),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: CustomText(
-            text: text,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: AppColors.gery2,
-          ),
-        ),
-      ],
     );
   }
 }

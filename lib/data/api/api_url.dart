@@ -6,7 +6,6 @@ class ApiUrl {
   static const String imageUrl = "http://3.23.1.245:5002/v1/";
 
 
-
   ///========================= Authentication =========================
   static const String login = "auth/login";
   static const String createUser = "auth/create-user";
@@ -21,14 +20,10 @@ class ApiUrl {
   ///========================= Profile Screen=========================
 
 
+ ///========================= Customer =========================
 
 
-  ///========================= Customer =========================
-
-
-
-
-  ///=========================  Provider =========================
+///=========================  Provider =========================
 
 
 

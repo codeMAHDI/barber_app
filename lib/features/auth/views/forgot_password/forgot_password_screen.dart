@@ -59,6 +59,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               CustomTextField(
+                textEditingController: controller.emailController,
                 hintText: AppStrings.enterEmailOrPhone,
                 fillColor: AppColors.white,
                 fieldBorderRadius: 12.r,
@@ -71,13 +72,16 @@ class ForgotPasswordScreen extends StatelessWidget {
                 hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14.sp),
               ),
               SizedBox(height: 32.h),
-              CustomButton(
-                title: AppStrings.requestOtp,
+              Obx(() => CustomButton(
+                title: controller.isSendingForgotOtp.value ? "Sending..." : AppStrings.requestOtp,
                 fillColor: AppColors.red,
                 textColor: AppColors.white,
                 borderRadius: 12.r,
-                onTap: controller.goToVerifyOtp,
-              ),
+                onTap: () {
+                  if (controller.isSendingForgotOtp.value) return;
+                  controller.handleForgotPassword();
+                },
+              )),
               SizedBox(height: 24.h),
               GestureDetector(
                 onTap: controller.returnToLogin,

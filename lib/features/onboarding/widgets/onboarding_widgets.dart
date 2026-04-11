@@ -87,9 +87,9 @@ class OnboardingPage extends StatelessWidget {
             SizedBox(height: 120.h),
             logo!.endsWith('.svg')
                 ? SvgPicture.asset(logo!,
-                    width: 150.w, height: 150.h, fit: BoxFit.contain)
+                    width: 200.w, height: 200.h, fit: BoxFit.contain)
                 : Image.asset(logo!,
-                width: 150.w, height: 150.h, fit: BoxFit.contain),
+                width: 200.w, height: 200.h, fit: BoxFit.contain),
             SizedBox(height: 32.h),
             CustomText(
               text: title,

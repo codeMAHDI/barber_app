@@ -1,9 +1,33 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
+import 'package:barber_app/data/api/api_client.dart';
+import 'package:barber_app/data/api/api_url.dart';
+import 'package:barber_app/utils/helper/ToastMsg/toast_message.dart';
+import 'package:barber_app/data/local/shared_prefe.dart';
+import 'package:barber_app/utils/app_const/app_const.dart';
 
 class AuthController extends GetxController {
   RxBool isSignInScreen = true.obs;
   RxString selectedRole = ''.obs;
+
+  RxBool isSubmitting = false.obs;
+  RxBool isVerifying = false.obs;
+  RxBool isLoggingIn = false.obs;
+  RxBool isSendingForgotOtp = false.obs;
+  RxBool isForgetPasswordFlow = false.obs;
+  RxBool isResettingPassword = false.obs;
+
+  RxInt timerSeconds = 30.obs;
+  Timer? _timer;
+
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController confirmPasswordController = TextEditingController();
+  TextEditingController otpController = TextEditingController();
 
   @override
   void onInit() {
@@ -11,6 +35,12 @@ class AuthController extends GetxController {
     if (Get.arguments != null) {
       selectedRole.value = Get.arguments.toString();
     }
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
   }
 
   void toggleScreen(bool isSignIn) {
@@ -34,22 +64,318 @@ class AuthController extends GetxController {
     isSignInScreen.value = true;
   }
 
-  void handleSignIn() {
-    if (selectedRole.value == 'customer') {
-      Get.offAllNamed(AppRoutes.customerNavBar);
-    } else {
-      // Provider role - navigate to Build Profile screen
-      Get.offAllNamed(AppRoutes.buildProfileScreen);
+  void startResendTimer() {
+    timerSeconds.value = 30;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (timerSeconds.value > 0) {
+        timerSeconds.value--;
+      } else {
+        _timer?.cancel();
+      }
+    });
+  }
+
+  Future<void> handleSignIn() async {
+    if (emailController.text.trim().isEmpty || passwordController.text.trim().isEmpty) {
+      showCustomSnackBar("Email and password cannot be empty", isError: true);
+      return;
+    }
+
+    isLoggingIn.value = true;
+
+    try {
+      Map<String, String> body = {
+        "email": emailController.text.trim(),
+        "password": passwordController.text.trim()
+      };
+
+      var response = await ApiClient.postData(
+        ApiUrl.login,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "Logged in successfully";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        var data = jsonResponse?['data'];
+        String accessToken = jsonResponse?['accessToken'] ?? "";
+        String refreshToken = jsonResponse?['refreshToken'] ?? "";
+        String role = data != null ? (data['role'] ?? "") : "";
+        
+        await Future.wait([
+          SharePrefsHelper.setString(AppConstants.bearerToken, accessToken),
+          SharePrefsHelper.setString(AppConstants.refreshToken, refreshToken),
+          SharePrefsHelper.setString(AppConstants.role, role)
+        ]);
+
+        if (role == 'consumer' || role == 'customer') {
+          Get.offAllNamed(AppRoutes.customerNavBar);
+        } else {
+          // Provider role - navigate to Build Profile screen or providerNavBar
+          Get.offAllNamed(AppRoutes.buildProfileScreen);
+        }
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Login failed";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleSignIn: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isLoggingIn.value = false;
     }
   }
 
-  void handleCreateAccount() {
-    // Return to login screen after creating account
-    returnToLogin();
+  Future<void> handleCreateAccount() async {
+    if (nameController.text.trim().isEmpty ||
+        emailController.text.trim().isEmpty ||
+        passwordController.text.trim().isEmpty ||
+        confirmPasswordController.text.trim().isEmpty) {
+      showCustomSnackBar("Fields cannot be empty", isError: true);
+      return;
+    }
+
+    if (passwordController.text != confirmPasswordController.text) {
+      showCustomSnackBar("Passwords do not match", isError: true);
+      return;
+    }
+
+    String apiRole = selectedRole.value;
+    if (apiRole == 'customer') {
+      apiRole = 'consumer';
+    } else if (apiRole.isEmpty) {
+      apiRole = 'consumer';
+    }
+
+    isForgetPasswordFlow.value = false;
+    isSubmitting.value = true;
+
+    try {
+      Map<String, dynamic> body = {
+        "userName": nameController.text.trim(),
+        "email": emailController.text.trim(),
+        "password": passwordController.text,
+        "confirmPassword": confirmPasswordController.text,
+        "role": apiRole, // "consumer" or "serviceProvider"
+      };
+
+      var response = await ApiClient.postData(
+        ApiUrl.createUser,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "Account created successfully. Please verify OTP.";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        startResendTimer();
+        // Navigate to OTP Screen
+        goToVerifyOtp();
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Registration failed";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleCreateAccount: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isSubmitting.value = false;
+    }
   }
 
-  void handleUpdatePassword() {
-    // Return to login screen after updating password
-    returnToLogin();
+  Future<void> handleVerifyOtp() async {
+    if (otpController.text.trim().isEmpty) {
+      showCustomSnackBar("OTP cannot be empty", isError: true);
+      return;
+    }
+
+    isVerifying.value = true;
+
+    try {
+      Map<String, dynamic> body = {};
+      String endpoint = "";
+
+      if (isForgetPasswordFlow.value) {
+        endpoint = ApiUrl.verifyResetOtp;
+        body = {
+          "otp": otpController.text.trim()
+        };
+      } else {
+        endpoint = ApiUrl.verifyRegistration;
+        body = {
+          "email": emailController.text.trim(),
+          "otp": otpController.text.trim(),
+        };
+      }
+
+      var response = await ApiClient.postData(
+        endpoint,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "Verified successfully";
+        showCustomSnackBar(successMsg, isError: false);
+
+        if (isForgetPasswordFlow.value) {
+          goToSetNewPassword();
+        } else {
+          returnToLogin();
+        }
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Verification failed";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleVerifyOtp: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isVerifying.value = false;
+    }
+  }
+
+  Future<void> handleResendOtp() async {
+    if (timerSeconds.value > 0) {
+      return;
+    }
+    
+    if (emailController.text.trim().isEmpty) {
+      showCustomSnackBar("Email is required to resend OTP", isError: true);
+      return;
+    }
+
+    try {
+      Map<String, String> body = {
+        "email": emailController.text.trim()
+      };
+
+      String endpoint = isForgetPasswordFlow.value 
+          ? ApiUrl.forgotPassword 
+          : ApiUrl.resendOtp;
+
+      var response = await ApiClient.postData(
+        endpoint,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "OTP resent successfully";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        // Restart the timer
+        startResendTimer();
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Failed to resend OTP";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleResendOtp: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    }
+  }
+
+  Future<void> handleForgotPassword() async {
+    if (emailController.text.trim().isEmpty) {
+      showCustomSnackBar("Email cannot be empty", isError: true);
+      return;
+    }
+
+    isForgetPasswordFlow.value = true;
+    isSendingForgotOtp.value = true;
+
+    try {
+      Map<String, String> body = {
+        "email": emailController.text.trim()
+      };
+
+      var response = await ApiClient.postData(
+        ApiUrl.forgotPassword,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "OTP sent to email";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        startResendTimer();
+        goToVerifyOtp();
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Request failed";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleForgotPassword: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isSendingForgotOtp.value = false;
+    }
+  }
+
+  Future<void> handleUpdatePassword() async {
+    if (passwordController.text.trim().isEmpty || confirmPasswordController.text.trim().isEmpty) {
+      showCustomSnackBar("Passwords cannot be empty", isError: true);
+      return;
+    }
+
+    if (passwordController.text != confirmPasswordController.text) {
+      showCustomSnackBar("Passwords do not match", isError: true);
+      return;
+    }
+
+    isResettingPassword.value = true;
+
+    try {
+      Map<String, String> body = {
+        "newPassword": passwordController.text,
+        "confirmPassword": confirmPasswordController.text,
+        "email": emailController.text.trim()
+      };
+
+      var response = await ApiClient.postData(
+        ApiUrl.resetPassword,
+        jsonEncode(body),
+      );
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse?['message'] ?? "Password updated successfully";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        returnToLogin();
+      } else {
+        String errorMsg = jsonResponse?['message'] ?? "Failed to update password";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error in handleUpdatePassword: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isResettingPassword.value = false;
+    }
   }
 }

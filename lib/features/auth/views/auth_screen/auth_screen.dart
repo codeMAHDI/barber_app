@@ -53,6 +53,7 @@ class AuthScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 8.h),
                           CustomTextField(
+                            textEditingController: controller.nameController,
                             hintText: AppStrings.enterYourName,
                             fillColor: AppColors.white,
                             fieldBorderRadius: 12.r,
@@ -73,6 +74,7 @@ class AuthScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 8.h),
                         CustomTextField(
+                          textEditingController: controller.emailController,
                           hintText: AppStrings.enterEmailOrPhone,
                           fillColor: AppColors.white,
                           fieldBorderRadius: 12.r,
@@ -93,6 +95,7 @@ class AuthScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 8.h),
                         CustomTextField(
+                          textEditingController: controller.passwordController,
                           hintText: controller.isSignInScreen.value
                               ? AppStrings.enterPassword
                               : AppStrings.createStrongPassword,
@@ -116,6 +119,7 @@ class AuthScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 8.h),
                           CustomTextField(
+                            textEditingController: controller.confirmPasswordController,
                             hintText: AppStrings.retypePassword,
                             fillColor: AppColors.white,
                             fieldBorderRadius: 12.r,
@@ -132,21 +136,30 @@ class AuthScreen extends StatelessWidget {
                     ),
                   )),
               SizedBox(height: 32.h),
-              Obx(() => CustomButton(
-                    title: controller.isSignInScreen.value
-                        ? AppStrings.continueTxt
-                        : AppStrings.createAccount,
+              Obx(() {
+                bool isLoading = controller.isSignInScreen.value 
+                    ? controller.isLoggingIn.value 
+                    : controller.isSubmitting.value;
+                return CustomButton(
+                    title: isLoading 
+                        ? "Loading..." // Basic fallback if CustomButton doesn't have an isLoading param
+                        : (controller.isSignInScreen.value
+                            ? AppStrings.continueTxt
+                            : AppStrings.createAccount),
                     fillColor: AppColors.red,
                     textColor: AppColors.white,
                     borderRadius: 12.r,
                     onTap: () {
+                      if (isLoading) return; // Prevent double taps
+
                       if (controller.isSignInScreen.value) {
                         controller.handleSignIn();
                       } else {
                         controller.handleCreateAccount();
                       }
                     },
-                  )),
+                  );
+              }),
               SizedBox(height: 24.h),
               Obx(() => controller.isSignInScreen.value
                   ? GestureDetector(

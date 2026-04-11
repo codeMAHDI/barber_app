@@ -59,6 +59,7 @@ class SetNewPasswordScreen extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               CustomTextField(
+                textEditingController: controller.passwordController,
                 hintText: AppStrings.enterPassword,
                 fillColor: AppColors.white,
                 fieldBorderRadius: 12.r,
@@ -82,6 +83,7 @@ class SetNewPasswordScreen extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               CustomTextField(
+                textEditingController: controller.confirmPasswordController,
                 hintText: AppStrings.enterPassword,
                 fillColor: AppColors.white,
                 fieldBorderRadius: 12.r,
@@ -94,15 +96,16 @@ class SetNewPasswordScreen extends StatelessWidget {
                 hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14.sp),
               ),
               SizedBox(height: 32.h),
-              CustomButton(
-                title: AppStrings.updatePassword,
+              Obx(() => CustomButton(
+                title: controller.isResettingPassword.value ? "Updating..." : AppStrings.updatePassword,
                 fillColor: AppColors.red,
                 textColor: AppColors.white,
                 borderRadius: 12.r,
                 onTap: () {
+                  if (controller.isResettingPassword.value) return;
                   controller.handleUpdatePassword();
                 },
-              ),
+              )),
               SizedBox(height: 32.h),
               GestureDetector(
                 onTap: controller.returnToLogin,

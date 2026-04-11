@@ -15,7 +15,6 @@ class VerifyOtpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AuthController>();
-    final otpController = TextEditingController();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -50,26 +49,31 @@ class VerifyOtpScreen extends StatelessWidget {
               ),
               SizedBox(height: 48.h),
               CustomPinCode(
-                controller: otpController,
-                length: 6, // Updated to 6 digits based on your request
+                controller: controller.otpController,
+                length: 4, // 4-digit verification code from backend
               ),
               SizedBox(height: 32.h),
-              CustomText(
-                text: "${AppStrings.resendCodeIn}00:24",
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: AppColors.gery2,
-              ),
+              Obx(() => controller.timerSeconds.value > 0
+                  ? CustomText(
+                      text: "${AppStrings.resendCodeIn}00:${controller.timerSeconds.value.toString().padLeft(2, '0')}",
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.gery2,
+                    )
+                  : const SizedBox.shrink()),
               SizedBox(height: 32.h),
-              CustomButton(
-                title: AppStrings.verify,
-                fillColor: AppColors.red,
-                textColor: AppColors.white,
-                borderRadius: 12.r,
-                onTap: controller.goToSetNewPassword,
-              ),
+              Obx(() => CustomButton(
+                    title: controller.isVerifying.value ? "Verifying..." : AppStrings.verify,
+                    fillColor: AppColors.red,
+                    textColor: AppColors.white,
+                    borderRadius: 12.r,
+                    onTap: () {
+                      if (controller.isVerifying.value) return;
+                      controller.handleVerifyOtp();
+                    },
+                  )),
               SizedBox(height: 32.h),
-              Row(
+              Obx(() => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
@@ -80,17 +84,21 @@ class VerifyOtpScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      // Handle resend
+                      if (controller.timerSeconds.value == 0) {
+                        controller.handleResendOtp();
+                      }
                     },
                     child: CustomText(
                       text: AppStrings.resend,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.lightBlue,
+                      color: controller.timerSeconds.value == 0
+                          ? AppColors.lightBlue
+                          : AppColors.greyShade, // Dim if timer is not zero
                     ),
                   ),
                 ],
-              ),
+              )),
               SizedBox(height: 32.h),
               GestureDetector(
                 onTap: controller.returnToLogin,

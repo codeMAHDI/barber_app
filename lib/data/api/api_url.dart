@@ -15,6 +15,7 @@ class ApiUrl {
   static const String forgotPassword = "auth/forgot-password";
   static const String verifyResetOtp = "auth/verify-reset-otp";
   static const String resetPassword = "auth/reset-password";
+  static const String refreshToken = "auth/refresh-token";
 
 
   ///========================= Profile Screen=========================

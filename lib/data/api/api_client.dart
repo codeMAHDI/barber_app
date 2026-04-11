@@ -8,7 +8,11 @@ import 'package:http_parser/http_parser.dart';
 import '../../utils/app_const/app_const.dart';
 import '../local/shared_prefe.dart';
 import 'api_url.dart';
+import 'dart:async';
 import 'package:mime/mime.dart';
+import '../../core/app_routes/app_routes.dart';
+import '../../utils/helper/ToastMsg/toast_message.dart';
+import '../../utils/helper/token_manager.dart';
 
 class ApiClient extends GetxService {
   static var client = http.Client();
@@ -16,24 +20,112 @@ class ApiClient extends GetxService {
   static const String somethingWentWrong = "Something Went Wrong";
   static const int timeoutInSeconds = 30;
 
-  static String bearerToken = "";
-  static Future<Response> getData(String uri, {Map<String, dynamic>? query, Map<String, String>? headers}) async {
-    bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
+  static bool _isRefreshing = false;
+  static final List<Completer<void>> _requestQueue = [];
 
-    var mainHeaders = {
-      //'Content-Type': 'application/x-www-form-urlencoded',
-      'Accept': 'application/json',
-      'Authorization': bearerToken
-    };
+  static Future<http.Response> _invokeWithRetry(
+      Future<http.Response> Function() requestFunc) async {
+    if (_isRefreshing) {
+      final completer = Completer<void>();
+      _requestQueue.add(completer);
+      await completer.future;
+    }
+
+    http.Response response = await requestFunc();
+
+    if (response.statusCode == 401) {
+      if (!_isRefreshing) {
+        _isRefreshing = true;
+        bool success = await _refreshToken();
+        _isRefreshing = false;
+
+        if (success) {
+          for (var completer in _requestQueue) {
+            completer.complete();
+          }
+          _requestQueue.clear();
+          // Retry the original request
+          response = await requestFunc();
+        } else {
+          _requestQueue.clear();
+          _forceLogout();
+        }
+      } else {
+        final completer = Completer<void>();
+        _requestQueue.add(completer);
+        await completer.future;
+
+        response = await requestFunc();
+      }
+    }
+
+    return response;
+  }
+
+  static Future<bool> _refreshToken() async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+      final email = await TokenManager.getEmail();
+      final refreshToken = await TokenManager.getRefreshToken();
 
-      http.Response response = await client
-          .get(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        headers: headers ?? mainHeaders,
-      )
-          .timeout(const Duration(seconds: timeoutInSeconds));
+      if (email.isEmpty || refreshToken.isEmpty) return false;
+
+      final response = await http.post(
+        Uri.parse(ApiUrl.baseUrl + ApiUrl.refreshToken),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $refreshToken'
+        },
+        body: jsonEncode({"email": email, "refreshToken": refreshToken}),
+      ).timeout(const Duration(seconds: timeoutInSeconds));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        var jsonResponse = jsonDecode(response.body);
+        String newAccessToken = jsonResponse['accessToken'] ?? "";
+        String newRefreshToken = jsonResponse['refreshToken'] ?? refreshToken;
+
+        if (newAccessToken.isNotEmpty) {
+          String role = await TokenManager.getRole();
+          await TokenManager.saveTokens(
+            accessToken: newAccessToken,
+            refreshToken: newRefreshToken,
+            email: email,
+            role: role,
+          );
+          return true;
+        }
+      }
+      return false;
+    } catch (e) {
+      debugPrint("Error refreshing token: $e");
+      return false;
+    }
+  }
+
+  static void _forceLogout() async {
+    await TokenManager.clearTokens();
+    if (Get.currentRoute != AppRoutes.authScreen) {
+      Get.offAllNamed(AppRoutes.authScreen);
+      showCustomSnackBar("Session expired. Please login again.", isError: true);
+    }
+  }
+
+  static Future<Response> getData(String uri, {Map<String, dynamic>? query, Map<String, String>? headers}) async {
+    try {
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Accept': 'application/json',
+          'Authorization': token
+        };
+
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+
+        return await client.get(
+          Uri.parse(ApiUrl.baseUrl + uri),
+          headers: headers ?? mainHeaders,
+        ).timeout(const Duration(seconds: timeoutInSeconds));
+      });
+
       return handleResponse(response, uri);
     } catch (e) {
       debugPrint('------------${e.toString()}');
@@ -42,144 +134,124 @@ class ApiClient extends GetxService {
   }
 
   static Future<Response> postData(String uri, dynamic body, {Map<String, String>? headers, bool isContentType = true}) async {
-    bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
-
-    var mainHeaders = isContentType
-        ? {
-      'Content-Type': 'application/json',
-      'Authorization': bearerToken
-    }
-        : {
-      'Accept': 'application/json',
-      'Authorization': bearerToken
-    };
     try {
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body');
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = isContentType
+            ? {'Content-Type': 'application/json', 'Authorization': token}
+            : {'Accept': 'application/json', 'Authorization': token};
 
-      http.Response response = await client
-          .post(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: body,
-        headers: headers ?? mainHeaders,
-      )
-          .timeout(const Duration(seconds: timeoutInSeconds));
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body');
+
+        return await client.post(
+          Uri.parse(ApiUrl.baseUrl + uri),
+          body: body,
+          headers: headers ?? mainHeaders,
+        ).timeout(const Duration(seconds: timeoutInSeconds));
+      });
+
       return handleResponse(response, uri);
     } catch (e, s) {
       debugPrint('Error------------${e.toString()}');
       debugPrint('S------------${s.toString()}');
-
       return const Response(statusCode: 1, statusText: somethingWentWrong);
     }
   }
 
   static Future<Response> patchData(String uri, dynamic body, {Map<String, String>? headers, bool isContentType = true}) async {
-    bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
-
-    var mainHeaders = isContentType
-        ? {
-      'Content-Type': 'application/json',
-      'Authorization': bearerToken
-    }
-        : {
-      'Accept': 'application/json',
-      'Authorization': bearerToken
-    };
     try {
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body');
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = isContentType
+            ? {'Content-Type': 'application/json', 'Authorization': token}
+            : {'Accept': 'application/json', 'Authorization': token};
 
-      http.Response response = await client
-          .patch(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: body,
-        headers: headers ?? mainHeaders,
-      )
-          .timeout(const Duration(seconds: timeoutInSeconds));
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body');
+
+        return await client.patch(
+          Uri.parse(ApiUrl.baseUrl + uri),
+          body: body,
+          headers: headers ?? mainHeaders,
+        ).timeout(const Duration(seconds: timeoutInSeconds));
+      });
+
       return handleResponse(response, uri);
     } catch (e) {
       debugPrint('------------${e.toString()}');
-
       return const Response(statusCode: 1, statusText: somethingWentWrong);
     }
   }
 
   static Future<Response> putData(String uri, dynamic body, {Map<String, String>? headers}) async {
-    bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
-
-    var mainHeaders = {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Authorization': bearerToken
-    };
     try {
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body');
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Authorization': token
+        };
 
-      http.Response response = await http
-          .put(
-        Uri.parse(ApiUrl.baseUrl + uri),
-        body: jsonEncode(body),
-        headers: headers ?? mainHeaders,
-      )
-          .timeout(const Duration(seconds: timeoutInSeconds));
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body');
+
+        return await client.put(
+          Uri.parse(ApiUrl.baseUrl + uri),
+          body: jsonEncode(body),
+          headers: headers ?? mainHeaders,
+        ).timeout(const Duration(seconds: timeoutInSeconds));
+      });
+
       return handleResponse(response, uri);
     } catch (e) {
       return const Response(statusCode: 1, statusText: somethingWentWrong);
     }
   }
 
-
   static Future<Response> postMultipartData(String uri, dynamic body, {List<MultipartBody>? multipartBody, Map<String, String>? headers}) async {
     try {
-      bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Accept': 'application/json',
+          'Authorization': token,
+        };
 
-      var mainHeaders = {
-        'Accept': 'application/json',
-        'Authorization': bearerToken,
-      };
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
 
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
+        var request = http.MultipartRequest('POST', Uri.parse(ApiUrl.baseUrl + uri));
+        request.fields.addAll(body);
 
-      var request = http.MultipartRequest('POST', Uri.parse(ApiUrl.baseUrl + uri));
-      request.fields.addAll(body);
+        if (multipartBody != null && multipartBody.isNotEmpty) {
+          for (var element in multipartBody) {
+            debugPrint("path : ${element.file.path}");
+            var mimeType = lookupMimeType(element.file.path);
 
-      if (multipartBody != null && multipartBody.isNotEmpty) {
-        for (var element in multipartBody) {
-          debugPrint("path : ${element.file.path}");
-          var mimeType = lookupMimeType(element.file.path);
-
-          if (mimeType != null) {
-            var multipartImg = await http.MultipartFile.fromPath(
-              element.key,
-              element.file.path,
-              contentType: MediaType.parse(mimeType),
-            );
-            request.files.add(multipartImg);
+            if (mimeType != null) {
+              var multipartImg = await http.MultipartFile.fromPath(
+                element.key,
+                element.file.path,
+                contentType: MediaType.parse(mimeType),
+              );
+              request.files.add(multipartImg);
+            }
           }
         }
-      }
 
-      request.headers.addAll(mainHeaders);
-      http.StreamedResponse response = await request.send();
-      final content = await response.stream.bytesToString();
+        request.headers.addAll(headers ?? mainHeaders);
+        http.StreamedResponse streamedResponse = await request.send();
+        final content = await streamedResponse.stream.bytesToString();
 
-      debugPrint('====> API Response: [${response.statusCode}] $uri\n$content');
+        return http.Response(
+            content, streamedResponse.statusCode,
+            headers: streamedResponse.headers,
+            request: streamedResponse.request,
+            reasonPhrase: streamedResponse.reasonPhrase);
+      });
 
-      // ================== FIX: JSON Decode Added Here ==================
-      dynamic responseBody;
-      try {
-        responseBody = jsonDecode(content);
-      } catch (e) {
-        responseBody = content;
-      }
-      // ==================================================================
-
-      return Response(
-          statusCode: response.statusCode,
-          statusText: response.reasonPhrase,
-          body: responseBody
-      );
+      return handleResponse(response, uri);
     } catch (e) {
       debugPrint('------------${e.toString()}');
       return const Response(statusCode: 1, statusText: somethingWentWrong);
@@ -188,148 +260,140 @@ class ApiClient extends GetxService {
 
   static Future<Response> patchMultipartData(String uri, dynamic body, {List<MultipartBody>? multipartBody, Map<String, String>? headers}) async {
     try {
-      bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Accept': 'application/json',
+          "Content-Type": "multipart/form-data",
+          'Authorization': token
+        };
 
-      var mainHeaders = {
-        'Accept': 'application/json',
-        "Content-Type": "multipart/form-data",
-        'Authorization': bearerToken
-      };
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
 
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
+        var request = http.MultipartRequest('PATCH', Uri.parse(ApiUrl.baseUrl + uri));
+        request.fields.addAll(body);
 
-      var request =
-      http.MultipartRequest('PATCH', Uri.parse(ApiUrl.baseUrl + uri));
-      request.fields.addAll(body);
+        if (multipartBody != null && multipartBody.isNotEmpty) {
+          for (var element in multipartBody) {
+            debugPrint("path : ${element.file.path}");
+            var mimeType = lookupMimeType(element.file.path);
+            var multipartImg = await http.MultipartFile.fromPath(
+              element.key,
+              element.file.path,
+              contentType: MediaType.parse(mimeType ?? 'image/jpeg'),
+            );
+            request.files.add(multipartImg);
+          }
+        }
 
-      if (multipartBody!.isNotEmpty) {
-        // ignore: avoid_function_literals_in_foreach_calls
-        multipartBody.forEach((element) async {
-          debugPrint("path : ${element.file.path}");
+        request.headers.addAll(headers ?? mainHeaders);
+        http.StreamedResponse streamedResponse = await request.send();
+        final content = await streamedResponse.stream.bytesToString();
 
-          var mimeType = lookupMimeType(element.file.path);
+        return http.Response(
+            content, streamedResponse.statusCode,
+            headers: streamedResponse.headers,
+            request: streamedResponse.request,
+            reasonPhrase: streamedResponse.reasonPhrase);
+      });
 
-          debugPrint("MimeType================$mimeType");
-
-          var multipartImg = await http.MultipartFile.fromPath(
-            element.key,
-            element.file.path,
-            contentType: MediaType.parse(mimeType!),
-          );
-          request.files.add(multipartImg);
-          //request.files.add(await http.MultipartFile.fromPath(element.key, element.file.path,contentType: MediaType('video', 'mp4')));
-        });
-      }
-
-      request.headers.addAll(mainHeaders);
-      http.StreamedResponse response = await request.send();
-      final content = await response.stream.bytesToString();
-      debugPrint(
-          '====> API Response: [${response.statusCode}}] $uri\n$content');
-
-      return Response(
-          statusCode: response.statusCode,
-          statusText: somethingWentWrong,
-          body: content);
+      return handleResponse(response, uri);
     } catch (e) {
       debugPrint('------------${e.toString()}');
-
       return const Response(statusCode: 1, statusText: somethingWentWrong);
     }
   }
 
   static Future<Response> putMultipartData(String uri, Map<String, String> body, {List<MultipartBody>? multipartBody, List<MultipartListBody>? multipartListBody, Map<String, String>? headers}) async {
     try {
-      bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Authorization': token.startsWith('Bearer') ? token : 'Bearer $token'
+        };
 
-      var mainHeaders = {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        // "Content-Type": "multipart/form-data",
-        'Authorization': 'Bearer $bearerToken'
-      };
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
 
-      debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-      debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
+        var request = http.MultipartRequest('PUT', Uri.parse(ApiUrl.baseUrl + uri));
+        request.fields.addAll(body);
 
-      //http.MultipartRequest _request = http.MultipartRequest('POST', Uri.parse("https://b936-114-130-157-130.ngrok-free.app/api/v1/user/profile/store/degree"));
-      //_request.headers.addAll(headers ?? mainHeaders);
-      // for(MultipartBody multipart in multipartBody!) {
-      //   if(multipart.file != null) {
-      //     Uint8List _list = await multipart.file.readAsBytes();
-      //     _request.files.add(http.MultipartFile(
-      //       multipart.key, multipart.file.readAsBytes().asStream(), _list.length,
-      //       filename: '${DateTime.now().toString()}.png',
-      //     ));
-      //   }
-      // }
-
-      var request =
-      http.MultipartRequest('PUT', Uri.parse(ApiUrl.baseUrl + uri));
-      request.fields.addAll(body);
-
-      if (multipartBody!.isNotEmpty) {
-        // ignore: avoid_function_literals_in_foreach_calls
-        multipartBody.forEach((element) async {
-          debugPrint("path : ${element.file.path}");
-
-          if (element.file.path.contains(".mp4")) {
-            debugPrint("media type mp4 ==== ${element.file.path}");
-            request.files.add(http.MultipartFile(
-              element.key,
-              element.file.readAsBytes().asStream(),
-              element.file.lengthSync(),
-              filename: 'video.mp4',
-              contentType: MediaType('video', 'mp4'),
-            ));
-          } else if (element.file.path.contains(".png")) {
-            debugPrint("media type png ==== ${element.file.path}");
-            request.files.add(http.MultipartFile(
-              element.key,
-              element.file.readAsBytes().asStream(),
-              element.file.lengthSync(),
-              filename: 'image.png',
-              contentType: MediaType('image', 'png'),
-            ));
+        if (multipartBody != null && multipartBody.isNotEmpty) {
+          for (var element in multipartBody) {
+            debugPrint("path : ${element.file.path}");
+            if (element.file.path.contains(".mp4")) {
+              debugPrint("media type mp4 ==== ${element.file.path}");
+              request.files.add(http.MultipartFile(
+                element.key,
+                element.file.readAsBytes().asStream(),
+                element.file.lengthSync(),
+                filename: 'video.mp4',
+                contentType: MediaType('video', 'mp4'),
+              ));
+            } else if (element.file.path.contains(".png")) {
+              debugPrint("media type png ==== ${element.file.path}");
+              request.files.add(http.MultipartFile(
+                element.key,
+                element.file.readAsBytes().asStream(),
+                element.file.lengthSync(),
+                filename: 'image.png',
+                contentType: MediaType('image', 'png'),
+              ));
+            } else {
+               var mimeType = lookupMimeType(element.file.path);
+               if(mimeType != null) {
+                  request.files.add(await http.MultipartFile.fromPath(
+                    element.key,
+                    element.file.path,
+                    contentType: MediaType.parse(mimeType),
+                  ));
+               }
+            }
           }
+        }
 
-          //request.files.add(await http.MultipartFile.fromPath(element.key, element.file.path,contentType: MediaType('video', 'mp4')));
-        });
-      }
+        request.headers.addAll(headers ?? mainHeaders);
+        http.StreamedResponse streamedResponse = await request.send();
+        final content = await streamedResponse.stream.bytesToString();
 
-      request.headers.addAll(mainHeaders);
-      http.StreamedResponse response = await request.send();
-      final content = await response.stream.bytesToString();
-      debugPrint(
-          '====> API Response: [${response.statusCode}}] $uri\n$content');
+        return http.Response(
+            content, streamedResponse.statusCode,
+            headers: streamedResponse.headers,
+            request: streamedResponse.request,
+            reasonPhrase: streamedResponse.reasonPhrase);
+      });
 
-      return Response(
-          statusCode: response.statusCode,
-          statusText: somethingWentWrong,
-          body: content);
+      return handleResponse(response, uri);
     } catch (e) {
       return const Response(statusCode: 1, statusText: somethingWentWrong);
     }
   }
 
-  static Future<Response> deleteData(String uri, {Map<String, String>? headers, dynamic body}) async {bearerToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
+  static Future<Response> deleteData(String uri, {Map<String, String>? headers, dynamic body}) async {
+    try {
+      http.Response response = await _invokeWithRetry(() async {
+        String token = await TokenManager.getAccessToken();
+        var mainHeaders = {
+          'Content-Type': 'application/json',
+          'Authorization': token
+        };
 
-  var mainHeaders = {
-    'Content-Type': 'application/json',
-    'Authorization': '$bearerToken'
-  };
-  try {
-    debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
-    debugPrint('====> API Call: $uri\n Body: $body');
+        debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
+        debugPrint('====> API Body: $body');
 
-    http.Response response = await http
-        .delete(Uri.parse(ApiUrl.baseUrl + uri),
-        headers: headers ?? mainHeaders, body: body)
-        .timeout(const Duration(seconds: timeoutInSeconds));
-    return handleResponse(response, uri);
-  } catch (e) {
-    return const Response(statusCode: 1, statusText: somethingWentWrong);
-  }
+        return await client.delete(
+          Uri.parse(ApiUrl.baseUrl + uri),
+          headers: headers ?? mainHeaders,
+          body: body,
+        ).timeout(const Duration(seconds: timeoutInSeconds));
+      });
+
+      return handleResponse(response, uri);
+    } catch (e) {
+      return const Response(statusCode: 1, statusText: somethingWentWrong);
+    }
   }
 
   // ================= WRAPPER METHODS WITH AUTO REFRESH =================

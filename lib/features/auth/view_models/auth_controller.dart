@@ -7,7 +7,9 @@ import 'package:barber_app/data/api/api_client.dart';
 import 'package:barber_app/data/api/api_url.dart';
 import 'package:barber_app/utils/helper/ToastMsg/toast_message.dart';
 import 'package:barber_app/data/local/shared_prefe.dart';
+import 'package:barber_app/data/local/shared_prefe.dart';
 import 'package:barber_app/utils/app_const/app_const.dart';
+import 'package:barber_app/utils/helper/token_manager.dart';
 
 class AuthController extends GetxController {
   RxBool isSignInScreen = true.obs;
@@ -107,12 +109,14 @@ class AuthController extends GetxController {
         String accessToken = jsonResponse?['accessToken'] ?? "";
         String refreshToken = jsonResponse?['refreshToken'] ?? "";
         String role = data != null ? (data['role'] ?? "") : "";
+        String email = emailController.text.trim();
         
-        await Future.wait([
-          SharePrefsHelper.setString(AppConstants.bearerToken, accessToken),
-          SharePrefsHelper.setString(AppConstants.refreshToken, refreshToken),
-          SharePrefsHelper.setString(AppConstants.role, role)
-        ]);
+        await TokenManager.saveTokens(
+          accessToken: accessToken,
+          refreshToken: refreshToken,
+          email: email,
+          role: role,
+        );
 
         if (role == 'consumer' || role == 'customer') {
           Get.offAllNamed(AppRoutes.customerNavBar);
@@ -377,5 +381,10 @@ class AuthController extends GetxController {
     } finally {
       isResettingPassword.value = false;
     }
+  }
+
+  Future<void> logout() async {
+    await TokenManager.clearTokens();
+    Get.offAllNamed(AppRoutes.authScreen);
   }
 }

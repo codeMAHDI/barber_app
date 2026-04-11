@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
+import 'package:barber_app/utils/helper/token_manager.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -33,8 +34,18 @@ class _SplashScreenState extends State<SplashScreen>
         CurvedAnimation(parent: _animationController, curve: Curves.easeIn));
 
     _animationController.forward().then((value) {
-      Future.delayed(const Duration(milliseconds: 800), () {
-        Get.offAllNamed(AppRoutes.onboardingScreen);
+      Future.delayed(const Duration(milliseconds: 800), () async {
+        bool hasToken = await TokenManager.hasToken();
+        if (hasToken) {
+          String role = await TokenManager.getRole();
+          if (role == 'consumer' || role == 'customer') {
+            Get.offAllNamed(AppRoutes.customerNavBar);
+          } else {
+            Get.offAllNamed(AppRoutes.providerNavBar);
+          }
+        } else {
+          Get.offAllNamed(AppRoutes.onboardingScreen);
+        }
       });
     });
   }

@@ -9,7 +9,7 @@ import 'package:barber_app/utils/helper/ToastMsg/toast_message.dart';
 import 'package:barber_app/data/local/shared_prefe.dart';
 import 'package:barber_app/data/local/shared_prefe.dart';
 import 'package:barber_app/utils/app_const/app_const.dart';
-import 'package:barber_app/utils/helper/token_manager.dart';
+import 'package:barber_app/utils/helper/token_manager/token_manager.dart';
 
 class AuthController extends GetxController {
   RxBool isSignInScreen = true.obs;

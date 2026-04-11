@@ -12,7 +12,7 @@ import 'dart:async';
 import 'package:mime/mime.dart';
 import '../../core/app_routes/app_routes.dart';
 import '../../utils/helper/ToastMsg/toast_message.dart';
-import '../../utils/helper/token_manager.dart';
+import '../../utils/helper/token_manager/token_manager.dart';
 
 class ApiClient extends GetxService {
   static var client = http.Client();
@@ -396,62 +396,6 @@ class ApiClient extends GetxService {
     }
   }
 
-  // ================= WRAPPER METHODS WITH AUTO REFRESH =================
-  // static Future<Response> getWithRefresh(String uri, {Map<String, dynamic>? query, Map<String, String>? headers}) async {
-  //   Response response = await getData(uri, query: query, headers: headers);
-  //
-  //   if (response.statusCode == 401) {
-  //     bool refreshed = await Get.find<AuthController>().refreshAccessToken();
-  //     if (refreshed) {
-  //       response = await getData(uri, query: query, headers: headers);
-  //     }
-  //   }
-  //
-  //   return response;
-  // }
-
-  // static Future<Response> postWithRefresh(String uri, dynamic body, {Map<String, String>? headers, bool isContentType = true}) async {
-  //   Response response =
-  //   await postData(uri, body, headers: headers, isContentType: isContentType);
-  //
-  //   if (response.statusCode == 401) {
-  //     bool refreshed = await Get.find<AuthController>().refreshAccessToken();
-  //     if (refreshed) {
-  //       response =
-  //       await postData(uri, body, headers: headers, isContentType: isContentType);
-  //     }
-  //   }
-  //
-  //   return response;
-  // }
-
-  // static Future<Response> patchWithRefresh(String uri, dynamic body, {Map<String, String>? headers, bool isContentType = true}) async {
-  //   Response response =
-  //   await patchData(uri, body, headers: headers, isContentType: isContentType);
-  //
-  //   if (response.statusCode == 401) {
-  //     bool refreshed = await Get.find<AuthController>().refreshAccessToken();
-  //     if (refreshed) {
-  //       response =
-  //       await patchData(uri, body, headers: headers, isContentType: isContentType);
-  //     }
-  //   }
-  //
-  //   return response;
-  // }
-
-  // static Future<Response> putWithRefresh(String uri, dynamic body, {Map<String, String>? headers}) async {
-  //   Response response = await putData(uri, body, headers: headers);
-  //
-  //   if (response.statusCode == 401) {
-  //     bool refreshed = await Get.find<AuthController>().refreshAccessToken();
-  //     if (refreshed) {
-  //       response = await putData(uri, body, headers: headers);
-  //     }
-  //   }
-  //
-  //   return response;
-  // }
 
   static Response handleResponse(http.Response response, String uri) {
     dynamic body;
@@ -481,16 +425,7 @@ class ApiClient extends GetxService {
           body: response0.body,
           statusText: errorResponse.message);
 
-      // if(_response.body.toString().startsWith('{errors: [{code:')) {
-      //   ErrorResponse _errorResponse = ErrorResponse.fromJson(_response.body);
-      //   _response = Response(statusCode: _response.statusCode, body: _response.body, statusText: _errorResponse.errors[0].message);
-      // }else if(_response.body.toString().startsWith('{message')) {
-      //   _response = Response(statusCode: _response.statusCode, body: _response.body, statusText: _response.body['message']);
-      // }
-      // response0 = Response(
-      //   statusCode: response0.statusCode,
-      //   body: response0.body,
-      // );
+
     } else if (response0.statusCode != 200 && response0.body == null) {
       response0 = const Response(statusCode: 0, statusText: somethingWentWrong);
     }

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
-import 'package:barber_app/utils/helper/token_manager.dart';
+import 'package:barber_app/utils/helper/token_manager/token_manager.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

@@ -204,7 +204,7 @@ class ProfileController extends GetxController {
         showCustomSnackBar(successMsg, isError: false);
         
         await TokenManager.clearTokens();
-        Get.offAllNamed(AppRoutes.authScreen);
+        Get.offAllNamed(AppRoutes.selectRoleScreen);
       } else {
         // [Step 7] API Error Handling
         String errorMsg = jsonResponse['message'] ?? "Logout failed";
@@ -250,7 +250,7 @@ class ProfileController extends GetxController {
         showCustomSnackBar(successMsg, isError: false);
         
         await TokenManager.clearTokens();
-        Get.offAllNamed(AppRoutes.authScreen);
+        Get.offAllNamed(AppRoutes.selectRoleScreen);
       } else {
         String errorMsg = jsonResponse['message'] ?? "Failed to delete account";
         showCustomSnackBar(errorMsg, isError: true);

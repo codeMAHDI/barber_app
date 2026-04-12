@@ -103,8 +103,8 @@ class ApiClient extends GetxService {
 
   static void _forceLogout() async {
     await TokenManager.clearTokens();
-    if (Get.currentRoute != AppRoutes.authScreen) {
-      Get.offAllNamed(AppRoutes.authScreen);
+    if (Get.currentRoute != AppRoutes.selectRoleScreen) {
+      Get.offAllNamed(AppRoutes.selectRoleScreen);
       showCustomSnackBar("Session expired. Please login again.", isError: true);
     }
   }

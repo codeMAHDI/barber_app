@@ -8,6 +8,10 @@ class ProfileModel {
   String? dateOfBirth;
   String? image;
   String? phone;
+  String? category;
+  String? description;
+  String? location;
+  String? shopOrBusinessName;
   String? createdAt;
   String? updatedAt;
 
@@ -21,6 +25,10 @@ class ProfileModel {
     this.dateOfBirth,
     this.image,
     this.phone,
+    this.category,
+    this.description,
+    this.location,
+    this.shopOrBusinessName,
     this.createdAt,
     this.updatedAt,
   });
@@ -35,6 +43,10 @@ class ProfileModel {
         dateOfBirth: json["dateOfBirth"],
         image: json["image"],
         phone: json["phone"],
+        category: json["category"],
+        description: json["description"],
+        location: json["location"],
+        shopOrBusinessName: json["shopOrBusinessName"],
         createdAt: json["createdAt"],
         updatedAt: json["updatedAt"],
       );
@@ -49,6 +61,10 @@ class ProfileModel {
         "dateOfBirth": dateOfBirth,
         "image": image,
         "phone": phone,
+        "category": category,
+        "description": description,
+        "location": location,
+        "shopOrBusinessName": shopOrBusinessName,
         "createdAt": createdAt,
         "updatedAt": updatedAt,
       };

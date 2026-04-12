@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'dart:io';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
@@ -44,18 +45,22 @@ class BuildProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  Container(
+                  Obx(() => Container(
                     width: 130.w,
                     height: 130.w,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
+                      border: controller.selectedImage.value == null ? Border.all(
                         color: AppColors.red.withAlpha(80),
                         width: 2,
                         style: BorderStyle.solid,
-                      ),
+                      ) : null,
+                      image: controller.selectedImage.value != null ? DecorationImage(
+                        image: FileImage(controller.selectedImage.value!),
+                        fit: BoxFit.cover,
+                      ) : null,
                     ),
-                    child: Column(
+                    child: controller.selectedImage.value == null ? Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.camera_alt_outlined,
@@ -68,19 +73,22 @@ class BuildProfileScreen extends StatelessWidget {
                           color: AppColors.greyShade,
                         ),
                       ],
-                    ),
-                  ),
+                    ) : null,
+                  )),
                   Positioned(
                     bottom: 5,
                     right: 5,
-                    child: Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: const BoxDecoration(
-                        color: AppColors.red,
-                        shape: BoxShape.circle,
+                    child: GestureDetector(
+                      onTap: controller.pickImage,
+                      child: Container(
+                        padding: EdgeInsets.all(6.r),
+                        decoration: const BoxDecoration(
+                          color: AppColors.red,
+                          shape: BoxShape.circle,
+                        ),
+                        child:
+                            Icon(Icons.edit, color: AppColors.white, size: 14.sp),
                       ),
-                      child:
-                          Icon(Icons.edit, color: AppColors.white, size: 14.sp),
                     ),
                   ),
                 ],
@@ -97,6 +105,7 @@ class BuildProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              textEditingController: controller.shopOrBusinessNameController,
               hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
               hintText: AppStrings.shopBusinessHint,
               fillColor: AppColors.white,
@@ -111,45 +120,12 @@ class BuildProfileScreen extends StatelessWidget {
               color: AppColors.gery2,
             ),
             SizedBox(height: 12.h),
-            Obx(() => SizedBox(
-                  height: 40.h,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: controller.categories.length,
-                    separatorBuilder: (_, __) => SizedBox(width: 10.w),
-                    itemBuilder: (context, index) {
-                      final cat = controller.categories[index];
-                      final isSelected =
-                          controller.selectedCategory.value == cat;
-                      return GestureDetector(
-                        onTap: () => controller.selectCategory(cat),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20.w, vertical: 8.h),
-                          decoration: BoxDecoration(
-                            color: isSelected ? AppColors.red : AppColors.white,
-                            borderRadius: BorderRadius.circular(24.r),
-                            border: Border.all(
-                              color: isSelected
-                                  ? AppColors.red
-                                  : AppColors.gery2.withAlpha(80),
-                            ),
-                          ),
-                          child: Center(
-                            child: CustomText(
-                              text: cat,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: isSelected
-                                  ? AppColors.white
-                                  : AppColors.greyShade,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                )),
+            CustomTextField(
+              textEditingController: controller.categoryController,
+              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
+              hintText: "E.g. Barber, Spa, Fashion",
+              fillColor: AppColors.white,
+            ),
             SizedBox(height: 24.h),
 
             // City
@@ -161,6 +137,7 @@ class BuildProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              textEditingController: controller.locationController,
               hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
               hintText: AppStrings.searchYourCity,
               fillColor: AppColors.white,
@@ -192,6 +169,7 @@ class BuildProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             CustomTextField(
+              textEditingController: controller.descriptionController,
               hintStyle: TextStyle(color: AppColors.gery2, fontSize:16 ),
               hintText: AppStrings.aboutDescHint,
               fillColor: AppColors.white,
@@ -202,8 +180,8 @@ class BuildProfileScreen extends StatelessWidget {
             SizedBox(height: 32.h),
 
             // Complete Setup Button
-            GestureDetector(
-              onTap: controller.completeSetup,
+            Obx(() => GestureDetector(
+              onTap: controller.isSubmitting.value ? null : controller.completeSetup,
               child: Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -211,22 +189,30 @@ class BuildProfileScreen extends StatelessWidget {
                   color: AppColors.red,
                   borderRadius: BorderRadius.circular(24.r),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomText(
-                      text: AppStrings.completeSetup,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.white,
-                    ),
-                    SizedBox(width: 8.w),
-                    Icon(Icons.arrow_forward,
-                        color: AppColors.white, size: 20.sp),
-                  ],
-                ),
+                child: controller.isSubmitting.value
+                    ? Center(
+                        child: SizedBox(
+                          height: 24.h,
+                          width: 24.h,
+                          child: CircularProgressIndicator(color: AppColors.white, strokeWidth: 3),
+                        ),
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: AppStrings.completeSetup,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.white,
+                          ),
+                          SizedBox(width: 8.w),
+                          Icon(Icons.arrow_forward,
+                              color: AppColors.white, size: 20.sp),
+                        ],
+                      ),
               ),
-            ),
+            )),
             SizedBox(height: 16.h),
 
             // Bottom hint

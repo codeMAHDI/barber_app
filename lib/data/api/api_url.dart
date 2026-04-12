@@ -29,6 +29,9 @@ class ApiUrl {
   static const String privacyPolicy = "legalDoc/get-doc/privacyPolicy";
   static const String aboutUs = "legalDoc/get-doc/aboutUs";
 
+  ///========================= Provider Profile Setup =========================
+  static const String setupProfile = "auth/setup-profile";
+
   ///========================= Customer =========================
 
 

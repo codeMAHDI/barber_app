@@ -17,8 +17,24 @@ import '../widgets/provider_booking_card_widget.dart';
 class ProviderHomeScreen extends StatelessWidget {
   const ProviderHomeScreen({super.key});
 
+  String _getGreeting() {
+    var hour = DateTime.now().hour;
+    if (hour < 12) {
+      return 'Good Morning,';
+    }
+    if (hour < 17) {
+      return 'Good Afternoon,';
+    }
+    if (hour < 20) {
+      return 'Good Evening,';
+    }
+    return 'Good Night,';
+  }
+
   @override
   Widget build(BuildContext context) {
+    String greeting = _getGreeting();
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -39,8 +55,7 @@ class ProviderHomeScreen extends StatelessWidget {
                       Row(
                         children: [
                           CustomText(
-                            text:
-                                "${AppStrings.goodMorning} ${AppStrings.providerUserName} ",
+                            text: "$greeting ${AppStrings.providerUserName} ",
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                             color: AppColors.black_03,

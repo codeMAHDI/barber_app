@@ -17,11 +17,17 @@ class ApiUrl {
   static const String refreshToken = "auth/refresh-token";
   static const String logout = "auth/logout";
   static const String changePassword = "auth/change-password";
+  static const String deleteAccount = "auth/delete-my-account";
 
 
   ///========================= Profile Screen=========================
   static const String myProfile = "auth/my-profile";
   static const String updateProfile = "user/update-profile";
+
+  ///========================= Legal Documents =========================
+  static const String termsAndCondition = "legalDoc/get-doc/termsAndCondition";
+  static const String privacyPolicy = "legalDoc/get-doc/privacyPolicy";
+  static const String aboutUs = "legalDoc/get-doc/aboutUs";
 
   ///========================= Customer =========================
 

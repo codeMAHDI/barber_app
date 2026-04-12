@@ -16,8 +16,11 @@ class ProfileController extends GetxController {
   // 1. Variables
   RxBool isLoading = false.obs;
   RxBool isLoggingOut = false.obs;
+  RxBool isDeletingAccount = false.obs;
   RxBool isSubmitting = false.obs;
+  RxBool isLoadingLegalDoc = false.obs;
   Rxn<ProfileModel> profileData = Rxn<ProfileModel>(); // For Single Object (Nullable)
+  RxString legalDocContent = "".obs;
 
   TextEditingController nameController = TextEditingController();
   TextEditingController dateOfBirthController = TextEditingController();
@@ -51,7 +54,9 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  // 2. Method
+  // ========================================================================
+  //                        GET PROFILE INFO API
+  // ========================================================================
   Future<void> getProfileData() async {
     // [Step 1] Loading Start
     isLoading.value = true;
@@ -113,15 +118,46 @@ class ProfileController extends GetxController {
   }
 
   void navigateToTerms() {
+    getLegalDocData(ApiUrl.termsAndCondition);
     Get.toNamed(AppRoutes.termsOfConditionsScreen);
   }
 
   void navigateToPrivacyPolicy() {
+    getLegalDocData(ApiUrl.privacyPolicy);
     Get.toNamed(AppRoutes.privacyPolicyScreen);
   }
 
   void navigateToAboutUs() {
+    getLegalDocData(ApiUrl.aboutUs);
     Get.toNamed(AppRoutes.aboutUsScreen);
+  }
+
+  // ========================================================================
+  //                        GET LEGAL DOCUMENTS API
+  // ========================================================================
+  Future<void> getLegalDocData(String endpoint) async {
+    isLoadingLegalDoc.value = true;
+    legalDocContent.value = "";
+    
+    try {
+      var response = await ApiClient.getData(endpoint);
+      var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+
+      if (response.statusCode == 200 && jsonResponse['success'] == true) {
+        var data = jsonResponse['data'];
+        if (data != null && data.isNotEmpty) {
+          legalDocContent.value = data[0]['description'] ?? "No content available";
+        }
+      } else {
+        String errorMsg = jsonResponse['message'] ?? "Failed to load document";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error fetching legal doc: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isLoadingLegalDoc.value = false;
+    }
   }
 
   /// Shows logout confirmation dialog
@@ -135,7 +171,9 @@ class ProfileController extends GetxController {
     );
   }
 
-  // 3. Logout Method
+  // ========================================================================
+  //                              LOGOUT API
+  // ========================================================================
   Future<void> logoutUser() async {
     // [Step 1] Loading Start
     isLoggingOut.value = true;
@@ -188,10 +226,42 @@ class ProfileController extends GetxController {
     ConfirmationDialog.show(
       title: "Confirm deleting your account?",
       onYes: () {
-        // Implement delete account API call here
-        Get.offAllNamed(AppRoutes.authScreen);
+        Get.back();
+        deleteAccount();
       },
     );
+  }
+
+  // ========================================================================
+  //                          DELETE ACCOUNT API
+  // ========================================================================
+  Future<void> deleteAccount() async {
+    isDeletingAccount.value = true;
+
+    try {
+      var response = await ApiClient.deleteData(ApiUrl.deleteAccount);
+
+      var jsonResponse = response.body is String 
+          ? jsonDecode(response.body) 
+          : response.body;
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        String successMsg = jsonResponse['message'] ?? "Account deleted successfully";
+        showCustomSnackBar(successMsg, isError: false);
+        
+        await TokenManager.clearTokens();
+        Get.offAllNamed(AppRoutes.authScreen);
+      } else {
+        String errorMsg = jsonResponse['message'] ?? "Failed to delete account";
+        showCustomSnackBar(errorMsg, isError: true);
+      }
+
+    } catch (e) {
+      debugPrint("Error in deleteAccount: $e");
+      showCustomSnackBar("Something went wrong", isError: true);
+    } finally {
+      isDeletingAccount.value = false;
+    }
   }
 
   void saveProfile() {
@@ -206,6 +276,9 @@ class ProfileController extends GetxController {
     }
   }
 
+  // ========================================================================
+  //                          UPDATE PROFILE API
+  // ========================================================================
   Future<void> updateProfileData() async {
     isSubmitting.value = true;
     try {
@@ -252,6 +325,9 @@ class ProfileController extends GetxController {
     }
   }
 
+  // ========================================================================
+  //                         UPDATE PASSWORD API
+  // ========================================================================
   Future<void> updatePassword() async {
     // Input validation
     if (currentPasswordController.text.trim().isEmpty || 

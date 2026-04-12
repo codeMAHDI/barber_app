@@ -113,6 +113,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Accept': 'application/json',
           'Authorization': token
@@ -137,6 +140,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = isContentType
             ? {'Content-Type': 'application/json', 'Authorization': token}
             : {'Accept': 'application/json', 'Authorization': token};
@@ -163,6 +169,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = isContentType
             ? {'Content-Type': 'application/json', 'Authorization': token}
             : {'Accept': 'application/json', 'Authorization': token};
@@ -188,6 +197,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': token
@@ -213,6 +225,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Accept': 'application/json',
           'Authorization': token,
@@ -262,6 +277,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Accept': 'application/json',
           "Content-Type": "multipart/form-data",
@@ -309,6 +327,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': token.startsWith('Bearer') ? token : 'Bearer $token'
@@ -375,6 +396,9 @@ class ApiClient extends GetxService {
     try {
       http.Response response = await _invokeWithRetry(() async {
         String token = await TokenManager.getAccessToken();
+        if (token.isNotEmpty && !token.startsWith('Bearer')) {
+          token = 'Bearer $token';
+        }
         var mainHeaders = {
           'Content-Type': 'application/json',
           'Authorization': token

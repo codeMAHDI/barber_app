@@ -7,11 +7,13 @@ import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.da
 class ProfileFieldWidget extends StatelessWidget {
   final String label;
   final String hint;
+  final TextEditingController? controller;
 
   const ProfileFieldWidget({
     super.key,
     required this.label,
     required this.hint,
+    this.controller,
   });
 
   @override
@@ -27,6 +29,7 @@ class ProfileFieldWidget extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         CustomTextField(
+          textEditingController: controller,
           hintText: hint,
           hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.greyShade),
           fillColor: AppColors.white,

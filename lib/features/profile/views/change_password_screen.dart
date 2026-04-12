@@ -32,29 +32,32 @@ class ChangePasswordScreen extends StatelessWidget {
             PasswordFieldWidget(
               label: AppStrings.currentPassword,
               hint: "********",
+              controller: controller.currentPasswordController,
             ),
             SizedBox(height: 24.h),
 
             PasswordFieldWidget(
               label: AppStrings.newPasswordProfile,
               hint: "********",
+              controller: controller.newPasswordController,
             ),
             SizedBox(height: 24.h),
 
             PasswordFieldWidget(
               label: AppStrings.confirmPasswordProfile,
               hint: "********",
+              controller: controller.confirmPasswordController,
             ),
             SizedBox(height: 48.h),
 
             // Update Password Button
-            CustomButton(
-              title: AppStrings.updatePassword,
+            Obx(() => CustomButton(
+              title: controller.isChangingPassword.value ? "Updating..." : AppStrings.updatePassword,
               fillColor: AppColors.red,
               textColor: AppColors.white,
               borderRadius: 8.r,
-              onTap: controller.updatePassword,
-            ),
+              onTap: controller.isChangingPassword.value ? () {} : controller.updatePassword,
+            )),
             SizedBox(height: 40.h),
           ],
         ),

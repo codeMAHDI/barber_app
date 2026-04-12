@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'dart:io';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
@@ -8,6 +9,7 @@ import 'package:barber_app/global_widgets/custom_button/custom_button.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
+import 'package:barber_app/data/api/api_url.dart';
 import '../view_models/profile_controller.dart';
 import '../widgets/profile_field_widget.dart';
 
@@ -34,34 +36,41 @@ class EditProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  Container(
+                  Obx(() => Container(
                     width: 100.w,
                     height: 100.h,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: AssetImage(AppImages.imgPng),
+                        image: controller.selectedImage.value != null 
+                            ? FileImage(controller.selectedImage.value!) as ImageProvider
+                            : (controller.profileData.value?.image != null && controller.profileData.value!.image!.isNotEmpty)
+                                ? NetworkImage("${ApiUrl.imageUrl}${controller.profileData.value!.image}") as ImageProvider
+                                : const AssetImage(AppImages.imgPng),
                         fit: BoxFit.cover,
                       ),
                     ),
-                  ),
+                  )),
                   Positioned(
                     bottom: 0,
                     right: 0,
-                    child: Container(
-                      padding: EdgeInsets.all(4.r),
-                      decoration: const BoxDecoration(
-                        color: AppColors.white,
-                        shape: BoxShape.circle,
-                      ),
+                    child: GestureDetector(
+                      onTap: controller.pickImage,
                       child: Container(
-                        padding: EdgeInsets.all(6.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.red.withAlpha(50),
+                        padding: EdgeInsets.all(4.r),
+                        decoration: const BoxDecoration(
+                          color: AppColors.white,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.camera_alt,
-                            color: AppColors.red, size: 16.sp),
+                        child: Container(
+                          padding: EdgeInsets.all(6.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.red.withAlpha(50),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(Icons.camera_alt,
+                              color: AppColors.red, size: 16.sp),
+                        ),
                       ),
                     ),
                   ),
@@ -81,32 +90,36 @@ class EditProfileScreen extends StatelessWidget {
             ProfileFieldWidget(
               label: AppStrings.name,
               hint: "John smith",
+              controller: controller.nameController,
             ),
             SizedBox(height: 16.h),
             ProfileFieldWidget(
               label: AppStrings.dateOfBirth,
               hint: "28/11/1997",
+              controller: controller.dateOfBirthController,
             ),
             SizedBox(height: 16.h),
             ProfileFieldWidget(
               label: AppStrings.country,
               hint: "United States",
+              controller: controller.countryController,
             ),
             SizedBox(height: 16.h),
             ProfileFieldWidget(
               label: AppStrings.phoneNumber,
               hint: "+1234567890",
+              controller: controller.phoneController,
             ),
             SizedBox(height: 40.h),
 
             // Save Button
-            CustomButton(
-              title: AppStrings.save,
+            Obx(() => CustomButton(
+              title: controller.isSubmitting.value ? "Saving..." : AppStrings.save,
               fillColor: AppColors.red,
               textColor: AppColors.white,
               borderRadius: 8.r,
-              onTap: controller.saveProfile,
-            ),
+              onTap: controller.isSubmitting.value ? () {} : controller.saveProfile,
+            )),
             SizedBox(height: 40.h),
           ],
         ),

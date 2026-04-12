@@ -7,11 +7,13 @@ import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.da
 class PasswordFieldWidget extends StatelessWidget {
   final String label;
   final String hint;
+  final TextEditingController? controller;
 
   const PasswordFieldWidget({
     super.key,
     required this.label,
     required this.hint,
+    this.controller,
   });
 
   @override
@@ -27,6 +29,7 @@ class PasswordFieldWidget extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         CustomTextField(
+          textEditingController: controller,
           hintText: hint,
           hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
           fillColor: AppColors.white,

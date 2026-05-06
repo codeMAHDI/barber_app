@@ -118,8 +118,10 @@ class ApiClient extends GetxService {
         }
         var mainHeaders = {
           'Accept': 'application/json',
-          'Authorization': token
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
 
@@ -143,9 +145,12 @@ class ApiClient extends GetxService {
         if (token.isNotEmpty && !token.startsWith('Bearer')) {
           token = 'Bearer $token';
         }
-        var mainHeaders = isContentType
-            ? {'Content-Type': 'application/json', 'Authorization': token}
-            : {'Accept': 'application/json', 'Authorization': token};
+        Map<String, String> mainHeaders = isContentType
+            ? {'Content-Type': 'application/json'}
+            : {'Accept': 'application/json'};
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body');
@@ -172,9 +177,12 @@ class ApiClient extends GetxService {
         if (token.isNotEmpty && !token.startsWith('Bearer')) {
           token = 'Bearer $token';
         }
-        var mainHeaders = isContentType
-            ? {'Content-Type': 'application/json', 'Authorization': token}
-            : {'Accept': 'application/json', 'Authorization': token};
+        Map<String, String> mainHeaders = isContentType
+            ? {'Content-Type': 'application/json'}
+            : {'Accept': 'application/json'};
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body');
@@ -202,8 +210,10 @@ class ApiClient extends GetxService {
         }
         var mainHeaders = {
           'Content-Type': 'application/x-www-form-urlencoded',
-          'Authorization': token
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body');
@@ -230,8 +240,10 @@ class ApiClient extends GetxService {
         }
         var mainHeaders = {
           'Accept': 'application/json',
-          'Authorization': token,
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
@@ -283,8 +295,10 @@ class ApiClient extends GetxService {
         var mainHeaders = {
           'Accept': 'application/json',
           "Content-Type": "multipart/form-data",
-          'Authorization': token
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
@@ -332,8 +346,10 @@ class ApiClient extends GetxService {
         }
         var mainHeaders = {
           'Content-Type': 'application/x-www-form-urlencoded',
-          'Authorization': token.startsWith('Bearer') ? token : 'Bearer $token'
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body with ${multipartBody?.length} picture');
@@ -401,8 +417,10 @@ class ApiClient extends GetxService {
         }
         var mainHeaders = {
           'Content-Type': 'application/json',
-          'Authorization': token
         };
+        if (token.isNotEmpty) {
+          mainHeaders['Authorization'] = token;
+        }
 
         debugPrint('====> API Call: $uri\nHeader: ${headers ?? mainHeaders}');
         debugPrint('====> API Body: $body');

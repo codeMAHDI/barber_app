@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
@@ -21,6 +23,16 @@ class AuthController extends GetxController {
   RxBool isSendingForgotOtp = false.obs;
   RxBool isForgetPasswordFlow = false.obs;
   RxBool isResettingPassword = false.obs;
+
+  Rx<File?> selectedLicenseImage = Rx<File?>(null);
+
+  Future<void> pickLicenseImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      selectedLicenseImage.value = File(image.path);
+    }
+  }
 
   RxInt timerSeconds = 30.obs;
   Timer? _timer;
@@ -151,8 +163,10 @@ class AuthController extends GetxController {
     }
 
     String apiRole = selectedRole.value;
-    if (apiRole == 'customer') {
+    if (apiRole == 'customer' || apiRole == 'consumer') {
       apiRole = 'consumer';
+    } else if (apiRole == 'provider' || apiRole == 'serviceProvider') {
+      apiRole = 'serviceProvider';
     } else if (apiRole.isEmpty) {
       apiRole = 'consumer';
     }
@@ -161,18 +175,36 @@ class AuthController extends GetxController {
     isSubmitting.value = true;
 
     try {
-      Map<String, dynamic> body = {
+      Map<String, dynamic> userData = {
         "userName": nameController.text.trim(),
         "email": emailController.text.trim(),
         "password": passwordController.text,
         "confirmPassword": confirmPasswordController.text,
-        "role": apiRole, // "consumer" or "serviceProvider"
+        "role": apiRole,
       };
 
-      var response = await ApiClient.postData(
-        ApiUrl.createUser,
-        jsonEncode(body),
-      );
+      dynamic response;
+
+      if (apiRole == 'serviceProvider') {
+        if (selectedLicenseImage.value == null) {
+          showCustomSnackBar("License image is required", isError: true);
+          isSubmitting.value = false;
+          return;
+        }
+        Map<String, String> body = {
+          "data": jsonEncode(userData)
+        };
+        response = await ApiClient.postMultipartData(
+          ApiUrl.createUser,
+          body,
+          multipartBody: [MultipartBody("license", selectedLicenseImage.value!)]
+        );
+      } else {
+        response = await ApiClient.postData(
+          ApiUrl.createUser,
+          jsonEncode(userData),
+        );
+      }
 
       var jsonResponse = response.body is String 
           ? jsonDecode(response.body) 

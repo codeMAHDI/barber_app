@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -131,6 +132,49 @@ class AuthScreen extends StatelessWidget {
                             hintStyle: TextStyle(
                                 color: AppColors.gery2, fontSize: 14.sp),
                           ),
+                          if (controller.selectedRole.value == 'provider' || controller.selectedRole.value == 'serviceProvider') ...[
+                            SizedBox(height: 16.h),
+                            CustomText(
+                              text: "License Image",
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.white,
+                            ),
+                            SizedBox(height: 8.h),
+                            GestureDetector(
+                              onTap: controller.pickLicenseImage,
+                              child: Container(
+                                width: double.infinity,
+                                height: 120.h,
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  border: Border.all(color: AppColors.greyShade, width: 1),
+                                ),
+                                child: Obx(() => controller.selectedLicenseImage.value == null
+                                    ? Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Icon(Icons.upload_file, color: AppColors.gery2, size: 40.sp),
+                                          SizedBox(height: 8.h),
+                                          CustomText(
+                                            text: "Tap to upload license image",
+                                            color: AppColors.gery2,
+                                            fontSize: 14,
+                                          )
+                                        ],
+                                      )
+                                    : ClipRRect(
+                                        borderRadius: BorderRadius.circular(12.r),
+                                        child: Image.file(
+                                          controller.selectedLicenseImage.value!,
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                        ),
+                                      )),
+                              ),
+                            ),
+                          ],
                         ],
                       ],
                     ),

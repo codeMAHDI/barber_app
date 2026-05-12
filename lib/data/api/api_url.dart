@@ -6,6 +6,7 @@ class ApiUrl {
   static const String imageUrl = "http://10.10.20.42:8001";
 
 
+
   ///========================= Authentication =========================
   static const String login = "auth/login";
   static const String createUser = "auth/create-user";
@@ -20,22 +21,30 @@ class ApiUrl {
   static const String deleteAccount = "auth/delete-my-account";
 
 
+
   ///========================= Profile Screen=========================
   static const String myProfile = "auth/my-profile";
   static const String updateProfile = "user/update-profile";
+
+
 
   ///========================= Legal Documents =========================
   static const String termsAndCondition = "legalDoc/get-doc/termsAndCondition";
   static const String privacyPolicy = "legalDoc/get-doc/privacyPolicy";
   static const String aboutUs = "legalDoc/get-doc/aboutUs";
 
+
+
   ///========================= Provider Profile Setup =========================
   static const String setupProfile = "auth/setup-profile";
+
+
 
   ///========================= Customer =========================
 
 
-///=========================  Provider =========================
+
+  ///=========================  Provider =========================
 
 
 

@@ -136,17 +136,144 @@ class BuildProfileScreen extends StatelessWidget {
               color: AppColors.gery2,
             ),
             SizedBox(height: 8.h),
-            CustomTextField(
-              textEditingController: controller.locationController,
-              hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
-              hintText: AppStrings.searchYourCity,
-              fillColor: AppColors.white,
-              prefixIcon: Padding(
-                padding: EdgeInsets.all(12.r),
-                child: Icon(Icons.location_on_outlined,
-                    color: AppColors.red, size: 24.sp),
-              ),
+            Autocomplete<Map<String, dynamic>>(
+              optionsBuilder: (TextEditingValue textEditingValue) async {
+                return await controller.getSuggestions(textEditingValue.text);
+              },
+              displayStringForOption: (Map<String, dynamic> option) => option['description'],
+              onSelected: (Map<String, dynamic> selection) {
+                FocusScope.of(context).unfocus();
+                controller.locationController.text = selection['description'];
+                controller.getPlaceDetails(selection['place_id'], selection['description']);
+              },
+              fieldViewBuilder: (context, textEditingController, focusNode, onFieldSubmitted) {
+                return CustomTextField(
+                  textEditingController: textEditingController,
+                  focusNode: focusNode,
+                  hintStyle: TextStyle(color: AppColors.gery2, fontSize: 16),
+                  hintText: AppStrings.searchYourCity,
+                  fillColor: AppColors.white,
+                  onChanged: (val) {
+                    controller.locationController.text = val;
+                  },
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.all(12.r),
+                    child: Icon(Icons.location_on_outlined, color: AppColors.red, size: 24.sp),
+                  ),
+                );
+              },
+              optionsViewBuilder: (context, onSelected, options) {
+                return Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 8.h),
+                    child: Material(
+                      elevation: 8.0,
+                      shadowColor: AppColors.black.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(16.r),
+                      color: AppColors.white,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: 250.h,
+                          maxWidth: MediaQuery.of(context).size.width - 48.w,
+                        ),
+                        child: ListView.separated(
+                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          shrinkWrap: true,
+                          itemCount: options.length,
+                          separatorBuilder: (context, index) => Divider(height: 1, color: AppColors.gery2.withOpacity(0.2)),
+                          itemBuilder: (BuildContext context, int index) {
+                            final option = options.elementAt(index);
+                            return InkWell(
+                              onTap: () {
+                                onSelected(option);
+                              },
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.location_on_outlined, color: index == 0 ? AppColors.red : AppColors.gery2, size: 24.sp),
+                                    SizedBox(width: 12.w),
+                                    Expanded(
+                                      child: Text(
+                                        option['description'],
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          color: AppColors.blackShade,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
+            SizedBox(height: 12.h),
+            Obx(() {
+              if (controller.latitude.value.isEmpty) return const SizedBox();
+              return Container(
+                margin: EdgeInsets.only(top: 8.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: AppColors.gery2.withOpacity(0.2)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.black.withOpacity(0.03),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Rating
+                    Row(
+                      children: [
+                        Icon(Icons.star_rounded, color: Colors.amber, size: 32.sp),
+                        SizedBox(width: 8.w),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomText(text: controller.avgRating.value, fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.blackShade),
+                            CustomText(text: "Google Rating", fontSize: 12, color: AppColors.gery2),
+                          ],
+                        ),
+                      ],
+                    ),
+                    
+                    Container(height: 40.h, width: 1, color: AppColors.gery2.withOpacity(0.3)),
+                    
+                    // Reviews
+                    Row(
+                      children: [
+                        Icon(Icons.rate_review_rounded, color: AppColors.red, size: 28.sp),
+                        SizedBox(width: 8.w),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomText(text: controller.totalReviews.value, fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.blackShade),
+                            CustomText(text: "Total Reviews", fontSize: 12, color: AppColors.gery2),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            }),
             SizedBox(height: 24.h),
 
             // Short About Description

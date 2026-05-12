@@ -133,8 +133,19 @@ class AuthController extends GetxController {
         if (role == 'consumer' || role == 'customer') {
           Get.offAllNamed(AppRoutes.customerNavBar);
         } else {
-          // Provider role - navigate to Build Profile screen or providerNavBar
-          Get.offAllNamed(AppRoutes.buildProfileScreen);
+          // Save the business created status locally
+          bool isBusinessCreated = false;
+          if (data != null && data['isBusinessCreated'] == true) {
+            isBusinessCreated = true;
+          }
+          await TokenManager.setBusinessCreated(isBusinessCreated);
+          
+          // Navigation logic
+          if (isBusinessCreated) {
+            Get.offAllNamed(AppRoutes.providerNavBar);
+          } else {
+            Get.offAllNamed(AppRoutes.buildProfileScreen);
+          }
         }
       } else {
         String errorMsg = jsonResponse?['message'] ?? "Login failed";

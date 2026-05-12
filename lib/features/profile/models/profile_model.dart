@@ -15,6 +15,8 @@ class ProfileModel {
   String? createdAt;
   String? updatedAt;
 
+  bool? isBusinessCreated;
+
   ProfileModel({
     this.id,
     this.userName,
@@ -31,6 +33,7 @@ class ProfileModel {
     this.shopOrBusinessName,
     this.createdAt,
     this.updatedAt,
+    this.isBusinessCreated,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
@@ -49,6 +52,7 @@ class ProfileModel {
         shopOrBusinessName: json["shopOrBusinessName"],
         createdAt: json["createdAt"],
         updatedAt: json["updatedAt"],
+        isBusinessCreated: json["isBusinessCreated"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -67,5 +71,6 @@ class ProfileModel {
         "shopOrBusinessName": shopOrBusinessName,
         "createdAt": createdAt,
         "updatedAt": updatedAt,
+        "isBusinessCreated": isBusinessCreated,
       };
 }

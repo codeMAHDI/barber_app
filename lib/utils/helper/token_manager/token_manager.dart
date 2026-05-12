@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 class TokenManager {
   static const String _keyEmail = "currentUserEmail";
+  static const String _keyBusinessCreated = "isBusinessCreated";
 
   /// Save login data locally
   static Future<void> saveTokens({
@@ -45,11 +46,21 @@ class TokenManager {
     return await SharePrefsHelper.getString(AppConstants.role);
   }
 
+  /// Business Created Flag
+  static Future<void> setBusinessCreated(bool value) async {
+    await SharePrefsHelper.setBool(_keyBusinessCreated, value);
+  }
+
+  static Future<bool> isBusinessCreated() async {
+    return await SharePrefsHelper.getBool(_keyBusinessCreated) ?? false;
+  }
+
   /// Clear all login-related data
   static Future<void> clearTokens() async {
     await SharePrefsHelper.remove(AppConstants.bearerToken);
     await SharePrefsHelper.remove(AppConstants.refreshToken);
     await SharePrefsHelper.remove(AppConstants.role);
+    await SharePrefsHelper.remove(_keyBusinessCreated);
     // Note: If you want to remember the email for next login, don't clear email.
     // However, for strict logout, clearing it is safer.
     // await SharePrefsHelper.remove(_keyEmail); // Kept if you need it for auto-filling login screen.

@@ -8,6 +8,7 @@ import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/utils/app_images/app_images.dart';
 import 'package:barber_app/data/api/api_url.dart';
+import '../../../core/app_routes/app_routes.dart';
 import '../view_models/profile_controller.dart';
 import '../widgets/profile_option_widget.dart';
 import '../widgets/logout_option_widget.dart';
@@ -90,6 +91,21 @@ class ProfileScreen extends StatelessWidget {
                 color: AppColors.black_03,
               ),
               SizedBox(height: 16.h),
+              if (profile?.role == 'provider') ...[
+                if (profile?.isBusinessCreated == false)
+                  ProfileOptionWidget(
+                    icon: Icons.storefront,
+                    title: "Add Business",
+                    onTap: () => Get.toNamed(AppRoutes.buildProfileScreen),
+                  )
+                else
+                  ProfileOptionWidget(
+                    icon: Icons.storefront,
+                    title: "Edit Business",
+                    onTap: () => Get.toNamed(AppRoutes.buildProfileScreen),
+                  ),
+                SizedBox(height: 16.h),
+              ],
               ProfileOptionWidget(
                 icon: Icons.person,
                 title: AppStrings.editProfile,

@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 class TokenManager {
   static const String _keyEmail = "currentUserEmail";
   static const String _keyBusinessCreated = "isBusinessCreated";
+  static const String _keyFoundedMember = "isFoundedMember";
+  static const String _keyActivePlanId = "activePlanId";
 
   /// Save login data locally
   static Future<void> saveTokens({
@@ -55,12 +57,31 @@ class TokenManager {
     return await SharePrefsHelper.getBool(_keyBusinessCreated) ?? false;
   }
 
+  /// Founded Member Flag
+  static Future<void> setFoundedMember(bool value) async {
+    await SharePrefsHelper.setBool(_keyFoundedMember, value);
+  }
+
+  static Future<bool> isFoundedMember() async {
+    return await SharePrefsHelper.getBool(_keyFoundedMember) ?? false;
+  }
+
+  /// Active Plan Flag
+  static Future<void> setActivePlanId(String planId) async {
+    await SharePrefsHelper.setString(_keyActivePlanId, planId);
+  }
+
+  static Future<String> getActivePlanId() async {
+    return await SharePrefsHelper.getString(_keyActivePlanId);
+  }
+
   /// Clear all login-related data
   static Future<void> clearTokens() async {
     await SharePrefsHelper.remove(AppConstants.bearerToken);
     await SharePrefsHelper.remove(AppConstants.refreshToken);
     await SharePrefsHelper.remove(AppConstants.role);
     await SharePrefsHelper.remove(_keyBusinessCreated);
+    await SharePrefsHelper.remove(_keyFoundedMember);
     // Note: If you want to remember the email for next login, don't clear email.
     // However, for strict logout, clearing it is safer.
     // await SharePrefsHelper.remove(_keyEmail); // Kept if you need it for auto-filling login screen.

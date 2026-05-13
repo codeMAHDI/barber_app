@@ -41,7 +41,16 @@ class _SplashScreenState extends State<SplashScreen>
           if (role == 'consumer' || role == 'customer') {
             Get.offAllNamed(AppRoutes.customerNavBar);
           } else {
-            Get.offAllNamed(AppRoutes.providerNavBar);
+            bool isBusinessCreated = await TokenManager.isBusinessCreated();
+            bool isFoundedMember = await TokenManager.isFoundedMember();
+            
+            if (!isBusinessCreated) {
+              Get.offAllNamed(AppRoutes.buildProfileScreen);
+            } else if (!isFoundedMember) {
+              Get.offAllNamed(AppRoutes.membershipScreen);
+            } else {
+              Get.offAllNamed(AppRoutes.providerNavBar);
+            }
           }
         } else {
           Get.offAllNamed(AppRoutes.onboardingScreen);

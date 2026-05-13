@@ -17,107 +17,145 @@ class MembershipContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(MembershipController());
 
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-      child: Column(
-        children: [
-          // Header Content
-          CustomText(
-            text: AppStrings.upgradeYourImpact,
-            fontSize: 30,
-            fontWeight: FontWeight.w900,
-            color: AppColors.black_03,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 12.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: CustomText(
-              text: AppStrings.upgradeYourImpactDesc,
-              fontSize: 14,
-              maxLines: 10,
-              fontWeight: FontWeight.w600,
-              color: AppColors.greyShade,
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return const Center(child: CircularProgressIndicator(color: AppColors.red));
+      }
+
+      if (controller.isFoundedMember.value) {
+        return _buildFoundedMemberView();
+      }
+
+      return SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+        child: Column(
+          children: [
+            // Header Content
+            CustomText(
+              text: AppStrings.upgradeYourImpact,
+              fontSize: 30,
+              fontWeight: FontWeight.w900,
+              color: AppColors.black_03,
               textAlign: TextAlign.center,
             ),
-          ),
-          SizedBox(height: 32.h),
+            SizedBox(height: 12.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: CustomText(
+                text: AppStrings.upgradeYourImpactDesc,
+                fontSize: 14,
+                maxLines: 10,
+                fontWeight: FontWeight.w600,
+                color: AppColors.greyShade,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            SizedBox(height: 32.h),
 
-          // Bronze Card
-          MembershipCard(
-            title: AppStrings.bronze,
-            topRightBadge: AppStrings.freeTrial,
-            price: "\$0",
-            buttonText: AppStrings.start14DayTrial,
-            onButtonTap: controller.onTrialTapped,
-            isButtonRed: false,
-            features: [
-              MembershipFeature(title: AppStrings.basicProfileVisibility),
-              MembershipFeature(title: AppStrings.standardLeadResponse),
-              MembershipFeature(
-                  title: AppStrings.verifiedBadge, isAvailable: false),
-            ],
-          ),
+            // Dynamic Subscription List
+            ...controller.subscriptionList.map((plan) {
+              bool isFree = plan.price == 0;
+              return Padding(
+                padding: EdgeInsets.only(bottom: 32.h),
+                child: MembershipCard(
+                  title: plan.planName ?? "Plan",
+                  topRightBadge: isFree ? null : "Best Value",
+                  price: "\$${plan.discountPrice ?? plan.price ?? 0}",
+                  priceSubtitle: "/ ${plan.billingCycle ?? 'monthly'}",
+                  originalPrice: (!isFree && plan.price != plan.discountPrice) ? "\$${plan.price}" : null,
+                  saveAmountText: (!isFree && plan.price != null && plan.discountPrice != null && plan.price! > plan.discountPrice!) 
+                      ? "Save \$${(plan.price! - plan.discountPrice!).toStringAsFixed(2)}" 
+                      : null,
+                  buttonText: isFree ? "Start Free Trial" : "Subscribe Now",
+                  onButtonTap: () => isFree ? controller.onTrialTapped(plan) : controller.onSubscribeTapped(plan),
+                  isButtonRed: !isFree,
+                  isSelected: controller.selectedPlanId.value == plan.id,
+                  isActivePlan: controller.activePlanId.value == plan.id,
+                  isLoading: controller.subscribingPlanId.value == plan.id,
+                  onCardTap: () => controller.selectPlan(plan.id ?? ""),
+                  features: plan.features ?? [],
+                ),
+              );
+            }),
+
+            SizedBox(height: 16.h),
+            // Verified Badge promotional card
+            VerifiedBadgeCard(
+              onLearnMoreTap: () => Get.snackbar("Verification", "Learn more about Verification..."),
+            ),
+            SizedBox(height: 32.h),
+          ],
+        ),
+      );
+    });
+  }
+
+  Widget _buildFoundedMemberView() {
+    return SingleChildScrollView(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(Icons.workspace_premium, size: 80.sp, color: AppColors.red),
           SizedBox(height: 16.h),
-
-          // Silver Card
-          MembershipCard(
-            title: AppStrings.silver,
-            price: "\$25",
-            buttonText: AppStrings.subscribeNow,
-            onButtonTap: controller.onSubscribeTapped,
-            isButtonRed: true,
-            features: [
-              MembershipFeature(title: AppStrings.increasedSearchVisibility),
-              MembershipFeature(title: AppStrings.essentialMarketingTools),
-              MembershipFeature(title: AppStrings.emailSupport),
-            ],
+          CustomText(
+            text: "Founding Member",
+            fontSize: 28,
+            fontWeight: FontWeight.w900,
+            color: AppColors.black_03,
           ),
-          SizedBox(height: 16.h),
-
-          // Gold Card (Recommended)
-          MembershipCard(
-            title: AppStrings.gold,
-            price: "\$40",
-            buttonText: AppStrings.getPriorityAccess,
-            onButtonTap: controller.onPriorityAccessTapped,
-            isRecommended: true,
-            isButtonRed: true,
-            features: [
-              MembershipFeature(title: AppStrings.priorityVisibility),
-              MembershipFeature(title: AppStrings.advancedLeadAnalytics),
-              MembershipFeature(title: AppStrings.customProfileBrandedPage),
-              MembershipFeature(title: AppStrings.instantChatWithLeads),
-            ],
+          SizedBox(height: 12.h),
+          CustomText(
+            text: "Thank you for being one of our earliest supporters. You have lifetime access to premium features.",
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: AppColors.greyShade,
+            textAlign: TextAlign.center,
+            maxLines: 4,
           ),
-          SizedBox(height: 16.h),
-
-          // Platinum Card
-          MembershipCard(
-            title: AppStrings.platinum,
-            topRightBadge: AppStrings.elite,
-            price: "\$65",
-            buttonText: AppStrings.joinTheElite,
-            onButtonTap: controller.onJoinEliteTapped,
-            isButtonRed: false,
-            isFlatButton: true,
-            features: [
-              MembershipFeature(title: AppStrings.maximumGlobalExposure),
-              MembershipFeature(title: AppStrings.dedicatedAccountManager),
-              MembershipFeature(title: AppStrings.earlyAccessToBetaFeatures),
-              MembershipFeature(title: AppStrings.zeroBookingCommissions),
-            ],
-          ),
-          SizedBox(height: 32.h),
-
-          // Verified Badge promotional card
-          VerifiedBadgeCard(
-            onLearnMoreTap: controller.onLearnMoreTapped,
-          ),
-          SizedBox(height: 32.h),
+          SizedBox(height: 40.h),
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(24.r),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppColors.red, AppColors.red.withOpacity(0.8)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(24.r),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.red.withOpacity(0.3),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                )
+              ],
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.stars, color: Colors.yellowAccent, size: 48.sp),
+                SizedBox(height: 16.h),
+                CustomText(
+                  text: "LIFETIME ACCESS",
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.white,
+                ),
+                SizedBox(height: 8.h),
+                CustomText(
+                  text: "No hidden fees. No expiration.",
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.white.withOpacity(0.8),
+                ),
+              ],
+            ),
+          )
         ],
       ),
     );
   }
 }
+

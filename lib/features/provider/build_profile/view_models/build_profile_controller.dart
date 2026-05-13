@@ -185,7 +185,12 @@ class BuildProfileController extends GetxController {
         showCustomSnackBar(successMsg, isError: false);
         
         await TokenManager.setBusinessCreated(true);
-        Get.offAllNamed(AppRoutes.providerNavBar); 
+        bool isFoundedMember = await TokenManager.isFoundedMember();
+        if (!isFoundedMember) {
+          Get.offAllNamed(AppRoutes.membershipScreen);
+        } else {
+          Get.offAllNamed(AppRoutes.providerNavBar); 
+        }
       } else {
         //  Error Handling
         String errorMsg = jsonResponse['message'] ?? "Submission failed";

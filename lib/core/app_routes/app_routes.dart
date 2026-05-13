@@ -14,6 +14,7 @@ import 'package:barber_app/features/customer/booking_details/views/booking_detai
 import 'package:barber_app/features/provider/build_profile/views/build_profile_screen.dart';
 import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_bar.dart';
 import 'package:barber_app/features/provider/membership/views/membership_screen.dart';
+import 'package:barber_app/features/provider/membership/views/stripe_checkout_screen.dart';
 import 'package:barber_app/features/provider/add_service/views/add_service_screen.dart';
 import 'package:barber_app/features/provider/add_service/views/seat_capacity_screen.dart';
 import 'package:barber_app/features/provider/add_service/views/seat_availability_screen.dart';
@@ -51,6 +52,7 @@ class AppRoutes {
   static const String seatCapacityScreen = "/seat_capacity_screen";
   static const String seatAvailabilityScreen = "/seat_availability_screen";
   static const String serviceSuccessScreen = "/service_success_screen";
+  static const String stripeCheckoutScreen = "/stripe_checkout_screen";
 
   /// ==================== SHARED ROUTES (Profile - Both Roles) ====================
   static const String profileScreen = "/profile_screen";
@@ -86,6 +88,7 @@ class AppRoutes {
     GetPage(name: seatCapacityScreen, page: () => const SeatCapacityScreen()),
     GetPage(name: seatAvailabilityScreen, page: () => const SeatAvailabilityScreen()),
     GetPage(name: serviceSuccessScreen, page: () => const ServiceSuccessScreen()),
+    GetPage(name: stripeCheckoutScreen, page: () => const StripeCheckoutScreen()),
 
     /// ==================== SHARED PAGES (Profile - Both Roles) ====================
     GetPage(name: profileScreen, page: () => const ProfileScreen()),

@@ -135,16 +135,25 @@ class AuthController extends GetxController {
         } else {
           // Save the business created status locally
           bool isBusinessCreated = false;
-          if (data != null && data['isBusinessCreated'] == true) {
-            isBusinessCreated = true;
+          bool isFoundedMember = false;
+          if (data != null) {
+            if (data['isBusinessCreated'] == true) {
+              isBusinessCreated = true;
+            }
+            if (data['isFoundedMember'] == true) {
+              isFoundedMember = true;
+            }
           }
           await TokenManager.setBusinessCreated(isBusinessCreated);
+          await TokenManager.setFoundedMember(isFoundedMember);
           
           // Navigation logic
-          if (isBusinessCreated) {
-            Get.offAllNamed(AppRoutes.providerNavBar);
-          } else {
+          if (!isBusinessCreated) {
             Get.offAllNamed(AppRoutes.buildProfileScreen);
+          } else if (!isFoundedMember) {
+            Get.offAllNamed(AppRoutes.membershipScreen);
+          } else {
+            Get.offAllNamed(AppRoutes.providerNavBar);
           }
         }
       } else {

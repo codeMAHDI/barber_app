@@ -318,7 +318,7 @@ class AppStrings {
   static const String priceHint = "75.00";
   static const String priceSub = "Visible to clients during booking.";
   static const String durationAllCaps = "DURATION";
-  static const String durationHint = "60";
+  static const String durationHint = "Enter duration";
   static const String durationUnit = "Minutes";
   static const String durationSub = "Estimated time for the appointment.";
   static const String coverImage = "COVER IMAGE";

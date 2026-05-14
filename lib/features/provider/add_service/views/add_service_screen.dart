@@ -26,38 +26,71 @@ class AddServiceScreen extends StatelessWidget {
         titleName: AppStrings.addService,
         leftIcon: true,
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header Content
-            CustomText(
-              text: AppStrings.serviceDetails,
-              fontSize: 30,
-              fontWeight: FontWeight.w900,
-              color: AppColors.black_03,
-            ),
-            SizedBox(height: 8.h),
-            CustomText(
-              text: AppStrings.defineSpecifics,
-              fontSize: 16,
-              maxLines: 5,
-              fontWeight: FontWeight.w400,
-              color: AppColors.greyShade,
-            ),
-            SizedBox(height: 32.h),
-
-            // Main Form Container
-            Container(
-              padding: EdgeInsets.all(24.r),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(36.r),
+      body: Obx(() {
+        if (controller.isLoadingBusiness.value) {
+          return const Center(child: CircularProgressIndicator(color: AppColors.red));
+        }
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header Content
+              CustomText(
+                text: AppStrings.serviceDetails,
+                fontSize: 30,
+                fontWeight: FontWeight.w900,
+                color: AppColors.black_03,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+              SizedBox(height: 8.h),
+              CustomText(
+                text: AppStrings.defineSpecifics,
+                fontSize: 16,
+                maxLines: 5,
+                fontWeight: FontWeight.w400,
+                color: AppColors.greyShade,
+              ),
+              SizedBox(height: 32.h),
+
+              // Main Form Container
+              Container(
+                padding: EdgeInsets.all(24.r),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(36.r),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Premium Business Selector
+                    SectionTitleWidget(title: "SELECT BUSINESS"),
+                    SizedBox(height: 8.h),
+                    Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF9F9F9),
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: Border.all(color: AppColors.red.withOpacity(0.3), width: 1.5),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.storefront_outlined, color: AppColors.red, size: 24.sp),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: CustomText(
+                              text: controller.selectedBusiness.value?.shopOrBusinessName ?? "No Business Found",
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.black_03,
+                            ),
+                          ),
+                          Icon(Icons.check_circle, color: AppColors.red, size: 20.sp),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 24.h),
+
                   SectionTitleWidget(title: AppStrings.serviceNameAllCaps),
                   CustomTextField(
                     hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14),
@@ -69,6 +102,19 @@ class AddServiceScreen extends StatelessWidget {
                   ),
                   Divider(color: AppColors.black_03, thickness: 1),
                   SubTextWidget(text: AppStrings.serviceNameSub),
+                  SizedBox(height: 24.h),
+
+                  SectionTitleWidget(title: "SERVICE TYPE"),
+                  CustomTextField(
+                    hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14),
+                    textEditingController: controller.serviceTypeController,
+                    hintText: "E.g., Hair Styling",
+                    isDens: true,
+                    fillColor: Colors.transparent,
+                    fieldBorderColor: Colors.transparent,
+                  ),
+                  Divider(color: AppColors.black_03, thickness: 1),
+                  SubTextWidget(text: "Category or type of service provided"),
                   SizedBox(height: 24.h),
 
                   SectionTitleWidget(title: AppStrings.priceAllCaps),
@@ -89,7 +135,7 @@ class AddServiceScreen extends StatelessWidget {
                     fieldBorderColor: Colors.transparent,
                     keyboardType: TextInputType.number,
                   ),
-                  Divider(color: AppColors.gery2.withAlpha(50), thickness: 1),
+                  Divider(color: AppColors.gery2.withOpacity(0.5), thickness: 1),
                   SubTextWidget(text: AppStrings.priceSub),
                   SizedBox(height: 24.h),
 
@@ -98,9 +144,9 @@ class AddServiceScreen extends StatelessWidget {
                     textEditingController: controller.durationController,
                     hintText: AppStrings.durationHint,
                     hintStyle: TextStyle(
-                        color: AppColors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold),
+                        color: AppColors.gery2,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400),
                     suffixIcon: Padding(
                       padding: EdgeInsets.only(top: 14.h, right: 14.w),
                       child: CustomText(
@@ -115,37 +161,93 @@ class AddServiceScreen extends StatelessWidget {
                     fieldBorderColor: Colors.transparent,
                     keyboardType: TextInputType.number,
                   ),
-                  Divider(color: AppColors.gery2.withAlpha(50), thickness: 1),
+                  Divider(color: AppColors.gery2.withOpacity(0.5), thickness: 1),
                   SubTextWidget(text: AppStrings.durationSub),
                   SizedBox(height: 24.h),
 
                   SectionTitleWidget(title: AppStrings.coverImage),
                   SizedBox(height: 12.h),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 32.h),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF9F9F9),
-                      borderRadius: BorderRadius.circular(27.r),
-                      border: Border.all(
-                        color: AppColors.gery2.withAlpha(50),
-                        style: BorderStyle.solid,
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Column(
+                  Obx(() {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.image_outlined,
-                            color: AppColors.black_03, size: 40.sp),
-                        SizedBox(height: 12.h),
-                        CustomText(
-                          text: AppStrings.uploadHighResPreview,
-                          fontSize: 14,
-                          color: AppColors.greyShade,
-                        )
+                        GestureDetector(
+                          onTap: controller.pickImages,
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(vertical: 32.h),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF9F9F9),
+                              borderRadius: BorderRadius.circular(27.r),
+                              border: Border.all(
+                                color: AppColors.gery2.withOpacity(0.5),
+                                style: BorderStyle.solid,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(Icons.image_outlined,
+                                    color: AppColors.black_03, size: 40.sp),
+                                SizedBox(height: 12.h),
+                                CustomText(
+                                  text: controller.serviceImages.isEmpty 
+                                      ? AppStrings.uploadHighResPreview 
+                                      : "Upload More Images",
+                                  fontSize: 14,
+                                  color: AppColors.greyShade,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (controller.serviceImages.isNotEmpty) ...[
+                          SizedBox(height: 16.h),
+                          SizedBox(
+                            height: 100.h,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: controller.serviceImages.length,
+                              separatorBuilder: (context, index) => SizedBox(width: 12.w),
+                              itemBuilder: (context, index) {
+                                return Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Container(
+                                      height: 100.h,
+                                      width: 100.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(16.r),
+                                        image: DecorationImage(
+                                          image: FileImage(controller.serviceImages[index]),
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                    Positioned(
+                                      top: -5,
+                                      right: -5,
+                                      child: GestureDetector(
+                                        onTap: () => controller.removeImage(index),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: AppColors.red,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          padding: EdgeInsets.all(4.r),
+                                          child: Icon(Icons.close, color: AppColors.white, size: 16.sp),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                          )
+                        ]
                       ],
-                    ),
-                  ),
+                    );
+                  }),
 
                   SizedBox(height: 32.h),
 
@@ -155,7 +257,7 @@ class AddServiceScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(100.r),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.red.withAlpha(80),
+                          color: AppColors.red.withOpacity(0.5),
                           blurRadius: 20,
                           spreadRadius: 2,
                           offset: const Offset(0, 8),
@@ -215,8 +317,9 @@ class AddServiceScreen extends StatelessWidget {
             ),
             SizedBox(height: 24.h),
           ],
-        ),
-      ),
+          )
+        );
+      }),
     );
   }
 }

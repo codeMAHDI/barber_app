@@ -16,7 +16,7 @@ import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_bar.dart';
 import 'package:barber_app/features/provider/membership/views/membership_screen.dart';
 import 'package:barber_app/features/provider/membership/views/stripe_checkout_screen.dart';
 import 'package:barber_app/features/provider/add_service/views/add_service_screen.dart';
-import 'package:barber_app/features/provider/add_service/views/seat_capacity_screen.dart';
+
 import 'package:barber_app/features/provider/add_service/views/seat_availability_screen.dart';
 import 'package:barber_app/features/provider/add_service/views/service_success_screen.dart';
 import 'package:barber_app/features/profile/views/profile_screen.dart';
@@ -85,7 +85,7 @@ class AppRoutes {
     GetPage(name: providerNavBar, page: () => const ProviderNavBar()),
     GetPage(name: membershipScreen, page: () => const MembershipScreen()),
     GetPage(name: addServiceScreen, page: () => const AddServiceScreen()),
-    GetPage(name: seatCapacityScreen, page: () => const SeatCapacityScreen()),
+
     GetPage(name: seatAvailabilityScreen, page: () => const SeatAvailabilityScreen()),
     GetPage(name: serviceSuccessScreen, page: () => const ServiceSuccessScreen()),
     GetPage(name: stripeCheckoutScreen, page: () => const StripeCheckoutScreen()),

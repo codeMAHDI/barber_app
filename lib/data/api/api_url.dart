@@ -40,16 +40,19 @@ class ApiUrl {
   static const String createBusiness = "business/create-business";
   static const String getMyBusiness = "business/get-my-business";
 
+
+
   ///========================= Customer =========================
-  
-  ///========================= Services =========================
-  static const String createService = "service/create-service";
+  static const String getAllServices = "service/get-all-services";
+  static const String getSingleService = "service/get-single-service/"; // + serviceId
 
 
 
   ///=========================  Provider =========================
   static const String getAllSubscriptions = "subscription/get-all-subscriptions";
   static const String selectPlan = "subscription/select-plan/";
+  static const String createService = "service/create-service";
+
 
 
 

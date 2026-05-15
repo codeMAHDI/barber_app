@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
@@ -11,6 +12,9 @@ import 'package:barber_app/features/customer/home/models/service_model.dart';
 class SalonDetailsController extends GetxController {
   Rxn<ServiceModel> serviceData = Rxn<ServiceModel>();
   RxBool isLoading = false.obs;
+  
+  // Track selected service ID
+  RxString selectedServiceId = "".obs;
 
   @override
   void onInit() {
@@ -22,6 +26,11 @@ class SalonDetailsController extends GetxController {
       }
     }
   }
+
+  void selectService(String id) {
+    selectedServiceId.value = id;
+  }
+
 
   Future<void> fetchServiceDetails(String serviceId) async {
     isLoading.value = true;
@@ -53,9 +62,19 @@ class SalonDetailsController extends GetxController {
   }
 
   void bookSeat() {
+    if (selectedServiceId.value.isEmpty) {
+      Get.snackbar(
+        "Selection Required",
+        "Please select a service before booking",
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: AppColors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     Get.toNamed(AppRoutes.bookingScreen, arguments: {
-      'serviceId': serviceData.value?.id,
-      'title': serviceData.value?.selectBusiness?.shopOrBusinessName,
+      'service': serviceData.value,
     });
   }
 }

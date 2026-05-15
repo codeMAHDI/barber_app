@@ -157,7 +157,7 @@ class ApiClient extends GetxService {
 
         return await client.post(
           Uri.parse(ApiUrl.baseUrl + uri),
-          body: body,
+          body: (headers ?? mainHeaders)['Content-Type'] == 'application/json' ? jsonEncode(body) : body,
           headers: headers ?? mainHeaders,
         ).timeout(const Duration(seconds: timeoutInSeconds));
       });
@@ -189,7 +189,7 @@ class ApiClient extends GetxService {
 
         return await client.patch(
           Uri.parse(ApiUrl.baseUrl + uri),
-          body: body,
+          body: (headers ?? mainHeaders)['Content-Type'] == 'application/json' ? jsonEncode(body) : body,
           headers: headers ?? mainHeaders,
         ).timeout(const Duration(seconds: timeoutInSeconds));
       });

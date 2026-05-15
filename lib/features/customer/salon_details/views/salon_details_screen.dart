@@ -119,11 +119,13 @@ class SalonDetailsScreen extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: 16.h),
-                      SalonServiceItem(
+                      Obx(() => SalonServiceItem(
                         name: serviceName,
                         time: "$serviceDuration min",
                         price: servicePrice,
-                      ),
+                        isSelected: controller.selectedServiceId.value == service.id,
+                        onTap: () => controller.selectService(service.id!),
+                      )),
                       SizedBox(height: 32.h),
 
                       // Location Section

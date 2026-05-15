@@ -44,7 +44,8 @@ class ApiUrl {
 
   ///========================= Customer =========================
   static const String getAllServices = "service/get-all-services";
-  static const String getSingleService = "service/get-single-service/"; // + serviceId
+  static const String getSingleService = "service/get-single-service/";
+  static const String createBooking = "booking/create-booking";
 
 
 

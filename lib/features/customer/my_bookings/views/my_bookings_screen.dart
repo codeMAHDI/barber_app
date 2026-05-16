@@ -9,7 +9,6 @@ import 'package:barber_app/global_widgets/custom_tab_selected/custom_tab_bar.dar
 
 import '../view_models/my_bookings_controller.dart';
 import '../widgets/upcoming_list_widget.dart';
-import '../widgets/history_list_widget.dart';
 
 class MyBookingsScreen extends StatelessWidget {
   const MyBookingsScreen({super.key});
@@ -25,34 +24,7 @@ class MyBookingsScreen extends StatelessWidget {
         titleName: AppStrings.myBookings,
         leftIcon: true,
       ),
-      body: Column(
-        children: [
-          // TabBar
-          Container(
-            padding: EdgeInsets.only(top: 10.h),
-            child: Obx(() => CustomTabBar(
-                  tabs: [
-                    AppStrings.upcoming,
-                    AppStrings.history,
-                  ],
-                  selectedIndex: controller.selectedTabIndex.value,
-                  onTabSelected: controller.changeTab,
-                  selectedColor: AppColors.red,
-                  unselectedColor: AppColors.gery2.withAlpha(150),
-                  activeTextColor: AppColors.black_03,
-                  isPadding: true,
-                )),
-          ),
-          // TabBarView
-          Expanded(
-            child: Obx(
-              () => controller.selectedTabIndex.value == 0
-                  ? const UpcomingListWidget()
-                  : const HistoryListWidget(),
-            ),
-          ),
-        ],
-      ),
+      body: const UpcomingListWidget(),
     );
   }
 }

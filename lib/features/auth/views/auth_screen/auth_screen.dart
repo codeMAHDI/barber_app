@@ -145,7 +145,7 @@ class AuthScreen extends StatelessWidget {
                               onTap: controller.pickLicenseImage,
                               child: Container(
                                 width: double.infinity,
-                                height: 120.h,
+                                height: 202.h,
                                 decoration: BoxDecoration(
                                   color: AppColors.white,
                                   borderRadius: BorderRadius.circular(12.r),
@@ -168,7 +168,7 @@ class AuthScreen extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(12.r),
                                         child: Image.file(
                                           controller.selectedLicenseImage.value!,
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.contain,
                                           width: double.infinity,
                                         ),
                                       )),

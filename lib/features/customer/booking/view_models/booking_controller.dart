@@ -7,6 +7,7 @@ import 'package:barber_app/features/customer/home/models/service_model.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 
 import '../../../../data/api/api_url.dart';
+import '../../../../utils/helper/ToastMsg/toast_message.dart';
 
 class BookingController extends GetxController {
   late ServiceModel service;
@@ -94,18 +95,18 @@ class BookingController extends GetxController {
     if (time == null) return "";
     final now = DateTime.now();
     final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
-    final format = DateFormat.jm(); // 12:00 PM format
-    return format.format(dt);
+    // Use .replaceAll('\u202f', ' ') to ensure standard space before AM/PM
+    return DateFormat.jm().format(dt).replaceAll('\u202f', ' ').replaceAll('\u00a0', ' ');
   }
 
   Future<void> requestBooking() async {
     if (selectedDate.value == null || selectedFromTime.value == null || selectedToTime.value == null) {
-      Get.snackbar("Error", "Please select date and time slots");
+      showCustomSnackBar("Please select date and time slots", isError: true);
       return;
     }
     
     if (fullNameController.text.isEmpty || phoneNumberController.text.isEmpty) {
-      Get.snackbar("Error", "Please fill in all required fields");
+      showCustomSnackBar("Please fill in all required fields", isError: true);
       return;
     }
 
@@ -134,13 +135,13 @@ class BookingController extends GetxController {
       final jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
 
       if (response.statusCode == 201 || (response.statusCode == 200 && jsonResponse['success'] == true)) {
-        Get.snackbar("Success", "Booking created successfully");
-        Get.toNamed(AppRoutes.bookingStatusScreen);
+        showCustomSnackBar("Booking created successfully", isError: false);
+        Get.toNamed(AppRoutes.bookingStatusScreen, arguments: jsonResponse['data'][0]);
       } else {
-        Get.snackbar("Error", jsonResponse['message'] ?? "Failed to create booking",);
+        showCustomSnackBar(jsonResponse['message'] ?? "Failed to create booking", isError: true);
       }
     } catch (e) {
-      Get.snackbar("Error", "An unexpected error occurred");
+      showCustomSnackBar("An unexpected error occurred", isError: true);
     } finally {
       isLoading.value = false;
     }

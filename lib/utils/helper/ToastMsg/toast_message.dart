@@ -9,8 +9,8 @@ void showCustomSnackBar(String? message, {bool isError = true}) {
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.TOP,
         timeInSecForIosWeb: 1,
-        backgroundColor: AppColors.background,
-        textColor: isError ? Colors.red : Colors.green,
+        backgroundColor: isError ? AppColors.red : Colors.green,
+        textColor: Colors.white,
      /* msg: message,
       toastLength: Toast.LENGTH_LONG,
       gravity: ToastGravity.TOP, // Toast appears at the top
@@ -54,7 +54,7 @@ void showCustomSnackBar(String? message, {bool isError = true}) {
 void toastMessage({required String message}) {
   Fluttertoast.showToast(
     msg: message,
-    backgroundColor: Colors.black54,
+    backgroundColor: AppColors.red,
     textColor: Colors.white,
     gravity: ToastGravity.TOP,
     toastLength: Toast.LENGTH_LONG,

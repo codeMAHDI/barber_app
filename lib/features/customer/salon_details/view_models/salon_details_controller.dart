@@ -9,6 +9,8 @@ import 'package:barber_app/data/api/api_url.dart';
 
 import 'package:barber_app/features/customer/home/models/service_model.dart';
 
+import '../../../../utils/helper/ToastMsg/toast_message.dart';
+
 class SalonDetailsController extends GetxController {
   Rxn<ServiceModel> serviceData = Rxn<ServiceModel>();
   RxBool isLoading = false.obs;
@@ -63,13 +65,7 @@ class SalonDetailsController extends GetxController {
 
   void bookSeat() {
     if (selectedServiceId.value.isEmpty) {
-      Get.snackbar(
-        "Selection Required",
-        "Please select a service before booking",
-        snackPosition: SnackPosition.TOP,
-        backgroundColor: AppColors.red,
-        colorText: Colors.white,
-      );
+      showCustomSnackBar("Please select a service before booking", isError: true);
       return;
     }
 

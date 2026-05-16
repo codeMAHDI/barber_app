@@ -150,9 +150,9 @@ class AuthController extends GetxController {
           // Navigation logic
           if (!isBusinessCreated) {
             Get.offAllNamed(AppRoutes.buildProfileScreen);
-          } else if (!isFoundedMember) {
-            Get.offAllNamed(AppRoutes.membershipScreen);
           } else {
+            // If business is created, go to Home. 
+            // The Home/Membership controller will handle the subscription check.
             Get.offAllNamed(AppRoutes.providerNavBar);
           }
         }

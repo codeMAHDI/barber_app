@@ -1,14 +1,18 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:barber_app/core/theme/app_colors.dart';
-import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
-import 'package:barber_app/utils/app_strings/app_strings.dart';
+import 'package:get/get.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
+import '../../../../utils/app_strings/app_strings.dart';
+import '../view_models/booking_status_controller.dart';
+import 'package:flutter/material.dart';
 
 class StatusTimeline extends StatelessWidget {
   const StatusTimeline({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<BookingStatusController>();
+    
     return Column(
       children: [
         // Requested Node
@@ -43,12 +47,12 @@ class StatusTimeline extends StatelessWidget {
                   color: AppColors.red,
                 ),
                 SizedBox(height: 4.h),
-                CustomText(
-                  text: AppStrings.sentOn,
+                Obx(() => CustomText(
+                  text: controller.formatRequestedTime(controller.booking.value['createdAt']),
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                   color: AppColors.gery2,
-                ),
+                )),
               ],
             ),
           ],

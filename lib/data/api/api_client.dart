@@ -32,6 +32,7 @@ class ApiClient extends GetxService {
     }
 
     http.Response response = await requestFunc();
+    debugPrint('====> API Status Code: ${response.statusCode}');
 
     if (response.statusCode == 401) {
       if (!_isRefreshing) {
@@ -157,7 +158,7 @@ class ApiClient extends GetxService {
 
         return await client.post(
           Uri.parse(ApiUrl.baseUrl + uri),
-          body: (headers ?? mainHeaders)['Content-Type'] == 'application/json' ? jsonEncode(body) : body,
+          body: (body is! String && (headers ?? mainHeaders)['Content-Type'] == 'application/json') ? jsonEncode(body) : body,
           headers: headers ?? mainHeaders,
         ).timeout(const Duration(seconds: timeoutInSeconds));
       });
@@ -189,7 +190,7 @@ class ApiClient extends GetxService {
 
         return await client.patch(
           Uri.parse(ApiUrl.baseUrl + uri),
-          body: (headers ?? mainHeaders)['Content-Type'] == 'application/json' ? jsonEncode(body) : body,
+          body: (body is! String && (headers ?? mainHeaders)['Content-Type'] == 'application/json') ? jsonEncode(body) : body,
           headers: headers ?? mainHeaders,
         ).timeout(const Duration(seconds: timeoutInSeconds));
       });
@@ -459,6 +460,7 @@ class ApiClient extends GetxService {
     );
 
     if (response0.statusCode != 200 &&
+        response0.statusCode != 201 &&
         response0.body != null &&
         response0.body is! String) {
       ErrorResponse errorResponse = ErrorResponse.fromJson(response0.body);
@@ -468,7 +470,7 @@ class ApiClient extends GetxService {
           statusText: errorResponse.message);
 
 
-    } else if (response0.statusCode != 200 && response0.body == null) {
+    } else if (response0.statusCode != 200 && response0.statusCode != 201 && response0.body == null) {
       response0 = const Response(statusCode: 0, statusText: somethingWentWrong);
     }
 

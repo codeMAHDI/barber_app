@@ -62,7 +62,7 @@ class ServiceCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 12.h),
 
                   // Service Name
                   CustomText(
@@ -78,10 +78,12 @@ class ServiceCard extends StatelessWidget {
                   CustomText(
                     text: "$category • $location",
                     fontSize: 14,
+                    maxLines: 10,
+                    textAlign: TextAlign.start,
                     fontWeight: FontWeight.w500,
                     color: AppColors.greyShade,
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 12.h),
 
                   // Description
                   CustomText(
@@ -101,8 +103,8 @@ class ServiceCard extends StatelessWidget {
             if (imagePath.startsWith('http') || imagePath.contains('/uploads'))
               CustomNetworkImage(
                 imageUrl: imagePath,
-                height: 80.w,
-                width: 80.w,
+                height: 100.w,
+                width: 100.w,
                 boxShape: BoxShape.circle,
               )
             else

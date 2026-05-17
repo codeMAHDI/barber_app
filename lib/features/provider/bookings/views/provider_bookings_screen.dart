@@ -10,6 +10,8 @@ import '../widgets/requests_tab_view.dart';
 import '../widgets/availability_tab_view.dart';
 import '../widgets/upcoming_bookings_tab_view.dart';
 
+import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
+
 class ProviderBookingsScreen extends StatelessWidget {
   const ProviderBookingsScreen({super.key});
 
@@ -28,6 +30,11 @@ class ProviderBookingsScreen extends StatelessWidget {
           appBar: CustomRoyelAppbar(
             titleName: controller.screenTitle,
             leftIcon: true,
+            leftOnTap: () {
+              if (Get.isRegistered<ProviderNavController>()) {
+                Get.find<ProviderNavController>().changeIndex(0);
+              }
+            },
           ),
           body: Column(
             children: [

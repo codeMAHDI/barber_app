@@ -9,6 +9,8 @@ import 'package:barber_app/global_widgets/custom_pill_tab_bar/custom_pill_tab_ba
 import '../view_models/provider_services_controller.dart';
 import '../widgets/service_card.dart';
 
+import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
+
 class ProviderServicesScreen extends StatelessWidget {
   const ProviderServicesScreen({super.key});
 
@@ -24,6 +26,11 @@ class ProviderServicesScreen extends StatelessWidget {
         leftIcon: true,
         rightIconData: Icons.more_vert,
         rightOnTap: controller.onMoreOptionsTapped,
+        leftOnTap: () {
+          if (Get.isRegistered<ProviderNavController>()) {
+            Get.find<ProviderNavController>().changeIndex(0);
+          }
+        },
       ),
       body: Column(
         children: [

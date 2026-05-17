@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:barber_app/core/app_routes/app_routes.dart';
 import 'package:barber_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
 import 'package:barber_app/features/provider/bookings/view_models/provider_bookings_controller.dart';
+import '../view_models/provider_home_controller.dart';
 
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
@@ -34,6 +35,7 @@ class ProviderHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String greeting = _getGreeting();
+    final controller = Get.put(ProviderHomeController());
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -109,14 +111,14 @@ class ProviderHomeScreen extends StatelessWidget {
                           Get.put(ProviderBookingsController()).onTabChanged(2);
                         }
                       },
-                      child: StatCardWidget(
+                      child: Obx(() => StatCardWidget(
                         icon: Icons.calendar_today_outlined,
                         iconColor: const Color(0xFF4A90D9),
                         iconBgColor: const Color(0xFFEBF3FC),
                         label: AppStrings.myBookings,
-                        value: "8",
+                        value: controller.bookingList.length.toString(),
                         isNumber: true,
-                      ),
+                      )),
                     ),
                   ),
                   SizedBox(width: 12.w),
@@ -179,59 +181,105 @@ class ProviderHomeScreen extends StatelessWidget {
               ),
               SizedBox(height: 32.h),
 
-              // Upcoming Bookings
+              // Upcoming Bookings Header renamed to "Bookings"
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomText(
-                    text: AppStrings.upcomingBookings,
+                    text: "Bookings",
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: AppColors.black_03,
                   ),
-                  CustomText(
-                    text: AppStrings.viewAll,
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.red,
+                  GestureDetector(
+                    onTap: () {
+                      if (Get.isRegistered<ProviderNavController>()) {
+                        Get.find<ProviderNavController>().changeIndex(1);
+                      }
+                    },
+                    child: CustomText(
+                      text: AppStrings.viewAll,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.red,
+                    ),
                   ),
                 ],
               ),
               SizedBox(height: 16.h),
 
               // Booking Cards
-              ProviderBookingCardWidget(
-                imagePath: AppImages.onboarding1,
-                name: AppStrings.sarahJenkins,
-                service: AppStrings.classicLashSet,
-                date: "Today",
-                time: "10:00 AM - 11:30 AM",
-                status: AppStrings.confirmedGreen,
-                statusColor: const Color(0xFF15803D),
-                statusBgColor: const Color(0xFFDCFCE7),
-              ),
-              SizedBox(height: 12.h),
-              ProviderBookingCardWidget(
-                imagePath: AppImages.onboarding2,
-                name: AppStrings.michaelRivera,
-                service: AppStrings.fullBeardGrooming,
-                date: "Today",
-                time: "1:30 PM - 2:15 PM",
-                status: AppStrings.pending,
-                statusColor: const Color(0xFFC2410C),
-                statusBgColor: const Color(0xFFFFEDD5),
-              ),
-              SizedBox(height: 12.h),
-              ProviderBookingCardWidget(
-                imagePath: AppImages.onboarding3,
-                name: AppStrings.emilyDavis,
-                service: AppStrings.hybridLashFill,
-                date: "Tomorrow",
-                time: "09:00 AM - 10:30 AM",
-                status: AppStrings.confirmedGreen,
-                statusColor: const Color(0xFF15803D),
-                statusBgColor: const Color(0xFFDCFCE7),
-              ),
+              Obx(() {
+                if (controller.isLoading.value) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24.h),
+                    child: const Center(
+                      child: CircularProgressIndicator(color: AppColors.red),
+                    ),
+                  );
+                }
+                if (controller.bookingList.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24.h),
+                    child: const Center(
+                      child: CustomText(
+                        text: "No bookings found",
+                        color: AppColors.gery2,
+                      ),
+                    ),
+                  );
+                }
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: controller.bookingList.length > 5 ? 5 : controller.bookingList.length,
+                  itemBuilder: (context, index) {
+                    final booking = controller.bookingList[index];
+
+                    // Determine status color and bg
+                    Color statusColor = const Color(0xFFC2410C); // orange/pending
+                    Color statusBg = const Color(0xFFFFEDD5);
+                    if (booking.status?.toLowerCase() == "confirmed" || 
+                        booking.status?.toLowerCase() == "approved" || 
+                        booking.status?.toLowerCase() == "successful") {
+                      statusColor = const Color(0xFF15803D); // confirmedGreen
+                      statusBg = const Color(0xFFDCFCE7);
+                    } else if (booking.status?.toLowerCase() == "cancelled") {
+                      statusColor = const Color(0xFFB91C1C); // red
+                      statusBg = const Color(0xFFFEE2E2);
+                    }
+
+                    // Let's resolve the user/customer image, name, service and time slot
+                    String customerName = booking.fullName ?? "Guest";
+                    String serviceName = booking.serviceId?.serviceName ?? "Service";
+                    String dateStr = booking.bookingDate ?? "";
+                    String timeRange = "${booking.from} - ${booking.to}";
+                    
+                    // resolve image
+                    String userImage = "";
+                    if (booking.serviceId?.serviceImages != null && 
+                        booking.serviceId!.serviceImages!.isNotEmpty) {
+                      userImage = controller.buildImageUrl(booking.serviceId!.serviceImages![0]);
+                    } else {
+                      userImage = AppImages.imgPng; // Default
+                    }
+
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 12.h),
+                      child: ProviderBookingCardWidget(
+                        imagePath: userImage,
+                        name: customerName,
+                        service: serviceName,
+                        date: dateStr,
+                        time: timeRange,
+                        status: (booking.status ?? "pending").toUpperCase(),
+                        statusColor: statusColor,
+                        statusBgColor: statusBg,
+                      ),
+                    );
+                  },
+                );
+              }),
               SizedBox(height: 24.h),
             ],
           ),

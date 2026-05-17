@@ -45,7 +45,9 @@ class ProviderBookingCardWidget extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 40.r,
-            backgroundImage: AssetImage(imagePath),
+            backgroundImage: (imagePath.startsWith('http') || imagePath.startsWith('/') || imagePath.startsWith('uploads'))
+                ? NetworkImage(imagePath.startsWith('http') ? imagePath : imagePath) as ImageProvider
+                : AssetImage(imagePath) as ImageProvider,
           ),
           SizedBox(width: 12.w),
           Expanded(

@@ -56,6 +56,7 @@ class ApiUrl {
   static const String getAllSubscriptions = "subscription/get-all-subscriptions";
   static const String selectPlan = "subscription/select-plan/";
   static const String createService = "service/create-service";
+  static const String getProviderBookings = "booking/get-my-bookings";
 
 
 

@@ -5,7 +5,7 @@ import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:barber_app/global_widgets/custom_text_field/custom_text_field.dart';
-import 'package:barber_app/global_widgets/custom_pill_tab_bar/custom_pill_tab_bar.dart';
+import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import '../view_models/provider_services_controller.dart';
 import '../widgets/service_card.dart';
 
@@ -24,8 +24,6 @@ class ProviderServicesScreen extends StatelessWidget {
         titleName: AppStrings.ourServices,
         titleColor: AppColors.black_03,
         leftIcon: true,
-        rightIconData: Icons.more_vert,
-        rightOnTap: controller.onMoreOptionsTapped,
         leftOnTap: () {
           if (Get.isRegistered<ProviderNavController>()) {
             Get.find<ProviderNavController>().changeIndex(0);
@@ -40,7 +38,7 @@ class ProviderServicesScreen extends StatelessWidget {
             child: CustomTextField(
               textEditingController: controller.searchController,
               hintText: AppStrings.searchForAService,
-              hintStyle: TextStyle(color: AppColors.gery2,fontSize: 14),
+              hintStyle: const TextStyle(color: AppColors.gery2, fontSize: 14),
               fillColor: AppColors.white,
               fieldBorderColor: AppColors.gery2.withAlpha(50),
               prefixIcon: Icon(Icons.search, color: AppColors.red, size: 24.sp),
@@ -48,31 +46,57 @@ class ProviderServicesScreen extends StatelessWidget {
             ),
           ),
 
-          // Categories Tab Bar
-          Obx(() => CustomPillTabBar(
-                tabs: controller.categories,
-                selectedIndex: controller.selectedTabIndex.value,
-                onTabSelected: controller.onTabChanged,
-              )),
-          SizedBox(height: 16.h),
-
-          // Services List
+          // Services List with dynamic loaders and pagination
           Expanded(
             child: Obx(() {
+              if (controller.isFirstLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(color: AppColors.red),
+                );
+              }
+
+              final services = controller.filteredServices;
+
+              if (services.isEmpty) {
+                return const Center(
+                  child: CustomText(
+                    text: "No services found",
+                    color: AppColors.gery2,
+                    fontSize: 16,
+                  ),
+                );
+              }
+
               return ListView.builder(
+                controller: controller.scrollController,
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-                physics: const BouncingScrollPhysics(),
-                itemCount: controller.allServices.length,
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: services.length + (controller.isLoadMoreRunning.value ? 1 : 0),
                 itemBuilder: (context, index) {
-                  final service = controller.allServices[index];
+                  if (index >= services.length) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                      child: const Center(
+                        child: CircularProgressIndicator(color: AppColors.red),
+                      ),
+                    );
+                  }
+
+                  final service = services[index];
+                  final price = "\$${service.servicePrice?.toStringAsFixed(0) ?? '0'}";
+                  final duration = "${service.serviceDuration ?? '0'} min";
+                  final imagePath = service.serviceImages != null && service.serviceImages!.isNotEmpty
+                      ? controller.buildImageUrl(service.serviceImages![0])
+                      : "";
+
                   return ServiceCard(
-                    price: service.price,
-                    duration: service.duration,
-                    serviceName: service.serviceName,
-                    category: service.category,
-                    location: service.location,
-                    description: service.description,
-                    imagePath: service.imagePath,
+                    price: price,
+                    duration: duration,
+                    serviceName: service.serviceName ?? "",
+                    category: service.serviceType ?? service.selectBusiness?.category ?? "",
+                    location: service.selectBusiness?.location ?? "",
+                    description: service.selectBusiness?.description ?? "",
+                    imagePath: imagePath,
                   );
                 },
               );

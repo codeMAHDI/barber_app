@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
+import 'package:barber_app/global_widgets/custom_netwrok_image/custom_network_image.dart';
 
 class ServiceCard extends StatelessWidget {
   final String price;
@@ -97,14 +98,28 @@ class ServiceCard extends StatelessWidget {
             SizedBox(width: 16.w),
 
             // Image
-            ClipOval(
-              child: Image.asset(
-                imagePath,
-                width: 80.w,
+            if (imagePath.startsWith('http') || imagePath.contains('/uploads'))
+              CustomNetworkImage(
+                imageUrl: imagePath,
                 height: 80.w,
-                fit: BoxFit.cover,
+                width: 80.w,
+                boxShape: BoxShape.circle,
+              )
+            else
+              ClipOval(
+                child: Image.asset(
+                  imagePath.isNotEmpty ? imagePath : "assets/images/onboarding1.png",
+                  width: 80.w,
+                  height: 80.w,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    "assets/images/onboarding1.png",
+                    width: 80.w,
+                    height: 80.w,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
-            ),
           ],
         ),
       ),

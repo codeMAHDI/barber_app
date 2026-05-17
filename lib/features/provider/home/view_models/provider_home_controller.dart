@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:barber_app/data/api/api_client.dart';
 import 'package:barber_app/data/api/api_url.dart';
-import 'package:barber_app/features/customer/my_bookings/models/booking_model.dart';
+import 'package:barber_app/features/provider/home/models/provider_booking_model.dart';
 
 class ProviderHomeController extends GetxController {
-  RxList<BookingModel> bookingList = <BookingModel>[].obs;
+  RxList<ProviderBookingModel> bookingList = <ProviderBookingModel>[].obs;
   RxBool isLoading = false.obs;
 
   @override
@@ -26,7 +26,7 @@ class ProviderHomeController extends GetxController {
 
       if (response.statusCode == 200 && jsonResponse['success'] == true) {
         List data = jsonResponse['data'];
-        List<BookingModel> items = data.map((e) => BookingModel.fromJson(e)).toList();
+        List<ProviderBookingModel> items = data.map((e) => ProviderBookingModel.fromJson(e)).toList();
         bookingList.assignAll(items);
       }
     } catch (e) {

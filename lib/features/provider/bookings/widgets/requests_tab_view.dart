@@ -5,95 +5,103 @@ import 'package:barber_app/core/theme/app_colors.dart';
 import 'package:barber_app/utils/app_strings/app_strings.dart';
 import 'package:barber_app/global_widgets/custom_text/custom_text.dart';
 import '../view_models/provider_bookings_controller.dart';
+import '../models/provider_pending_request_model.dart';
 
 class RequestsTabView extends GetView<ProviderBookingsController> {
   const RequestsTabView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              CustomText(
-                text: "New Requests (3)",
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black_03,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: AppColors.red.withAlpha(20),
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: CustomText(
-                  text: "3 Pending",
-                  fontSize: 14,
+    return Obx(() {
+      if (controller.isLoadingRequests.value) {
+        return const Center(
+          child: CircularProgressIndicator(color: AppColors.red),
+        );
+      }
+
+      if (controller.pendingRequestsList.isEmpty) {
+        return const Center(
+          child: CustomText(
+            text: "No pending requests found",
+            color: AppColors.gery2,
+            fontSize: 16,
+          ),
+        );
+      }
+
+      return SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomText(
+                  text: "New Requests (${controller.pendingRequestsList.length})",
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.red,
+                  color: AppColors.black_03,
                 ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-
-          // Request Cards
-          _buildRequestCard(
-            context,
-            name: "Sarah Jenkins",
-            service: "Deep House Cleaning",
-            timeAgo: "2 mins ago",
-            date: "Thursday, 14 Oct 2023",
-            time: "10:00 AM — 1:00 PM",
-            location: "West Side, Downtown",
-            avatarChild:
-                Image.asset("assets/images/onboarding1.png", fit: BoxFit.cover),
-          ),
-          SizedBox(height: 16.h),
-
-          _buildRequestCard(
-            context,
-            name: "Marcus Thorne",
-            service: "HVAC Maintenance",
-            timeAgo: "1 hour ago",
-            date: "Friday, 15 Oct 2023",
-            time: "02:30 PM — 04:00 PM",
-            avatarChild:
-                Image.asset("assets/images/onboarding2.png", fit: BoxFit.cover),
-          ),
-          SizedBox(height: 16.h),
-
-          _buildRequestCard(
-            context,
-            name: "Bethany Lowe",
-            service: "Garden Landscaping",
-            timeAgo: "3 hours ago",
-            date: "Saturday, 16 Oct 2023",
-            time: "09:00 AM — 12:00 PM",
-            avatarChild: Center(
-              child: CustomText(
-                text: "BL",
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-              ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.red.withAlpha(20),
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: CustomText(
+                    text: "${controller.pendingRequestsList.length} Pending",
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.red,
+                  ),
+                ),
+              ],
             ),
-          ),
-          SizedBox(height: 32.h),
-        ],
-      ),
-    );
+            SizedBox(height: 16.h),
+
+            // Dynamic Request Cards
+            Column(
+              children: controller.pendingRequestsList.map((req) {
+                final initials = req.fullName != null && req.fullName!.isNotEmpty
+                    ? req.fullName![0].toUpperCase()
+                    : "U";
+
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 16.h),
+                  child: _buildRequestCard(
+                    context,
+                    id: req.id ?? "",
+                    name: req.fullName ?? "Guest User",
+                    service: req.serviceId?.serviceName ?? "General Styling",
+                    timeAgo: "Recent",
+                    date: req.bookingDate ?? "Not set",
+                    time: "${req.from ?? ''} — ${req.to ?? ''}",
+                    location: req.businessId?.location,
+                    avatarChild: Center(
+                      child: CustomText(
+                        text: initials,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.greyShade,
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+            SizedBox(height: 16.h),
+          ],
+        ),
+      );
+    });
   }
 
   Widget _buildRequestCard(
     BuildContext context, {
+    required String id,
     required String name,
     required String service,
     required String timeAgo,
@@ -119,7 +127,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
                 child: Container(
                   width: 56.w,
                   height: 56.w,
-                  color: AppColors.gery2,
+                  color: AppColors.gery2.withAlpha(40),
                   child: avatarChild,
                 ),
               ),
@@ -157,8 +165,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
           // Date & Time rows
           Row(
             children: [
-              Icon(Icons.calendar_month,
-                  size: 20.sp, color: AppColors.greyShade),
+              Icon(Icons.calendar_month, size: 20.sp, color: AppColors.greyShade),
               SizedBox(width: 8.w),
               CustomText(
                 text: date,
@@ -181,18 +188,20 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
               ),
             ],
           ),
-          if (location != null) ...[
+          if (location != null && location.isNotEmpty) ...[
             SizedBox(height: 8.h),
             Row(
               children: [
-                Icon(Icons.location_on_outlined,
-                    size: 22.sp, color: AppColors.greyShade),
+                Icon(Icons.location_on_outlined, size: 22.sp, color: AppColors.greyShade),
                 SizedBox(width: 8.w),
-                CustomText(
-                  text: location,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.greyShade,
+                Expanded(
+                  child: CustomText(
+                    text: location,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greyShade,
+                    textAlign: TextAlign.start,
+                  ),
                 ),
               ],
             ),
@@ -204,7 +213,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
             children: [
               Expanded(
                 child: GestureDetector(
-                  onTap: () => controller.onAcceptRequest("id"),
+                  onTap: () => controller.onAcceptRequest(id),
                   child: Container(
                     padding: EdgeInsets.symmetric(vertical: 14.h),
                     decoration: BoxDecoration(
@@ -225,7 +234,7 @@ class RequestsTabView extends GetView<ProviderBookingsController> {
               SizedBox(width: 12.w),
               Expanded(
                 child: GestureDetector(
-                  onTap: () => controller.onDeclineRequest("id"),
+                  onTap: () => controller.onDeclineRequest(id),
                   child: Container(
                     padding: EdgeInsets.symmetric(vertical: 14.h),
                     decoration: BoxDecoration(

@@ -60,6 +60,8 @@ class ApiUrl {
   static const String getProviderPendingBookings = "business/get-my-pending-bookings";
   static const String getProviderBusiness = "business/get-my-business";
   static const String getProviderServices = "service/get-my-services";
+  static const String getPendingRequestList = "business/get-my-pending-bookings";
+  static const String updateBookingStatus = "booking/update-status/";
 
 
 

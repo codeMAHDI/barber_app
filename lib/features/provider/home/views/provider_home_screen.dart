@@ -125,14 +125,14 @@ class ProviderHomeScreen extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                       onTap: () => Get.toNamed(AppRoutes.membershipScreen),
-                      child: StatCardWidget(
+                      child: Obx(() => StatCardWidget(
                         icon: Icons.workspace_premium_outlined,
                         iconColor: const Color(0xFF16A34A),
                         iconBgColor: const Color(0xFFE8F5EE),
                         label: AppStrings.membershipLabel,
-                        value: AppStrings.bronze,
+                        value: controller.membershipStatus.value,
                         isNumber: false,
-                      ),
+                      )),
                     ),
                   ),
                 ],
@@ -155,27 +155,27 @@ class ProviderHomeScreen extends StatelessWidget {
                           Get.put(ProviderBookingsController()).onTabChanged(0);
                         }
                       },
-                      child: StatCardWidget(
+                      child: Obx(() => StatCardWidget(
                         icon: Icons.access_time,
                         iconColor: const Color(0xFFEA580C),
                         iconBgColor: const Color(0xFFFFF0EB),
                         label: AppStrings.pendingRequests,
-                        value: "3",
+                        value: controller.pendingRequestsCount.toString(),
                         isNumber: true,
-                      ),
+                      )),
                     ),
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: StatCardWidget(
+                    child: Obx(() => StatCardWidget(
                       icon: Icons.star_border,
                       iconColor: const Color(0xFFEAB308),
                       iconBgColor: const Color(0xFFFFF8E8),
                       label: AppStrings.rating,
-                      value: "4.9",
+                      value: controller.avgRating.toString(),
                       isNumber: true,
-                      suffix: " (120)",
-                    ),
+                      suffix: " (${controller.totalReviews})",
+                    )),
                   ),
                 ],
               ),

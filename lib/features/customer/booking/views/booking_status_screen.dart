@@ -26,7 +26,21 @@ class BookingStatusScreen extends StatelessWidget {
         leftIcon: true,
       ),
       body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator(color: AppColors.red));
+        }
+
         final booking = controller.booking.value;
+        if (booking.isEmpty) {
+          return Center(
+            child: CustomText(
+              text: "No booking details found",
+              fontSize: 16.sp,
+              color: AppColors.gery2,
+            ),
+          );
+        }
+
         final service = booking['serviceId'] ?? {};
         final business = booking['businessId'] ?? {};
         final provider = booking['serviceProviderId'] ?? {};
@@ -203,9 +217,9 @@ class BookingStatusScreen extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
 
-              // Back to Home Button
+              // Book Another Service Button
               CustomButton(
-                title: controller.isNavigating.value ? "Processing..." : "Back To Home",
+                title: controller.isNavigating.value ? "Processing..." : "Book Another Service",
                 fillColor: AppColors.white,
                 textColor: AppColors.red,
                 borderRadius: 24.r,

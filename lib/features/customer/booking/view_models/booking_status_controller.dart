@@ -11,12 +11,40 @@ class BookingStatusController extends GetxController {
   RxMap<String, dynamic> booking = <String, dynamic>{}.obs;
   RxBool isCancelling = false.obs;
   RxBool isNavigating = false.obs;
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() {
     super.onInit();
     if (Get.arguments != null) {
-      booking.value = Get.arguments;
+      if (Get.arguments is Map<String, dynamic>) {
+        booking.value = Get.arguments;
+      } else if (Get.arguments is String) {
+        fetchBookingDetails(Get.arguments);
+      }
+    }
+  }
+
+  Future<void> fetchBookingDetails(String bookingId) async {
+    isLoading.value = true;
+    try {
+      String url = "${ApiUrl.getSingleBooking}$bookingId";
+      var response = await ApiClient.getData(url);
+      var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+
+      if (response.statusCode == 200 && jsonResponse['success'] == true) {
+        var data = jsonResponse['data'];
+        if (data != null) {
+          booking.value = data;
+        }
+      } else {
+        showCustomSnackBar(jsonResponse['message'] ?? "Failed to load booking details", isError: true);
+      }
+    } catch (e) {
+      debugPrint("Error fetching booking details: $e");
+      showCustomSnackBar("Something went wrong loading booking details", isError: true);
+    } finally {
+      isLoading.value = false;
     }
   }
 
@@ -65,7 +93,7 @@ class BookingStatusController extends GetxController {
 
       // PATCH API call to update status
       var response = await ApiClient.patchData(
-        "booking/update-status/$bookingId", 
+        "${ApiUrl.cancelBooking}$bookingId", 
         jsonEncode(body), 
       );
 

@@ -213,7 +213,7 @@ class BookingCardWidget extends StatelessWidget {
                     ],
                   ),
                   InkWell(
-                    onTap: () => Get.toNamed(AppRoutes.bookingStatusScreen, arguments: booking.toJson()), 
+                    onTap: () => Get.toNamed(AppRoutes.bookingStatusScreen, arguments: booking.id), 
                     borderRadius: BorderRadius.circular(12.r),
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),

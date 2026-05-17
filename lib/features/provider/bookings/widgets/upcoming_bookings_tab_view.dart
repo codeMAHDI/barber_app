@@ -15,25 +15,6 @@ class UpcomingTabView extends GetView<ProviderBookingsController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Horizontal Scrollable Tabs
-        Obx(() => CustomTabBar(
-              tabs: [
-                AppStrings.today,
-                AppStrings.thisWeek,
-                AppStrings.allBookings,
-              ],
-              selectedIndex: controller.subTabIndex.value,
-              onTabSelected: controller.onSubTabChanged,
-              selectedColor: AppColors.red,
-              unselectedColor: AppColors.red.withAlpha(50),
-              textColor: AppColors.red.withAlpha(120), // faded red
-              activeTextColor: AppColors.red, // bright red
-              isTextColorActive: true,
-              isPadding: true,
-              textSize: 12,
-            )),
-        SizedBox(height: 16.h),
-
         // Total Bookings info
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),

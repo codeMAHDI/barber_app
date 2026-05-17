@@ -62,11 +62,15 @@ class StatCardWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              CustomText(
-                text: value,
-                fontSize: isNumber ? 28 : 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black_03,
+              Flexible(
+                child: CustomText(
+                  text: value,
+                  fontSize: isNumber ? 28 : (value.length > 10 ? 15 : 20),
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black_03,
+                  overflow: TextOverflow.visible,
+                  textAlign: TextAlign.start,
+                ),
               ),
               if (suffix != null)
                 CustomText(
